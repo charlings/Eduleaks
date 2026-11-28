@@ -3,24 +3,28 @@
 **Where education resources leak, and how to stop it.**
 10Alytics Global Data Hackathon 2026 · Education Track · SDG 4 & SDG 12
 
-[![CI](https://github.com/charlings/eduleaks/actions/workflows/ci.yml/badge.svg)](https://github.com/charlings/eduleaks/actions/workflows/ci.yml)
-[![Publish report](https://github.com/charlings/eduleaks/actions/workflows/pages.yml/badge.svg)](https://github.com/charlings/eduleaks/actions/workflows/pages.yml)
+[![CI](https://github.com/charlings/Eduleaks/actions/workflows/ci.yml/badge.svg)](https://github.com/charlings/Eduleaks/actions/workflows/ci.yml)
+[![Publish report](https://github.com/charlings/Eduleaks/actions/workflows/pages.yml/badge.svg)](https://github.com/charlings/Eduleaks/actions/workflows/pages.yml)
 
 | | |
 |---|---|
 | **Interactive dashboard** | https://claude.ai/artifact/SEHE9foz7TyEgRKGSTWCr5 |
-| **Report (notebook)** | https://charlings.github.io/eduleaks/ |
+| **Report (notebook)** | https://charlings.github.io/Eduleaks/ |
 | **Pitch deck** | `docs/pitch/` (coming in M3) |
 
-## The problem
+## In one minute
 
-257.0M children and youth were out of school in 2019. Sub-Saharan Africa holds 39.8% of them and is the only region where the number is rising again (+14.6M since 2010). Many children who are in school learn little: 4.31 learning-adjusted years of school in low-income countries against 10.81 in high-income ones. Money spent on classrooms, textbooks and devices is wasted when children leave before secondary school or attend without learning.
+**The problem.** In 2019, 257.0M children and youth were out of school. Sub-Saharan Africa holds 39.8% of them and is the only region where the number is rising again: +14.6M since 2010. Many children in school learn little: 4.31 learning-adjusted years of school in low-income countries, against 10.81 in high-income ones. Classrooms, books and devices are wasted when children leave early or sit in class without learning.
 
-## The insight
+**The insight.** Across 110 countries, the drop between primary and secondary enrolment correlates at **−0.81** with learning-adjusted years of school. The places losing children are the places where the children who stay learn least, so they lose education spending twice.
 
-Drop-off and poor learning happen in the same places: across 110 countries, the primary-to-secondary drop-off correlates at **−0.81** with learning-adjusted years of school. Those countries lose education resources twice.
+**The solution.** The Leak Index scores each country on three leaks (children who never enrol, children lost before secondary, and learning lost against the best performer) and sorts it into one of four groups, each with its own SDG 12 response. 37 countries are Double leaks, mostly in Sub-Saharan Africa. Every response is backed by sources in [docs/research/evidence.md](docs/research/evidence.md).
 
-## The solution: the Leak Index
+**The impact.** If Sub-Saharan Africa's 2010–2019 trend continues, about 122M children there will be out of school in 2030. If it cut its total each year as fast as South Asia did from 2000 to 2019, it would be about 77M, roughly 45M more children in school. The ranking holds when we change the weights and thresholds ([docs/analysis/sensitivity.md](docs/analysis/sensitivity.md)).
+
+Two stories behind the numbers: [Chad](docs/case-studies/chad.md), where girls never reach secondary school, and [Lesotho](docs/case-studies/lesotho.md), where boys leave to herd.
+
+## The Leak Index
 
 | Leak | Measures | Formula |
 |---|---|---|
