@@ -8,7 +8,7 @@
 
 | | |
 |---|---|
-| **Interactive dashboard** | https://charlings.github.io/Eduleaks/dashboard/ |
+| **Interactive dashboard** | https://charlings.github.io/Eduleaks/dashboard/ (opens for anyone) · original on the original host, needs a free sign-in: https://charlings.github.io/Eduleaks/dashboard/ |
 | **Report (notebook)** | https://charlings.github.io/Eduleaks/ |
 | **Pitch deck** | docs/pitch/eduleaks-deck.pdf · PDF: [docs/pitch/eduleaks-deck.pdf](docs/pitch/eduleaks-deck.pdf) · script: [docs/pitch/script.md](docs/pitch/script.md) |
 

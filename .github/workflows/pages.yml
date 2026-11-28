@@ -1,7 +1,8 @@
 name: Publish report
 
 # Every merge to main republishes the notebook as a web report on GitHub Pages,
-# with the cleaned data next to it for download.
+# with the cleaned data next to it for download, and a public copy of the
+# dashboard at /dashboard/ that opens without signing in.
 on:
   push:
     branches: [main]
@@ -32,6 +33,8 @@ jobs:
           jupyter nbconvert --to html --execute notebooks/eduleaks.ipynb --output-dir site --output index
           cp data/processed/leak_index_countries.csv site/data/
           cp data/processed/*.json site/data/
+      - name: Build the public copy of the dashboard (opens without signing in)
+        run: python scripts/preview/serve.py --build site/dashboard
       - uses: actions/upload-pages-artifact@v3
         with:
           path: site
