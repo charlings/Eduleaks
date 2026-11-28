@@ -44,9 +44,19 @@ The datasets have no out-of-school figures for Nigeria and no secondary enrolmen
 
 No, it is a lower bound. 64 countries have LAYS but no primary and secondary enrolment pair from 2010 on. 24 of them have 2020 LAYS below 7, including Nigeria, DR Congo, Uganda and Bangladesh.
 
-## Charles: problem, solution and close (for Charles to add)
+## Charles: problem, solution and close
 
-Charles to add three questions on the problem framing, the dashboard and feasibility.
+### 7. "Why is this an SDG 12 problem and not just an SDG 4 problem?"
+
+Because the waste is real resources. Every classroom, textbook and device bought for a child who then leaves before secondary school, or sits in class without learning, is consumption that produces nothing. Across 110 countries, drop-off before secondary and low learning go together (correlation −0.81), so the same countries waste twice. SDG 12 asks us to get more out of what we already use; in education that means making sure what is bought is used by a child who stays and learns. That is also where sustainability lessons reach the most children.
+
+### 8. "Who would use the dashboard, and how?"
+
+A ministry planner or a donor deciding where the next budget goes. They open the priority list, filter by region, click a country and see its three leaks, its group and the response that fits. Chad, for example, is a double leak with girls far behind, so the first spend is keeping girls in school through the move to secondary, not new classrooms. Every number on the page shows its source, and the whole pipeline is open on GitHub, so an analyst can rerun it when new data comes out.
+
+### 9. "Is this feasible? What would it take to use it for real?"
+
+The tool itself is cheap: it runs on public data and open code, and rebuilds in seconds. Three steps would make it operational. First, refresh it with the latest UNESCO and World Bank releases, which would also fill gaps such as Nigeria. Second, run it below country level with a ministry's own school data, so it points to districts and schools, not just countries. Third, add costs: what each response costs per child kept in school or per year of learning gained. The recommendations themselves are already being used. Chad, for instance, runs UNICEF cash grants to keep girls in school through the transition, which is the response our index points to.
 
 ## Rehearsals
 
