@@ -10,7 +10,7 @@
 |---|---|
 | **Interactive dashboard** | https://charlings.github.io/Eduleaks/dashboard/ |
 | **Report (notebook)** | https://charlings.github.io/Eduleaks/ |
-| **Pitch deck** | `docs/pitch/` (coming in M3) |
+| **Pitch deck** | docs/pitch/eduleaks-deck.pdf · script: [docs/pitch/script.md](docs/pitch/script.md) |
 
 ## In one minute
 
