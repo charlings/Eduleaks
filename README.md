@@ -10,7 +10,7 @@
 |---|---|
 | **Interactive dashboard** | https://claude.ai/artifact/SEHE9foz7TyEgRKGSTWCr5 |
 | **Report (notebook)** | https://charlings.github.io/eduleaks/ |
-| **Pitch deck** | `docs/pitch/` (coming in M3) |
+| **Pitch deck** | https://claude.ai/artifact/8ZojAdBK2a6EWfYdQSQUx9 · script: [docs/pitch/script.md](docs/pitch/script.md) |
 
 ## The problem
 
