@@ -44,6 +44,14 @@ The datasets have no out-of-school figures for Nigeria and no secondary enrolmen
 
 No, it is a lower bound. 64 countries have LAYS but no primary and secondary enrolment pair from 2010 on. 24 of them have 2020 LAYS below 7, including Nigeria, DR Congo, Uganda and Bangladesh.
 
+### "South Sudan is your number one, but the dashboard doesn't tell it to fix retention first like Chad. Why?"
+
+Because its leak is different. In South Sudan 64.8% of primary-age children aren't enrolled at all, a bigger leak than the 29.7 points lost before secondary. Liberia is the same: 61.6 against 21.4. In the 6 Double-leak countries where more children never enrol than drop out, the first step is getting them into primary: schools close to home and school meals. Nearby schools raised primary enrolment by 20 points in Burkina Faso. In the other 31, including Chad, retention comes first.
+
+### "How do we know the numbers on your slides are right?"
+
+Every figure on the slides is checked by an automated test against the data, so if the data or method changed, the build would fail and name the sentence to update. Separately, I rebuilt all 110 countries from the raw files with independent code, and every value matched.
+
 ## Charles: problem, solution and close
 
 ### 7. "Why is this an SDG 12 problem and not just an SDG 4 problem?"
@@ -58,7 +66,43 @@ A ministry planner or a donor deciding where the next budget goes. They open the
 
 The tool itself is cheap: it runs on public data and open code, and rebuilds in seconds. Three steps would make it operational. First, refresh it with the latest UNESCO and World Bank releases, which would also fill gaps such as Nigeria. Second, run it below country level with a ministry's own school data, so it points to districts and schools, not just countries. Third, add costs: what each response costs per child kept in school or per year of learning gained. The recommendations themselves are already being used. Chad, for instance, runs UNICEF cash grants to keep girls in school through the transition, which is the response our index points to.
 
+### 10. "Your dashboard asks me to sign in."
+
+The original is on claude.ai, which shows its data only to signed-in users. The same dashboard is public at https://charlings.github.io/Eduleaks/dashboard/, built from the same file every time we change it. That's the link to use. (Check it opens before the pitch: it goes live when PR #37 is merged.)
+
 ## Rehearsals
+
+### Time budget
+
+The script says "about 5 minutes". Read at 140 words a minute, it runs about **5 min 40 s**. Ja carries almost half of it.
+
+| Slide | Speaker | Words | At 140 wpm | Target |
+|---|---|---|---|---|
+| 1. EduLeaks | Charles | 44 | 0:19 | 0:15 |
+| 2. Out of school, or not learning | Charles | 65 | 0:28 | 0:25 |
+| 3. Sub-Saharan Africa going backwards | Charles | 44 | 0:19 | 0:20 |
+| 4. The insight | Ja | 61 | 0:26 | 0:25 |
+| 5. The Leak Index | Ja | 60 | 0:26 | 0:25 |
+| 6. Four groups | Ja | 57 | 0:24 | 0:25 |
+| 7. Gender gap both ways | Bona | 100 | 0:43 | 0:40 |
+| 8. 2030 outlook | Ja | 61 | 0:26 | 0:25 |
+| 9. SDG 12 playbook | Bona | 117 | 0:50 | 0:40 |
+| 10. Built to be checked | Ja | 139 | 1:00 | 0:45 |
+| 11. Close | Charles | 43 | 0:18 | 0:15 |
+| **Total** | | **791** | **5:39** | **5:00** |
+
+By speaker: Charles about 1:25, Ja about 2:40, Bona about 1:35.
+
+### Cuts that get back to 5 minutes (about 35 s), for the speakers to decide
+
+- **Slide 10 (Ja), about 16 s:** drop "Across a thousand random weightings, eight countries… every time or nearly every time" (the fixed alternatives already make the point), and "Every number rebuilds from the raw data, with tests on every change", which repeats the sentence before it. Keep both as Q&A answers.
+- **Slide 9 (Bona), about 10 s:** keep one example per side, e.g. Ghana scholarships and Peru laptops. The slide shows all four, and the rest are in Q&A answer 4.
+- **Slide 7 (Bona), about 5 s:** say "girls trail in 13 countries, boys in 18" and drop "Across our data".
+- **Slides 1 and 2 (Charles), about 5 s:** the opening and slide 2 both explain the leak. One of them can be shorter.
+
+Also check slide 10: "neither can 63 other countries, 24 of them" should be **23** (PR #40 fixes the script).
+
+### Log
 
 | # | Date | Time taken | What to change |
 |---|---|---|---|
