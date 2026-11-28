@@ -4,13 +4,7 @@ Deck: https://claude.ai/artifact/8ZojAdBK2a6EWfYdQSQUx9 (11 slides, about 5 minu
 
 **Speakers:** Charles opens, frames the problem and closes · Ja presents the method, groups, outlook and robustness · Bona presents the stories and the playbook.
 
-**Still to fill in** (in square brackets below and in the deck):
-
-- Slide 7 (stories): one or two sentences of context per country, from Bona's case studies (issue #6)
-- Slide 9 (playbook): one line of evidence per group, from Bona's research (issue #5)
-- Slide 10 (trust): the sensitivity headline, from Ja's analysis (issue #3)
-
-Every number below must be confirmed by Ja before submission (issue #12).
+Figures come from `data/processed/`, Ja's validation and sensitivity notes, and Bona's evidence review and case studies. Ja to confirm every number before submission (issue #12).
 
 ## 1. EduLeaks
 
@@ -38,7 +32,7 @@ Ja. “We then sort countries into four groups. Losing children means 25 points 
 
 ## 7. The gender gap runs both ways
 
-Bona. [Add one or two sentences of context per country from the case studies, with their sources.] “In Chad, only one girl in eight of secondary age is in secondary school, half the rate for boys. In Lesotho it’s the other way round: girls are ahead and boys drop out. Across our data, girls trail in 13 countries and boys in 18. A one-size ‘girls’ education’ message would miss half the problem.”
+Bona. “In Chad, only one girl in eight of secondary age is in secondary school, half the rate for boys. Child marriage is the clearest reason: in 2019, six in ten Chadian women aged 20 to 24 had married before 18 (UNICEF, from the 2019 MICS survey). In Lesotho it’s the other way round: girls are ahead, and many boys leave school to herd livestock. The World Bank reports 90% of girls reach Grade 7, against 66% of boys. Across our data, girls trail in 13 countries and boys in 18. A one-size ‘girls’ education’ message would miss half the problem.”
 
 ## 8. 122M out of school by 2030, or 77M
 
@@ -46,11 +40,11 @@ Ja. “If Sub-Saharan Africa’s 2010 to 2019 trend continues, about 122 million
 
 ## 9. Stop paying for learning that doesn’t happen
 
-Bona. [Cite the strongest evidence for each group from the research file, one line each, with the source named.] “Each group gets the response that stops its particular leak. In double-leak countries, keeping children in school comes before building more, and shared, reusable materials stretch every naira. Where children stay but don’t learn, the fix is teaching quality. And on-track countries are where full sustainability curricula can scale first, and where surplus materials can come from.”
+Bona. “Each group gets the response that stops its particular leak. In double-leak countries, keeping children in school comes before building more, and shared, reusable materials stretch every naira. Where children stay but don’t learn, the fix is teaching quality. And on-track countries are where full sustainability curricula can scale first, and where surplus materials can come from. The evidence: in Ghana, free secondary scholarships raised attainment over twelve years; in Sierra Leone, new textbooks stored in head teachers’ offices changed nothing; Kenya’s structured lessons doubled the share of children reading at benchmark, while a laptop for every child in Peru didn’t move test scores. And we’re honest that the On-track recommendations rest on guidance, not impact studies.”
 
 ## 10. Built to be checked
 
-Ja. [Fill in the headline from the sensitivity analysis.] “We know thresholds are judgement calls, so we tested them. [Result.] Every number rebuilds from the raw data, with tests on every change. And we’re open about what the data can’t tell us: Nigeria has no out-of-school or secondary figures in these datasets, so it can’t be scored. That gap is a finding in itself.”
+Ja. “We know weights and thresholds are judgement calls, so we tested them. Under seven alternative weightings and scalings, 16 to 19 of our top 20 stay in the top 20, and the rankings correlate at 0.97 or more. Across a thousand random weightings, eight countries, including Chad, Niger and the Central African Republic, stay in the top 20 every time or nearly every time. I also rebuilt all 110 countries from the raw files with separate code: every value matched. Every number rebuilds from the raw data, with tests on every change. And we’re open about what the data can’t tell us: Nigeria has no out-of-school or secondary figures in these datasets, so it can’t be scored, and neither can 63 other countries, 24 of them with low learning. So 37 double leaks is a floor, not a ceiling.”
 
 ## 11. Find the leak. Fix the leak. Then teach sustainability to children who stay and learn.
 
