@@ -1,0 +1,274 @@
+{
+  "people": [
+    "charlings",
+    "JaOnwude",
+    "DevBonavee"
+  ],
+  "labels": [
+    {
+      "name": "role:engineering",
+      "color": "1d76db",
+      "description": "Repo, CI/CD, dashboard"
+    },
+    {
+      "name": "role:analysis",
+      "color": "0e8a16",
+      "description": "Data validation, modelling, tests"
+    },
+    {
+      "name": "role:research",
+      "color": "5319e7",
+      "description": "Evidence and case studies"
+    },
+    {
+      "name": "role:qa",
+      "color": "fbca04",
+      "description": "Testing the product"
+    },
+    {
+      "name": "role:outreach",
+      "color": "d93f0b",
+      "description": "Voting campaign"
+    },
+    {
+      "name": "role:docs",
+      "color": "c5def5",
+      "description": "README and docs"
+    },
+    {
+      "name": "role:pitch",
+      "color": "b60205",
+      "description": "Deck, script, rehearsal"
+    },
+    {
+      "name": "type:task",
+      "color": "ededed",
+      "description": "Planned task"
+    },
+    {
+      "name": "type:review",
+      "color": "ededed",
+      "description": "Review / fact-check"
+    },
+    {
+      "name": "type:bug",
+      "color": "d73a4a",
+      "description": "Something is broken"
+    },
+    {
+      "name": "priority:high",
+      "color": "b60205",
+      "description": "Do first"
+    }
+  ],
+  "milestones": [
+    {
+      "key": "m1",
+      "title": "M1 \u00b7 Setup",
+      "due_on": "2026-11-28T12:30:00Z",
+      "description": "Repo protected, Pages on, everyone assigned (13:30 WAT)."
+    },
+    {
+      "key": "m2",
+      "title": "M2 \u00b7 Analysis & evidence",
+      "due_on": "2026-11-28T15:00:00Z",
+      "description": "Validation, sensitivity, tests, evidence (16:00 WAT)."
+    },
+    {
+      "key": "m3",
+      "title": "M3 \u00b7 Deliverables",
+      "due_on": "2026-11-28T19:00:00Z",
+      "description": "Dashboard v1.1, deck, case studies, QA, docs (20:00 WAT)."
+    },
+    {
+      "key": "m4",
+      "title": "M4 \u00b7 Submit",
+      "due_on": "2026-11-28T22:00:00Z",
+      "description": "Everything merged, release v1.0, entry submitted (23:00 WAT)."
+    },
+    {
+      "key": "m5",
+      "title": "M5 \u00b7 Pitch (finalists)",
+      "due_on": "2026-12-06T17:00:00Z",
+      "description": "Rehearsed 3-speaker pitch for 6 Dec, 7-9 PM WAT."
+    }
+  ],
+  "issues": [
+    {
+      "file": "c1.md",
+      "title": "Protect main, enable Pages and confirm CI is green",
+      "assignees": [
+        "charlings"
+      ],
+      "milestone": "m1",
+      "labels": [
+        "role:engineering",
+        "type:task",
+        "priority:high"
+      ]
+    },
+    {
+      "file": "j1.md",
+      "title": "Validate the pipeline against the raw data",
+      "assignees": [
+        "JaOnwude"
+      ],
+      "milestone": "m2",
+      "labels": [
+        "role:analysis",
+        "type:task",
+        "priority:high"
+      ]
+    },
+    {
+      "file": "j2.md",
+      "title": "Sensitivity analysis: does the priority list survive different weights and thresholds?",
+      "assignees": [
+        "JaOnwude"
+      ],
+      "milestone": "m2",
+      "labels": [
+        "role:analysis",
+        "type:task",
+        "priority:high"
+      ]
+    },
+    {
+      "file": "j3.md",
+      "title": "Add tests for the Leak Index",
+      "assignees": [
+        "JaOnwude"
+      ],
+      "milestone": "m2",
+      "labels": [
+        "role:analysis",
+        "type:task"
+      ]
+    },
+    {
+      "file": "b1.md",
+      "title": "Evidence for each group's SDG 12 recommendations",
+      "assignees": [
+        "DevBonavee"
+      ],
+      "milestone": "m2",
+      "labels": [
+        "role:research",
+        "type:task",
+        "priority:high"
+      ]
+    },
+    {
+      "file": "b2.md",
+      "title": "Two country case studies: Chad and Lesotho",
+      "assignees": [
+        "DevBonavee"
+      ],
+      "milestone": "m3",
+      "labels": [
+        "role:research",
+        "type:task"
+      ]
+    },
+    {
+      "file": "b3.md",
+      "title": "Test the dashboard like a judge (laptop and phone)",
+      "assignees": [
+        "DevBonavee"
+      ],
+      "milestone": "m3",
+      "labels": [
+        "role:qa",
+        "type:task"
+      ]
+    },
+    {
+      "file": "b4.md",
+      "title": "Voting campaign kit (public voting opens 30 Nov)",
+      "assignees": [
+        "DevBonavee"
+      ],
+      "milestone": "m4",
+      "labels": [
+        "role:outreach",
+        "type:task"
+      ]
+    },
+    {
+      "file": "b5.md",
+      "title": "Polish the README and docs",
+      "assignees": [
+        "DevBonavee"
+      ],
+      "milestone": "m3",
+      "labels": [
+        "role:docs",
+        "type:task"
+      ]
+    },
+    {
+      "file": "c2.md",
+      "title": "Dashboard v1.1: EduLeaks branding, robustness note, QA fixes",
+      "assignees": [
+        "charlings"
+      ],
+      "milestone": "m3",
+      "labels": [
+        "role:engineering",
+        "type:task"
+      ]
+    },
+    {
+      "file": "c3.md",
+      "title": "Pitch deck and presentation script",
+      "assignees": [
+        "charlings"
+      ],
+      "milestone": "m3",
+      "labels": [
+        "role:pitch",
+        "type:task",
+        "priority:high"
+      ]
+    },
+    {
+      "file": "j4.md",
+      "title": "Fact-check every number in the deck and dashboard",
+      "assignees": [
+        "JaOnwude"
+      ],
+      "milestone": "m3",
+      "labels": [
+        "role:analysis",
+        "type:review"
+      ]
+    },
+    {
+      "file": "c4.md",
+      "title": "Final submission",
+      "assignees": [
+        "charlings"
+      ],
+      "milestone": "m4",
+      "labels": [
+        "role:engineering",
+        "type:task",
+        "priority:high"
+      ]
+    },
+    {
+      "file": "all.md",
+      "title": "Pitch rehearsal and Q&A prep (if shortlisted)",
+      "assignees": [
+        "charlings",
+        "JaOnwude",
+        "DevBonavee"
+      ],
+      "milestone": "m5",
+      "labels": [
+        "role:pitch",
+        "type:task"
+      ]
+    }
+  ]
+}

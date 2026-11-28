@@ -1,0 +1,54 @@
+name: Set up milestones and issues
+
+# Run once from the Actions tab ("Run workflow"). Safe to run again: it never duplicates
+# labels, milestones or issues, and it assigns anyone who has accepted their invite since.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  bootstrap:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/github-script@v7
+        with:
+          script: |
+            const fs = require('fs');
+            const plan = JSON.parse(fs.readFileSync('.github/bootstrap/plan.json', 'utf8'));
+            const { owner, repo } = context.repo;
+
+            const labels = (await github.paginate(github.rest.issues.listLabelsForRepo, { owner, repo, per_page: 100 })).map((l) => l.name);
+            for (const l of plan.labels) {
+              if (!labels.includes(l.name)) await github.rest.issues.createLabel({ owner, repo, ...l });
+            }
+
+            const existingMs = await github.paginate(github.rest.issues.listMilestones, { owner, repo, state: 'all', per_page: 100 });
+            const msNumber = {};
+            for (const m of plan.milestones) {
+              let found = existingMs.find((x) => x.title === m.title);
+              if (!found) found = (await github.rest.issues.createMilestone({ owner, repo, title: m.title, description: m.description, due_on: m.due_on })).data;
+              msNumber[m.key] = found.number;
+            }
+
+            const canAssign = {};
+            for (const u of plan.people) {
+              try { await github.rest.repos.checkCollaborator({ owner, repo, username: u }); canAssign[u] = true; }
+              catch (e) { canAssign[u] = false; core.warning(`${u} has not accepted the collaborator invite yet. Their issues stay unassigned; run this workflow again once they accept.`); }
+            }
+
+            const existing = (await github.paginate(github.rest.issues.listForRepo, { owner, repo, state: 'all', per_page: 100 })).filter((x) => !x.pull_request);
+            for (const i of plan.issues) {
+              const body = fs.readFileSync(`.github/bootstrap/issues/${i.file}`, 'utf8');
+              let issue = existing.find((x) => x.title === i.title);
+              if (!issue) {
+                issue = (await github.rest.issues.create({ owner, repo, title: i.title, body, labels: i.labels, milestone: msNumber[i.milestone] })).data;
+                core.info(`Created #${issue.number}: ${i.title}`);
+              }
+              const who = i.assignees.filter((u) => canAssign[u]);
+              if (who.length) await github.rest.issues.addAssignees({ owner, repo, issue_number: issue.number, assignees: who });
+            }
+            core.summary.addHeading('EduLeaks plan').addRaw(`${plan.issues.length} issues across ${plan.milestones.length} milestones.`).write();

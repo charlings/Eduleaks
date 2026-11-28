@@ -1,0 +1,111 @@
+rank,country,code,region,group,gender_flag,leak_index,access_leak,retention_leak,learning_leak,access_leak_score,retention_leak_score,learning_leak_score,primary_ner,secondary_ner,secondary_ner_girls,secondary_ner_boys,sec_gap_boys_minus_girls,enrol_year,lays,lays_year,lays_2018_eq_2020,out_of_school,oos_girls_share,oos_year,no_formal_edu_2020
+1,South Sudan,SSD,Sub-Saharan Africa,Double leak,Near parity,79.3,64.8,29.7,10.3,100.0,41.1,96.8,35.2,5.5,4.5,6.5,2.0,2015,2.51,2020.0,True,2003570.0,54.3,2015.0,
+2,Liberia,LBR,Sub-Saharan Africa,Double leak,Near parity,74.9,61.6,21.4,10.6,95.0,29.7,100.0,38.4,16.9,15.3,18.5,3.2,2014,2.21,2020.0,True,182065.0,58.6,2014.0,65.0
+3,Central African Republic,CAF,Sub-Saharan Africa,Double leak,Girls behind,73.2,33.7,52.7,10.1,51.9,72.9,94.9,66.3,13.6,9.4,17.8,8.4,2012,2.7,2020.0,False,738377.0,57.9,2012.0,21.0
+4,Niger,NER,Sub-Saharan Africa,Double leak,Girls behind,70.4,35.0,45.0,10.1,53.8,62.3,95.0,65.0,20.0,17.1,23.0,5.9,2017,2.68,2020.0,False,3615014.0,53.2,2017.0,67.0
+5,Chad,TCD,Sub-Saharan Africa,Double leak,Girls behind,70.0,26.9,54.3,10.0,41.3,75.2,93.5,73.1,18.8,12.3,25.4,13.1,2016,2.83,2020.0,False,2513503.0,58.6,2019.0,56.0
+6,Angola,AGO,Sub-Saharan Africa,Double leak,Near parity,68.4,24.2,64.5,8.6,37.1,89.4,78.7,75.8,11.3,10.1,12.5,2.4,2010,4.23,2020.0,True,2400425.0,61.2,2010.0,
+7,Mali,MLI,Sub-Saharan Africa,Double leak,Girls behind,66.5,41.1,29.0,10.2,63.3,40.1,96.1,58.9,29.9,26.8,33.0,6.1,2018,2.58,2020.0,False,2954880.0,52.6,2018.0,70.0
+8,Mozambique,MOZ,Sub-Saharan Africa,Double leak,Near parity,63.1,8.5,72.2,8.3,12.9,100.0,76.2,91.5,19.3,19.3,19.2,-0.1,2015,4.47,2020.0,False,2148321.0,56.8,2015.0,54.000004
+9,Tanzania,TZA,Sub-Saharan Africa,Double leak,Near parity,60.2,18.7,54.8,8.3,28.6,75.8,76.1,81.3,26.6,27.3,25.8,-1.5,2018,4.48,2020.0,False,,,,12.0
+10,Sudan,SDN,Sub-Saharan Africa,Double leak,Near parity,59.8,41.3,27.2,8.5,63.6,37.7,78.0,58.7,31.5,30.7,32.3,1.5,2011,4.3,2020.0,False,4659594.0,52.2,2011.0,50.0
+11,Mauritania,MRT,Sub-Saharan Africa,Double leak,Near parity,59.1,20.4,48.6,8.6,31.4,67.3,78.8,79.6,31.0,31.7,30.2,-1.5,2018,4.23,2020.0,False,430249.0,46.0,2019.0,
+12,Ethiopia,ETH,Sub-Saharan Africa,Double leak,Near parity,58.5,15.4,53.8,8.5,23.6,74.5,77.5,84.6,30.8,30.3,31.3,1.0,2015,4.35,2020.0,False,10300638.0,53.2,2015.0,38.0
+13,Burkina Faso,BFA,Sub-Saharan Africa,Double leak,Near parity,58.1,21.4,47.6,8.3,32.8,65.9,75.6,78.6,31.0,31.7,30.3,-1.4,2018,4.53,2020.0,False,2505385.0,48.4,2019.0,64.0
+14,Guinea,GIN,Sub-Saharan Africa,Double leak,Girls behind,57.6,23.1,44.7,8.2,35.6,61.9,75.2,76.9,32.2,25.6,38.7,13.2,2014,4.57,2020.0,False,1432010.0,58.8,2014.0,58.0
+15,Rwanda,RWA,Sub-Saharan Africa,Double leak,Boys behind,57.1,5.2,58.9,8.9,7.9,81.6,82.0,94.8,35.9,38.8,32.9,-5.9,2018,3.93,2020.0,False,547276.0,48.2,2019.0,20.0
+16,Burundi,BDI,Sub-Saharan Africa,Double leak,Boys behind,56.8,7.2,65.3,7.6,10.9,90.4,69.0,92.8,27.5,31.0,24.0,-7.0,2018,5.16,2020.0,False,837733.0,46.0,2019.0,34.0
+17,Sierra Leone,SLE,Sub-Saharan Africa,Double leak,Near parity,55.4,4.9,62.6,8.0,7.4,86.7,72.2,95.1,32.5,31.3,33.7,2.3,2015,4.85,2020.0,False,719750.0,49.2,2018.0,49.0
+18,Senegal,SEN,Sub-Saharan Africa,Double leak,Near parity,54.1,24.6,37.7,8.0,37.8,52.3,72.4,75.4,37.7,39.4,35.9,-3.5,2017,4.84,2020.0,False,,,,47.0
+19,Pakistan,PAK,Asia,Double leak,Girls behind,53.9,32.6,30.1,7.7,50.2,41.7,69.9,67.4,37.3,34.2,40.4,6.2,2018,5.08,2020.0,False,,,,43.0
+20,Eswatini,SWZ,Sub-Saharan Africa,Double leak,Boys behind,52.9,15.8,42.4,8.3,24.3,58.8,75.7,84.2,41.7,47.1,36.4,-10.7,2015,4.53,2020.0,True,42391.0,52.6,2015.0,6.0
+21,Papua New Guinea,PNG,Oceania,Double leak,Girls behind,52.7,26.4,41.3,6.8,40.7,57.1,60.2,73.6,32.3,29.2,35.4,6.2,2016,6.0,2020.0,False,458849.0,58.4,2016.0,
+22,Cote d'Ivoire,CIV,Sub-Saharan Africa,Double leak,Girls behind,52.3,9.7,50.1,8.0,14.8,69.4,72.7,90.3,40.2,35.1,45.3,10.3,2018,4.81,2020.0,False,2241829.0,57.3,2019.0,35.0
+23,Yemen,YEM,Asia,Double leak,Girls behind,51.5,15.9,36.6,8.6,24.5,50.7,79.3,84.1,47.5,40.2,54.7,14.5,2016,4.18,2020.0,True,2211633.0,61.2,2016.0,
+24,Togo,TGO,Sub-Saharan Africa,Double leak,Girls behind,47.8,9.1,49.9,6.8,13.9,69.1,60.5,90.9,41.0,33.5,48.5,15.1,2017,5.97,2020.0,False,507325.0,62.1,2017.0,
+25,Cameroon,CMR,Sub-Saharan Africa,Double leak,Girls behind,47.7,5.5,48.5,7.5,8.4,67.1,67.7,94.5,46.0,43.0,48.9,5.9,2016,5.29,2020.0,False,1697032.0,59.0,2015.0,12.0
+26,Comoros,COM,Sub-Saharan Africa,Double leak,Near parity,47.0,19.2,30.4,7.7,29.6,42.0,69.3,80.8,50.4,51.7,49.1,-2.6,2018,5.13,2020.0,False,61985.0,47.9,2018.0,19.0
+27,Honduras,HND,North America & Caribbean,Double leak,Boys behind,46.5,19.9,36.3,6.7,30.6,50.2,58.8,80.1,43.8,46.7,41.0,-5.8,2017,6.13,2020.0,True,619551.0,46.4,2019.0,11.0
+28,Lesotho,LSO,Sub-Saharan Africa,Double leak,Boys behind,46.5,9.4,49.2,6.5,14.4,68.1,56.9,90.6,41.4,50.0,32.7,-17.3,2016,6.31,2020.0,True,68886.0,41.5,2016.0,6.0
+29,Vanuatu,VUT,Oceania,Double leak,Near parity,45.9,20.1,30.9,7.2,30.9,42.8,64.1,79.9,49.0,49.8,48.1,-1.7,2015,5.62,2020.0,False,10827.0,50.6,2015.0,11.0
+30,Guatemala,GTM,North America & Caribbean,Double leak,Near parity,45.6,13.1,43.1,6.5,20.1,59.7,57.1,86.9,43.8,43.0,44.5,1.6,2018,6.3,2020.0,False,1312521.0,50.8,2018.0,19.0
+31,Myanmar,MMR,Asia,Double leak,Near parity,43.2,11.0,44.0,6.0,16.8,60.8,51.9,89.0,45.1,45.9,44.2,-1.8,2010,6.79,2020.0,False,1824113.0,48.7,2018.0,6.0
+32,Marshall Islands,MHL,Oceania,Double leak,Boys behind,43.0,26.8,17.3,7.2,41.2,23.9,63.8,73.2,55.9,58.4,53.4,-5.0,2016,5.66,2020.0,False,5485.0,47.8,2019.0,
+33,Nicaragua,NIC,North America & Caribbean,Double leak,Boys behind,41.4,5.1,46.4,6.1,7.7,64.2,52.4,94.9,48.5,52.4,44.6,-7.8,2010,6.75,2020.0,True,165273.0,42.1,2010.0,15.000001
+34,Ghana,GHA,Sub-Saharan Africa,Double leak,Near parity,40.6,13.8,28.9,6.9,21.2,40.0,60.6,86.2,57.3,57.9,56.6,-1.2,2019,5.96,2020.0,False,760252.0,45.0,2019.0,29.0
+35,Tuvalu,TUV,Oceania,Learning leak,Boys behind,40.4,23.9,17.5,6.8,36.7,24.3,60.2,76.1,58.6,63.4,53.8,-9.6,2016,6.0,2020.0,False,860.0,47.3,2019.0,
+36,Laos,LAO,Asia,Double leak,Near parity,38.0,8.5,31.4,6.6,13.0,43.5,57.6,91.5,60.0,59.4,60.7,1.3,2018,6.25,2020.0,False,413079.0,51.3,2019.0,17.0
+37,East Timor,TLS,Asia,Double leak,Boys behind,36.6,7.7,29.5,6.5,11.7,40.9,57.1,92.3,62.8,67.0,58.6,-8.4,2018,6.29,2020.0,False,41180.0,40.5,2019.0,21.0
+38,Morocco,MAR,North Africa,Double leak,Near parity,35.9,3.1,33.4,6.5,4.6,46.3,56.9,96.9,63.5,63.2,63.7,0.6,2017,6.32,2020.0,False,682493.0,53.1,2019.0,34.0
+39,Panama,PAN,North America & Caribbean,Learning leak,Near parity,35.8,13.8,22.4,6.3,21.1,31.0,55.2,86.2,63.8,65.9,61.7,-4.2,2017,6.48,2020.0,False,176478.0,47.8,2017.0,4.0
+40,South Africa,ZAF,Sub-Saharan Africa,Learning leak,Boys behind,35.0,13.0,15.0,7.2,19.9,20.8,64.4,87.0,72.0,78.5,65.4,-13.1,2017,5.6,2020.0,False,1724567.0,46.3,2018.0,4.0
+41,India,IND,Asia,Enrolment leak,Near parity,34.3,7.7,30.6,5.7,11.7,42.4,48.6,92.3,61.7,62.4,60.9,-1.5,2013,7.1,2020.0,False,61173732.0,44.8,2013.0,27.000002
+42,Bhutan,BTN,Asia,Learning leak,Boys behind,33.2,12.0,17.7,6.5,18.3,24.5,56.8,88.0,70.3,76.5,64.1,-12.4,2018,6.33,2020.0,False,22162.0,36.4,2018.0,39.0
+43,Paraguay,PRY,South America,Learning leak,Near parity,33.0,12.8,21.3,5.8,19.6,29.5,50.0,87.2,65.9,66.0,65.8,-0.2,2012,6.98,2020.0,True,256631.0,51.5,2012.0,3.0
+44,El Salvador,SLV,North America & Caribbean,On track,Near parity,32.9,19.0,19.2,5.2,29.2,26.5,43.0,81.0,61.8,62.6,61.1,-1.4,2018,7.64,2020.0,False,282402.0,49.7,2018.0,12.0
+45,Jordan,JOR,Asia,On track,Near parity,32.5,19.1,18.3,5.1,29.4,25.3,42.7,80.9,62.6,63.5,61.7,-1.8,2018,7.67,2020.0,False,705567.0,49.5,2019.0,6.0
+46,Dominican Republic,DOM,North America & Caribbean,Learning leak,Boys behind,32.0,7.3,22.1,6.3,11.1,30.5,54.3,92.7,70.7,74.5,66.8,-7.8,2018,6.56,2020.0,False,205006.0,47.1,2019.0,1.0
+47,Nauru,NRU,Oceania,Learning leak,Girls behind,32.0,19.8,7.7,6.3,30.4,10.7,54.8,80.2,72.5,68.2,76.8,8.6,2012,6.51,2020.0,False,353.0,52.7,2016.0,
+48,Philippines,PHL,Asia,Enrolment leak,Boys behind,30.9,4.9,29.3,5.3,7.4,40.6,44.5,95.1,65.7,71.3,60.2,-11.2,2015,7.49,2020.0,False,1206755.0,37.9,2015.0,1.0
+49,Jamaica,JAM,North America & Caribbean,On track,Near parity,29.3,19.0,7.0,5.8,29.1,9.7,49.1,81.0,74.0,76.3,71.7,-4.6,2018,7.06,2020.0,False,94999.0,47.6,2019.0,1.0
+50,Indonesia,IDN,Asia,On track,Near parity,23.8,6.6,14.7,5.0,10.0,20.3,41.0,93.4,78.8,79.9,77.6,-2.2,2018,7.83,2020.0,False,6991253.0,50.0,2018.0,5.0
+51,Moldova,MDA,Europe,On track,Near parity,22.9,13.7,8.4,4.5,21.0,11.6,36.2,86.3,77.9,77.6,78.3,0.7,2018,8.29,2020.0,False,70875.0,50.4,2019.0,0.0
+52,Brazil,BRA,South America,On track,Near parity,22.2,5.3,13.0,4.9,8.0,18.0,40.6,94.7,81.7,83.6,79.8,-3.8,2015,7.87,2020.0,False,2552313.0,44.6,2011.0,6.0
+53,Uruguay,URY,South America,On track,Boys behind,22.0,3.4,19.9,4.3,5.0,27.5,33.4,96.6,76.7,79.9,73.6,-6.3,2014,8.55,2020.0,False,18966.0,33.1,2017.0,1.0
+54,Colombia,COL,South America,On track,Boys behind,21.6,7.1,15.4,4.2,10.8,21.3,32.7,92.9,77.5,80.2,74.9,-5.3,2018,8.62,2020.0,False,635516.0,44.8,2018.0,5.0
+55,Malaysia,MYS,Asia,Enrolment leak,Boys behind,21.6,0.1,25.2,3.9,0.0,34.8,29.9,99.9,74.7,77.5,71.9,-5.6,2014,8.89,2020.0,False,821680.0,41.9,2017.0,5.0
+56,Iran,IRN,Asia,On track,Girls behind,21.5,2.1,17.5,4.6,3.0,24.2,37.2,97.9,80.4,77.9,82.9,5.0,2012,8.19,2020.0,True,1028471.0,54.5,2017.0,12.0
+57,Romania,ROU,Europe,On track,Near parity,20.9,17.8,0.0,4.4,27.3,0.0,35.3,82.2,82.9,83.3,82.4,-0.9,2017,8.37,2020.0,False,370861.0,47.7,2018.0,1.0
+58,Peru,PER,South America,On track,Near parity,20.8,7.3,13.5,4.2,11.0,18.7,32.6,92.7,79.2,80.0,78.4,-1.6,2015,8.63,2020.0,False,260640.0,70.3,2018.0,4.0
+59,Saint Vincent and the Grenadines,VCT,North America & Caribbean,On track,Near parity,20.3,9.6,3.0,5.1,14.6,4.2,42.3,90.4,87.4,88.6,86.3,-2.3,2014,7.71,2020.0,False,585.0,49.6,2017.0,1.0
+60,Saint Lucia,LCA,North America & Caribbean,On track,Near parity,20.2,4.6,14.1,4.3,6.9,19.5,34.2,95.4,81.3,81.7,80.9,-0.8,2018,8.48,2020.0,False,2083.0,45.3,2019.0,1.0
+61,Palestine,PSE,Asia,On track,Boys behind,19.0,5.2,7.5,4.8,7.8,10.4,38.7,94.8,87.3,91.2,83.4,-7.9,2018,8.05,2020.0,False,110006.0,34.3,2019.0,5.0
+62,Armenia,ARM,Asia,On track,Near parity,18.9,4.8,7.4,4.8,7.2,10.3,39.3,95.2,87.8,88.1,87.5,-0.6,2011,7.99,2020.0,False,44799.0,37.5,2019.0,0.0
+63,Sri Lanka,LKA,Asia,On track,Near parity,18.5,5.1,9.6,4.4,7.7,13.2,34.4,94.9,85.3,86.9,83.7,-3.1,2011,8.46,2020.0,False,222092.0,45.2,2018.0,
+64,Costa Rica,CRI,North America & Caribbean,On track,Near parity,18.1,3.7,14.4,3.8,5.5,20.0,28.8,96.3,81.9,83.9,79.9,-3.9,2017,8.99,2020.0,False,13659.0,39.5,2019.0,2.0
+65,Azerbaijan,AZE,Asia,On track,Near parity,17.7,7.6,3.9,4.5,11.6,5.4,36.3,92.4,88.5,88.2,88.9,0.7,2018,8.28,2020.0,False,57966.0,39.8,2019.0,1.0
+66,Bulgaria,BGR,Europe,On track,Near parity,17.6,13.6,0.0,4.1,20.8,0.0,32.0,86.4,89.0,87.9,90.2,2.3,2017,8.69,2020.0,False,103302.0,51.5,2018.0,1.0
+67,Antigua and Barbuda,ATG,North America & Caribbean,On track,Near parity,17.4,5.8,6.5,4.4,8.8,9.0,34.6,94.2,87.7,86.6,88.8,2.2,2017,8.44,2020.0,False,496.0,41.9,2018.0,
+68,Albania,ALB,Europe,On track,Near parity,17.3,8.0,7.6,3.9,12.2,10.5,29.2,92.0,84.4,85.0,83.8,-1.2,2013,8.95,2020.0,False,31277.0,31.0,2019.0,1.0
+69,Saudi Arabia,SAU,Asia,On track,Near parity,16.2,5.5,0.0,4.9,8.3,0.0,40.4,94.5,96.3,94.1,98.5,4.4,2018,7.89,2020.0,False,155713.0,70.6,2016.0,8.0
+70,Oman,OMN,Asia,On track,Near parity,15.8,4.5,5.8,4.2,6.8,8.0,32.5,95.5,89.7,88.4,90.9,2.5,2011,8.64,2020.0,False,28032.0,56.6,2018.0,
+71,Georgia,GEO,Asia,On track,Near parity,15.6,2.1,5.4,4.5,3.1,7.5,36.3,97.9,92.5,93.5,91.4,-2.1,2016,8.27,2020.0,False,9354.0,25.5,2019.0,0.0
+72,Slovakia,SVK,Europe,On track,Near parity,15.4,16.9,0.0,3.0,25.9,0.0,20.3,83.1,84.8,85.3,84.2,-1.1,2017,9.8,2020.0,False,46056.0,48.5,2018.0,0.0
+73,Turkey,TUR,Asia,On track,Near parity,15.3,12.1,0.7,3.6,18.5,0.9,26.3,87.9,87.2,86.0,88.4,2.3,2017,9.23,2020.0,False,1521931.0,51.0,2018.0,5.0
+74,Montenegro,MNE,Europe,On track,Near parity,15.0,4.3,6.4,3.9,6.4,8.8,29.7,95.7,89.4,90.0,88.7,-1.3,2017,8.91,2020.0,False,5918.0,44.2,2019.0,1.0
+75,Uzbekistan,UZB,Asia,On track,Near parity,14.9,5.9,6.0,3.7,9.0,8.3,27.3,94.1,88.1,87.8,88.3,0.6,2014,9.13,2020.0,False,267326.0,58.6,2019.0,
+76,Luxembourg,LUX,Europe,On track,Near parity,14.2,5.1,10.4,3.0,7.7,14.4,20.4,94.9,84.5,86.4,82.6,-3.8,2015,9.8,2020.0,False,6537.0,47.3,2018.0,4.0
+77,Chile,CHL,South America,On track,Near parity,13.6,5.3,6.1,3.4,8.0,8.4,24.5,94.7,88.7,89.9,87.5,-2.4,2017,9.41,2020.0,False,91430.0,53.6,2018.0,2.0
+78,Ukraine,UKR,Europe,On track,Near parity,13.5,8.3,6.0,2.9,12.7,8.3,19.6,91.7,85.7,86.1,85.3,-0.8,2014,9.87,2020.0,False,258676.0,41.3,2014.0,0.0
+79,Bahrain,BHR,Asia,On track,Boys behind,13.1,3.3,6.3,3.5,4.9,8.8,25.7,96.7,90.4,93.8,87.0,-6.8,2018,9.29,2020.0,False,11274.0,28.1,2019.0,5.0
+80,Switzerland,CHE,Europe,On track,Near parity,11.8,6.3,12.6,1.9,9.6,17.4,8.4,93.7,81.1,80.1,82.2,2.1,2012,10.93,2020.0,False,65832.0,54.1,2018.0,0.0
+81,Serbia,SRB,Europe,On track,Near parity,10.8,5.4,2.5,3.1,8.2,3.4,20.8,94.6,92.1,92.5,91.6,-0.9,2018,9.75,2020.0,False,45473.0,44.9,2019.0,1.0
+82,Croatia,HRV,Europe,On track,Near parity,10.8,12.4,0.0,2.4,18.9,0.0,13.6,87.6,94.4,95.7,93.0,-2.7,2011,10.45,2020.0,False,28304.0,34.5,2018.0,1.0
+83,Hungary,HUN,Europe,On track,Near parity,10.5,9.2,1.5,2.5,14.0,2.1,15.4,90.8,89.3,89.5,89.1,-0.5,2017,10.27,2020.0,False,76683.0,48.2,2018.0,0.0
+84,Germany,DEU,Europe,On track,Near parity,9.6,9.6,5.0,1.8,14.6,6.9,7.4,90.4,85.5,85.2,85.7,0.4,2016,11.03,2020.0,False,584808.0,46.7,2018.0,1.0
+85,Greece,GRC,Europe,On track,Near parity,9.3,1.8,4.9,2.8,2.6,6.8,18.6,98.2,93.3,92.6,94.0,1.4,2017,9.96,2020.0,False,37796.0,55.0,2018.0,1.0
+86,Austria,AUT,Europe,On track,Near parity,9.3,11.1,1.5,1.9,17.0,2.1,8.7,88.9,87.4,87.5,87.2,-0.3,2016,10.91,2020.0,False,35063.0,45.3,2018.0,0.0
+87,Czechia,CZE,Europe,On track,Near parity,8.2,11.8,0.0,1.7,18.1,0.0,6.5,88.2,88.9,89.8,88.0,-1.9,2014,11.12,2020.0,False,18394.0,45.9,2018.0,0.0
+88,Iceland,ISL,Europe,On track,Near parity,8.1,0.5,9.4,2.1,0.7,13.1,10.7,99.5,90.0,91.3,88.7,-2.5,2016,10.72,2020.0,False,2260.0,42.2,2018.0,0.0
+89,United States,USA,North America & Caribbean,On track,Near parity,7.8,5.4,2.2,2.3,8.1,3.0,12.4,94.6,92.5,93.0,91.9,-1.1,2017,10.56,2020.0,False,634451.0,45.7,2018.0,0.0
+90,Denmark,DNK,Europe,On track,Near parity,7.1,1.6,8.9,1.7,2.3,12.4,6.7,98.4,89.5,91.3,87.6,-3.7,2015,11.1,2020.0,False,25708.0,43.9,2018.0,0.0
+91,Italy,ITA,Europe,On track,Near parity,7.1,4.4,1.0,2.4,6.6,1.3,13.5,95.6,94.7,95.3,94.1,-1.2,2017,10.45,2020.0,False,279576.0,47.6,2018.0,1.0
+92,Macao,MAC,Asia,On track,Near parity,6.9,3.6,9.9,1.2,5.4,13.7,1.7,96.4,86.5,88.4,84.6,-3.9,2018,11.57,2020.0,False,2342.0,41.7,2019.0,2.0
+93,Russia,RUS,Europe,On track,Near parity,6.4,5.6,1.3,1.9,8.5,1.8,8.8,94.4,93.1,93.3,92.9,-0.4,2014,10.9,2020.0,False,109649.0,44.2,2018.0,0.0
+94,Belarus,BLR,Europe,On track,Near parity,5.9,5.1,0.0,2.0,7.7,0.0,10.0,94.9,95.7,96.2,95.1,-1.1,2018,10.78,2020.0,False,12686.0,48.7,2018.0,0.0
+95,Spain,ESP,Europe,On track,Near parity,5.8,2.7,0.4,2.3,4.0,0.5,12.8,97.3,96.9,97.8,96.1,-1.7,2017,10.51,2020.0,False,118762.0,40.3,2018.0,1.0
+96,Latvia,LVA,Europe,On track,Near parity,5.6,3.7,2.5,1.8,5.5,3.4,8.0,96.3,93.8,94.9,92.7,-2.2,2017,10.98,2020.0,False,4185.0,36.5,2018.0,0.0
+97,Australia,AUS,Oceania,On track,Near parity,5.5,3.6,4.1,1.6,5.4,5.7,5.4,96.4,92.3,92.7,91.9,-0.8,2017,11.22,2020.0,False,85603.0,44.0,2018.0,0.0
+98,Cyprus,CYP,Asia,On track,Near parity,5.1,2.5,2.2,1.9,3.7,3.0,8.6,97.5,95.3,95.4,95.3,-0.1,2017,10.92,2020.0,True,2253.0,59.6,2018.0,0.0
+99,France,FRA,Europe,On track,Near parity,4.4,1.2,4.9,1.5,1.6,6.7,4.9,98.8,94.0,94.7,93.3,-1.4,2016,11.27,2020.0,False,144099.0,42.7,2018.0,1.0
+100,Belgium,BEL,Europe,On track,Near parity,4.3,1.2,3.8,1.6,1.7,5.3,5.8,98.8,94.9,95.1,94.8,-0.3,2017,11.18,2020.0,False,13833.0,46.7,2018.0,2.0
+101,Poland,POL,Europe,On track,Near parity,4.2,4.2,1.7,1.4,6.3,2.3,3.8,95.8,94.1,94.2,93.9,-0.3,2017,11.37,2020.0,False,111932.0,50.2,2018.0,0.0
+102,Portugal,PRT,Europe,On track,Near parity,4.0,2.4,2.9,1.5,3.6,4.0,4.5,97.6,94.7,95.3,94.0,-1.3,2017,11.31,2020.0,False,5326.0,93.3,2018.0,3.0
+103,Norway,NOR,Europe,On track,Near parity,3.9,0.2,4.5,1.6,0.1,6.2,5.3,99.8,95.4,95.6,95.1,-0.4,2014,11.23,2020.0,False,15843.0,48.4,2018.0,0.0
+104,Netherlands,NLD,Europe,On track,Near parity,3.9,1.3,5.5,1.3,1.9,7.6,2.1,98.7,93.2,93.7,92.6,-1.1,2017,11.54,2020.0,False,21593.0,26.9,2018.0,3.0
+105,Slovenia,SVN,Europe,On track,Near parity,3.7,1.8,3.4,1.4,2.7,4.6,3.9,98.2,94.8,95.6,94.0,-1.5,2014,11.37,2020.0,False,2529.0,33.3,2018.0,0.0
+106,Estonia,EST,Europe,On track,Near parity,3.3,6.3,0.0,1.1,9.6,0.0,0.2,93.7,94.4,95.5,93.3,-2.2,2017,11.72,2020.0,False,2809.0,41.9,2018.0,0.0
+107,New Zealand,NZL,Oceania,On track,Near parity,3.0,1.5,2.4,1.4,2.2,3.3,3.7,98.5,96.1,97.0,95.3,-1.7,2016,11.39,2020.0,False,8391.0,24.8,2018.0,0.0
+108,United Kingdom,GBR,Europe,On track,Near parity,2.0,0.5,2.4,1.3,0.6,3.3,2.1,99.5,97.1,97.2,97.0,-0.2,2017,11.54,2020.0,False,162719.0,48.7,2018.0,1.0
+109,Finland,FIN,Europe,On track,Near parity,1.8,1.4,2.5,1.1,1.9,3.5,0.0,98.6,96.1,96.4,95.8,-0.6,2017,11.74,2020.0,False,11564.0,53.0,2018.0,0.0
+110,South Korea,KOR,Asia,On track,Near parity,1.5,2.7,0.0,1.1,4.1,0.0,0.6,97.3,98.0,97.8,98.2,0.4,2017,11.68,2020.0,False,125018.0,50.8,2018.0,2.0

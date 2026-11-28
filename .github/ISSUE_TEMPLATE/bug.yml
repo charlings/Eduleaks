@@ -1,0 +1,41 @@
+name: Bug report
+description: Something in the dashboard, report or data looks wrong
+labels: ["type:bug"]
+body:
+  - type: input
+    id: where
+    attributes:
+      label: Where
+      description: Which part? (e.g. dashboard map, priority table, notebook cell, README)
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened, and what you expected
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      placeholder: "1. Open the dashboard on a phone\n2. Scroll to ...\n3. Tap ..."
+  - type: dropdown
+    id: device
+    attributes:
+      label: Device
+      options: ["Laptop / desktop", "Phone", "Tablet", "Not device-specific"]
+    validations:
+      required: true
+  - type: dropdown
+    id: severity
+    attributes:
+      label: How bad is it?
+      options: ["Wrong number or broken feature", "Confusing to a reader", "Cosmetic"]
+    validations:
+      required: true
+  - type: textarea
+    id: screenshot
+    attributes:
+      label: Screenshot
+      description: Paste or drag an image here.
