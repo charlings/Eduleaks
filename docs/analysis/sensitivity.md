@@ -4,7 +4,7 @@ Owner: @JaOnwude · Script: `scripts/sensitivity.py` · Outputs: `data/processed
 
 ## Headline for the pitch
 
-> **Whichever way we weight the three leaks, the same countries come out on top.** In seven alternative weightings and an outlier-proof scaling, 16–19 of today's top 20 stay in the top 20, and the full ranking correlates at 0.97 or more with the baseline. Across 1,000 random weightings, every one of today's top 20 stays in the top 20 in most runs. Central African Republic, Niger, Chad, Angola, Mauritania, Burkina Faso, Guinea and Tanzania do so in at least 99.8% of runs.
+> **Whichever way we weight the three leaks, the same countries come out on top.** In six alternative weightings and an outlier-proof scaling, 16–19 of today's top 20 stay in the top 20, and the full ranking correlates at 0.97 or more with the baseline. Across 1,000 random weightings, every one of today's top 20 stays in the top 20 in most runs. Central African Republic, Niger, Chad, Angola, Mauritania, Burkina Faso, Guinea and Tanzania do so in at least 99.8% of runs.
 
 ## What we tested
 
