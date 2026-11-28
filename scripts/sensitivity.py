@@ -32,6 +32,11 @@ def index(scores, w):
     return scores.values @ (w / w.sum())
 
 
+def spearman(a, b):
+    """Spearman rank correlation = Pearson correlation of average ranks (no scipy needed)."""
+    return a.rank().corr(b.rank())
+
+
 def ranks(values):
     return pd.Series(values, index=c.index).rank(ascending=False, method="min")
 
@@ -51,7 +56,7 @@ base_group = group()
 def compare_rank(name, kind, r):
     top = set(r[r <= TOP].index)
     return {"scenario": name, "kind": kind, "top20_kept": len(top & base_top),
-            "spearman": round(base_rank.corr(r, method="spearman"), 3),
+            "spearman": round(spearman(base_rank, r), 3),
             "max_rank_shift": int((r - base_rank).abs().max()), "groups_changed": 0,
             "double_leak_n": int((base_group == "Double leak").sum())}
 
@@ -78,7 +83,7 @@ for w in rng.dirichlet([1, 1, 1], N_RANDOM):
     top = r <= TOP
     in_top += top
     kept.append(len(set(r[top].index) & base_top))
-    rhos.append(base_rank.corr(r, method="spearman"))
+    rhos.append(spearman(base_rank, r))
 rows.append({"scenario": f"{N_RANDOM} random weightings (median)", "kind": "random weights",
              "top20_kept": int(np.median(kept)), "spearman": round(float(np.median(rhos)), 3),
              "max_rank_shift": None, "groups_changed": 0, "double_leak_n": int((base_group == "Double leak").sum())})
