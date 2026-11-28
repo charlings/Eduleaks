@@ -1,0 +1,20 @@
+scenario,kind,top20_kept,spearman,max_rank_shift,groups_changed,double_leak_n
+Baseline: equal weights (1/3 each),weights (access / retention / learning),20.0,1.0,0.0,0,37
+Learning-heavy (0.25 / 0.25 / 0.50),weights (access / retention / learning),19.0,0.998,7.0,0,37
+Retention-heavy (0.25 / 0.50 / 0.25),weights (access / retention / learning),18.0,0.992,9.0,0,37
+Access-heavy (0.50 / 0.25 / 0.25),weights (access / retention / learning),19.0,0.991,14.0,0,37
+Learning + retention only (0 / 0.5 / 0.5),weights (access / retention / learning),17.0,0.982,18.0,0,37
+Drop learning (0.5 / 0.5 / 0),weights (access / retention / learning),19.0,0.972,29.0,0,37
+Drop retention (0.5 / 0 / 0.5),weights (access / retention / learning),16.0,0.97,24.0,0,37
+"Percentile-rank scaling, equal weights",scaling,17.0,0.985,20.0,0,37
+1000 random weightings (median),random weights,18.0,0.985,,0,37
+1000 random weightings (worst 5%),random weights,14.0,0.916,,0,37
+"Thresholds: leak >= 20 pp, LAYS < 6",group thresholds,,,,15,28
+"Thresholds: leak >= 20 pp, LAYS < 7",group thresholds,,,,4,41
+"Thresholds: leak >= 20 pp, LAYS < 8",group thresholds,,,,14,43
+"Thresholds: leak >= 25 pp, LAYS < 6",group thresholds,,,,15,28
+"Thresholds: leak >= 25 pp, LAYS < 7",group thresholds,,,,0,37
+"Thresholds: leak >= 25 pp, LAYS < 8",group thresholds,,,,10,39
+"Thresholds: leak >= 30 pp, LAYS < 6",group thresholds,,,,19,26
+"Thresholds: leak >= 30 pp, LAYS < 7",group thresholds,,,,5,34
+"Thresholds: leak >= 30 pp, LAYS < 8",group thresholds,,,,14,35
