@@ -8,7 +8,7 @@
 
 | | |
 |---|---|
-| **Interactive dashboard** | https://claude.ai/artifact/SEHE9foz7TyEgRKGSTWCr5 |
+| **Interactive dashboard** | https://charlings.github.io/Eduleaks/dashboard/ (opens for anyone) · original on claude.ai, needs a free sign-in: https://claude.ai/artifact/SEHE9foz7TyEgRKGSTWCr5 |
 | **Report (notebook)** | https://charlings.github.io/Eduleaks/ |
 | **Pitch deck** | https://claude.ai/artifact/8ZojAdBK2a6EWfYdQSQUx9 · PDF: [docs/pitch/eduleaks-deck.pdf](docs/pitch/eduleaks-deck.pdf) · script: [docs/pitch/script.md](docs/pitch/script.md) |
 
