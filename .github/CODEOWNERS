@@ -1,0 +1,11 @@
+# Reviewers are requested automatically for changes in these paths.
+*                    @charlings
+/scripts/            @JaOnwude @charlings
+/tests/              @JaOnwude @charlings
+/data/               @JaOnwude @charlings
+/docs/analysis/      @JaOnwude
+/docs/research/      @DevBonavee @charlings
+/docs/case-studies/  @DevBonavee @JaOnwude
+/docs/outreach/      @DevBonavee @charlings
+/dashboard/          @charlings @DevBonavee
+/.github/            @charlings
