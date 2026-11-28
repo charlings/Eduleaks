@@ -1,0 +1,36 @@
+country,baseline_rank,share_of_runs_in_top20
+Central African Republic,3,1.0
+Niger,4,1.0
+Chad,5,1.0
+Angola,6,1.0
+Mauritania,11,1.0
+Burkina Faso,13,1.0
+Guinea,14,1.0
+Tanzania,9,0.998
+South Sudan,1,0.94
+Ethiopia,12,0.94
+Mali,7,0.867
+Liberia,2,0.86
+Mozambique,8,0.825
+Sudan,10,0.739
+Rwanda,15,0.735
+Eswatini,20,0.698
+Senegal,18,0.669
+Sierra Leone,17,0.625
+Burundi,16,0.614
+Papua New Guinea,21,0.561
+Pakistan,19,0.525
+Cote d'Ivoire,22,0.482
+Yemen,23,0.395
+Marshall Islands,31,0.246
+Cameroon,25,0.227
+Togo,24,0.223
+Lesotho,28,0.175
+Comoros,26,0.163
+Honduras,27,0.127
+Tuvalu,35,0.121
+Vanuatu,29,0.109
+Nicaragua,33,0.083
+Myanmar,32,0.037
+Guatemala,30,0.014
+Nauru,47,0.002
