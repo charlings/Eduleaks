@@ -431,8 +431,9 @@ function valueDraw(name, src) {
     if (d.status !== 'ok' || !d.data || !d.data[0]) { dashOut(el); return; }
     const f = el.dataset.f, s = document.createElement('span');
     s.dataset.source = src; s.dataset.field = f; s.dataset.row = '0';
-    s.textContent = fmtU(d.data[0][f], el.dataset.u);
-    el.replaceChildren(s);
+    const t = fmtU(d.data[0][f], el.dataset.u);
+    const m = /^([+]?)([\d.]+)M$/.exec(t);
+    if (m) { s.textContent = m[2]; el.replaceChildren(m[1], s, 'M'); } else { s.textContent = t; el.replaceChildren(s); }
   });
 }
 valueDraw('kv', 'kpi');
