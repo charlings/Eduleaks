@@ -124,7 +124,7 @@
   <div class="wel-grid2">
     <div class="wel-card" id="chart-scatter">
       <h3 class="wel-h3">Where children drop out, the ones who stay learn less</h3>
-      <p class="wel-cap">Each dot is a country. Primary-to-secondary drop-off (percentage points) against learning-adjusted years of school. Dashed lines mark the group thresholds (25 points, 7 years).</p>
+      <p class="wel-cap">Each dot is a country. Primary-to-secondary drop-off (percentage points) against learning-adjusted years of school. Dashed lines mark the group thresholds (25 points, 7 years). A country can also count as losing children through its access leak (children who never enrol in primary), which this axis does not show. That is why Liberia and the Marshall Islands are red left of the line; hover a dot to see its access leak.</p>
       <div class="wel-chart wel-tall" data-draw="scatter" data-source="countries"></div>
     </div>
     <div class="wel-card" id="chart-map">
@@ -195,7 +195,8 @@
     <div class="wel-card" id="profile-action">
       <h3 class="wel-h3">Recommended action</h3>
       <span data-draw="paction"></span>
-      <div class="wel-action" data-g="Double leak"><p><b>Fix retention first, then quality.</b> Children are lost before secondary school and those who stay learn little, so new textbooks and buildings are under-used twice.</p><ul><li>Transition support at the end of primary: bursaries, school meals, girls' and boys' retention programmes where the gender flag shows a gap</li><li>Shared, reusable classroom kits and textbook-lending libraries instead of one-off printing</li><li>Foundational literacy and numeracy with sustainability examples (water, waste, energy) built into the lessons</li></ul></div>
+      <div class="wel-action" data-g="Double leak" data-lead="access"><p><b>Get children into primary first, then keep them learning.</b> Many primary-age children never enrol, and those who do learn little, so classrooms and textbooks reach only part of the children they were bought for.</p><ul><li>Schools close to home and school meals: new nearby schools raised primary enrolment by 20 points in Burkina Faso, and meals raise attendance</li><li>Shared, reusable classroom kits and textbook-lending libraries, so each new pupil does not mean new printing</li><li>Foundational literacy and numeracy with sustainability examples (water, waste, energy) built into the lessons</li></ul></div>
+      <div class="wel-action" data-g="Double leak" data-lead="retention"><p><b>Fix retention first, then quality.</b> Children are lost before secondary school and those who stay learn little, so new textbooks and buildings are under-used twice.</p><ul><li>Transition support at the end of primary: bursaries, school meals, girls' and boys' retention programmes where the gender flag shows a gap</li><li>Shared, reusable classroom kits and textbook-lending libraries instead of one-off printing</li><li>Foundational literacy and numeracy with sustainability examples (water, waste, energy) built into the lessons</li></ul></div>
       <div class="wel-action" data-g="Learning leak"><p><b>Children are in school but not learning.</b> The money reaches classrooms; it is the learning that leaks.</p><ul><li>Structured lesson plans and teacher coaching, delivered as reusable, durable materials</li><li>Digital content on shared, refurbished devices rather than new hardware per pupil</li><li>Sustainability and circular-economy topics taught through literacy, maths and science</li></ul></div>
       <div class="wel-action" data-g="Enrolment leak"><p><b>Learning is reasonable, but children are lost.</b> The system works for those who stay; the waste is in children who never enrol or never reach secondary.</p><ul><li>More secondary places close to home and support for the move from primary to secondary</li><li>Second-chance and accelerated programmes for children who left</li><li>Reuse materials across cohorts so expansion does not multiply waste</li></ul></div>
       <div class="wel-action" data-g="On track"><p><b>Ready to lead on SDG 12.</b> Children stay and learn, so this is where full sustainability and circular-economy curricula can be scaled first.</p><ul><li>Whole-school sustainability programmes: waste audits, repair and reuse projects</li><li>Circulate surplus learning materials to Double-leak countries</li><li>Use as a source of curricula and teacher-training partnerships</li></ul></div>
@@ -505,7 +506,7 @@ dash.draw('scatter', (el) => {
   svg.append('g').selectAll('circle').data(d.data).join('circle')
     .attr('cx', (c) => x(+c.retention_leak)).attr('cy', (c) => y(+c.lays)).attr('r', 5).style('fill', (c) => GCOL[c.group]).attr('fill-opacity', 0.85)
     .style('stroke', 'var(--color-panel)').attr('stroke-width', 1).style('cursor', 'pointer')
-    .on('pointermove', (ev, c) => tp.show(ev, c.country, [c.group, `Drop-off: ${(+c.retention_leak).toFixed(1)} pp`, `Learning: ${(+c.lays).toFixed(2)} yrs`, `Leak Index: ${(+c.leak_index).toFixed(1)}`]))
+    .on('pointermove', (ev, c) => tp.show(ev, c.country, [c.group, `Drop-off: ${(+c.retention_leak).toFixed(1)} pp`, `Access leak: ${(+c.access_leak).toFixed(1)} pp`, `Learning: ${(+c.lays).toFixed(2)} yrs`, `Leak Index: ${(+c.leak_index).toFixed(1)}`]))
     .on('pointerleave', () => tp.hide())
     .on('click', (ev, c) => goTo(c.country));
 });
@@ -610,7 +611,11 @@ dash.draw('pflag', (el) => {
 dash.draw('paction', (el) => {
   const d = dash.data('countries'); if (d.status !== 'ok') return;
   const c = selected(d.data);
-  el.parentElement.querySelectorAll('.wel-action[data-g]').forEach((a) => { a.hidden = a.dataset.g !== c.group; });
+  // Double leaks split by their bigger enrolment leak: access (never enrol) or retention (lost before secondary).
+  const lead = +c.access_leak > +c.retention_leak ? 'access' : 'retention';
+  el.parentElement.querySelectorAll('.wel-action[data-g]').forEach((a) => {
+    a.hidden = a.dataset.g !== c.group || (a.dataset.lead != null && a.dataset.lead !== lead);
+  });
 });
 
 // gender diverging bars
