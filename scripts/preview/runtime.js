@@ -1,7 +1,8 @@
 // Local stand-in for the original dashboard runtime, so dashboard/index.html
 // can be previewed on localhost. It implements only what the page uses:
 // dash.data, dash.calc, dash.draw, dash.params, dash.setParams, dash.colors.
-// Not used in production: the live dashboard runs on the original host.
+// Also used for the public static copy on GitHub Pages (serve.py --build),
+// which anyone can open without signing in.
 (() => {
   // dataset id on the page -> file under data/processed/
   const FILES = {
@@ -74,7 +75,7 @@
 
   Object.entries(FILES).forEach(([id, file]) => {
     raw[id] = { status: 'loading' };
-    fetch('/data/' + file)
+    fetch('data/' + file)
       .then((r) => { if (!r.ok) throw new Error(r.status + ' ' + file); return file.endsWith('.csv') ? r.text() : r.json(); })
       .then((body) => {
         const rows = file.endsWith('.csv') ? d3.csvParse(body) : (body.rows || body);
@@ -88,7 +89,8 @@
   addEventListener('resize', () => { clearTimeout(resizeTimer); resizeTimer = setTimeout(render, 150); });
   addEventListener('hashchange', () => { params = readParams(); render(); });
 
-  // Reload the page when dashboard/index.html or the data files change.
+  // Local preview only: reload the page when dashboard/index.html or the data files change.
+  if (!document.querySelector('meta[name="preview-live"]')) return;
   let stamp = null;
   setInterval(() => {
     fetch('/__stamp').then((r) => r.text()).then((s) => {

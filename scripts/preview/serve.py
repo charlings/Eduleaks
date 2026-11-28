@@ -1,14 +1,19 @@
-"""Preview dashboard/index.html on localhost.
+"""Preview dashboard/index.html on localhost, or build a static copy of it.
 
-    python scripts/preview/serve.py            # http://localhost:8000
+    python scripts/preview/serve.py                       # http://localhost:8000
     python scripts/preview/serve.py --port 9000
+    python scripts/preview/serve.py --build site/dashboard
 
 The page runs on a small stand-in for the original dashboard runtime
-(runtime.js) and reads data from data/processed/. It reloads itself when
-index.html or a data file changes. Close to the live dashboard, not identical.
+(runtime.js) and reads data from data/processed/. The local preview reloads
+itself when index.html or a data file changes. --build writes a static copy
+(page, runtime, theme and data) that any web host can serve; the Pages
+workflow publishes it so the dashboard opens without signing in.
+Close to the live dashboard, not identical.
 """
 import argparse
 import http.server
+import shutil
 import socketserver
 import webbrowser
 from pathlib import Path
@@ -18,20 +23,34 @@ HERE = Path(__file__).resolve().parent
 PAGE = ROOT / "dashboard" / "index.html"
 DATA = ROOT / "data" / "processed"
 D3 = "https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js"
+ASSETS = ("runtime.js", "theme.css")
+# data files the page reads (see FILES in runtime.js)
+DATA_FILES = (
+    "countries.json", "oos_regions.json", "history.json", "lays_income.json",
+    "gender_regions.json", "map.json", "sensitivity.csv",
+)
+LIVE = "https://charlings.github.io/Eduleaks/dashboard/"
+
+NOTE_LOCAL = "Local preview of dashboard/index.html. Close to the live dashboard, not identical."
+NOTE_STATIC = (
+    "Public copy of the EduLeaks dashboard, built from "
+    '<a href="https://github.com/charlings/Eduleaks/blob/main/dashboard/index.html">dashboard/index.html</a>. '
+    f'The original is on <a href="{LIVE}">the original host</a> and needs a free sign-in.'
+)
 
 SHELL = """<!doctype html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>EduLeaks (local preview)</title>
-<link rel="stylesheet" href="/__preview/theme.css">
+<title>{title}</title>
+{live}<link rel="stylesheet" href="assets/theme.css">
 <script src="{d3}"></script>
-<script src="/__preview/runtime.js"></script>
+<script src="assets/runtime.js"></script>
 </head>
 <body>
 <div class="preview-bar">
-  <span>Local preview of dashboard/index.html. Close to the live dashboard, not identical.</span>
+  <span>{note}</span>
   <button type="button" onclick="var r=document.documentElement;r.dataset.theme=r.dataset.theme==='dark'?'light':'dark'">Light / dark</button>
 </div>
 {page}
@@ -40,8 +59,26 @@ SHELL = """<!doctype html>
 """
 
 
+def render(title: str, note: str, live: bool = False) -> str:
+    # live: the local server's auto-reload; never in the static build
+    meta = '<meta name="preview-live">\n' if live else ""
+    return (SHELL.replace("{title}", title).replace("{live}", meta).replace("{d3}", D3).replace("{note}", note)
+            .replace("{page}", PAGE.read_text(encoding="utf-8")))
+
+
+def build(out: Path) -> None:
+    (out / "assets").mkdir(parents=True, exist_ok=True)
+    (out / "data").mkdir(exist_ok=True)
+    (out / "index.html").write_text(render("EduLeaks dashboard", NOTE_STATIC), encoding="utf-8")
+    for name in ASSETS:
+        shutil.copy2(HERE / name, out / "assets" / name)
+    for name in DATA_FILES:
+        shutil.copy2(DATA / name, out / "data" / name)
+    print(f"Built static dashboard in {out}")
+
+
 def stamp() -> str:
-    files = [PAGE, HERE / "runtime.js", HERE / "theme.css", *DATA.iterdir()]
+    files = [PAGE, *(HERE / a for a in ASSETS), *DATA.iterdir()]
     return str(max(f.stat().st_mtime_ns for f in files if f.is_file()))
 
 
@@ -57,14 +94,14 @@ class Handler(http.server.BaseHTTPRequestHandler):
     def do_GET(self) -> None:
         path = self.path.split("?", 1)[0].split("#", 1)[0]
         if path in ("/", "/index.html"):
-            html = SHELL.replace("{d3}", D3).replace("{page}", PAGE.read_text(encoding="utf-8"))
+            html = render("EduLeaks (local preview)", NOTE_LOCAL, live=True)
             return self.send(html.encode("utf-8"), "text/html; charset=utf-8")
         if path == "/favicon.ico":
             return self.send(b"", "image/x-icon", 204)
         if path == "/__stamp":
             return self.send(stamp().encode(), "text/plain")
-        if path in ("/__preview/runtime.js", "/__preview/theme.css"):
-            f = HERE / path.rsplit("/", 1)[1]
+        if path.startswith("/assets/") and path[len("/assets/"):] in ASSETS:
+            f = HERE / path[len("/assets/"):]
             ctype = "text/javascript" if f.suffix == ".js" else "text/css"
             return self.send(f.read_bytes(), ctype + "; charset=utf-8")
         if path.startswith("/data/"):
@@ -85,7 +122,10 @@ def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("--port", type=int, default=8000)
     ap.add_argument("--no-open", action="store_true", help="don't open a browser tab")
+    ap.add_argument("--build", metavar="DIR", type=Path, help="write a static copy to DIR and exit")
     args = ap.parse_args()
+    if args.build:
+        return build(args.build)
     socketserver.TCPServer.allow_reuse_address = True
     with socketserver.ThreadingTCPServer(("127.0.0.1", args.port), Handler) as httpd:
         url = f"http://localhost:{args.port}"
