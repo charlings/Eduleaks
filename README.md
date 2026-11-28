@@ -14,7 +14,7 @@
 
 ## In one minute
 
-**The problem.** In 2019, 257.0M children and youth were out of school. Sub-Saharan Africa holds 39.8% of them and is the only region where the number is rising again: +14.6M since 2010. Many children in school learn little: 4.31 learning-adjusted years of school in low-income countries, against 10.81 in high-income ones. Classrooms, books and devices are wasted when children leave early or sit in class without learning.
+**The problem.** In 2019, 257.0M children and youth were out of school. Sub-Saharan Africa holds 39.8% of them and is the only region where the number rose between 2010 and 2019, by 14.6M. Many children in school learn little: 4.31 learning-adjusted years of school in low-income countries, against 10.81 in high-income ones. Classrooms, books and devices are wasted when children leave early or sit in class without learning.
 
 **The insight.** Across 110 countries, the drop between primary and secondary enrolment correlates at **−0.81** with learning-adjusted years of school. The places losing children are the places where the children who stay learn least, so they lose education spending twice.
 
