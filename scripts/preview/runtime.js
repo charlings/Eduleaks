@@ -13,6 +13,7 @@
     gender_regions: 'gender_regions.json',
     map: 'map.json',
     sensitivity: 'sensitivity.csv',
+    spotlight: 'nigeria_spotlight.json',
   };
 
   const raw = {};   // id -> { status, data }
