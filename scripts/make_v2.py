@@ -45,7 +45,7 @@ ICONS = {
 
 CSS = """
 /* ---------- EduLeaks v2: dark analytics theme ---------- */
-html,body{margin:0;background:#081028}
+html,body{margin:0;padding:0;background:#081028}
 .ed-app{
   --ed-bg:#081028;--ed-panel:#0B1739;--ed-panel-2:#0F1E45;--ed-line:#343B4F;--ed-line-soft:#1E2A4F;
   --ed-fg:#FFFFFF;--ed-muted:#AEB9E1;--ed-dim:#7E89AC;--ed-purple:#CB3CFF;--ed-violet:#7F25FB;--ed-cyan:#00C2FF;
@@ -60,13 +60,13 @@ html,body{margin:0;background:#081028}
   --font-anthropic-sans:'Mona Sans','Inter','Segoe UI',system-ui,sans-serif;--font-anthropic-serif:'Mona Sans','Inter','Segoe UI',system-ui,sans-serif;
   display:grid;grid-template-columns:260px minmax(0,1fr);min-height:100vh;background:var(--ed-bg);color:var(--ed-fg);
   font-family:var(--font-anthropic-sans);-webkit-font-smoothing:antialiased}
-.ed-side{position:sticky;top:0;height:100vh;overflow-y:auto;box-sizing:border-box;padding:28px 18px;border-right:1px solid var(--ed-line-soft);
+.ed-side{position:sticky;top:0;height:100vh;overflow-y:auto;scrollbar-width:thin;scrollbar-color:var(--ed-line) transparent;box-sizing:border-box;padding:22px 18px;border-right:1px solid var(--ed-line-soft);
   background:linear-gradient(180deg,#081028 0%,#0A1533 100%);display:flex;flex-direction:column;gap:6px}
-.ed-brand{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--ed-fg);font-weight:700;font-size:21px;letter-spacing:-.3px;padding:0 8px 22px}
+.ed-brand{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--ed-fg);font-weight:700;font-size:21px;letter-spacing:-.3px;padding:0 8px 14px}
 .ed-brand b{background:linear-gradient(90deg,var(--ed-purple),var(--ed-cyan));-webkit-background-clip:text;background-clip:text;color:transparent}
-.ed-navh{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--ed-dim);margin:18px 10px 6px}
+.ed-navh{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--ed-dim);margin:14px 10px 6px}
 .ed-nav{display:flex;flex-direction:column;gap:2px}
-.ed-nav a{display:flex;align-items:center;gap:12px;padding:10px 12px;border-radius:10px;color:var(--ed-muted);text-decoration:none;font-size:14px;font-weight:500;transition:background .15s,color .15s}
+.ed-nav a{display:flex;align-items:center;gap:12px;padding:8px 12px;border-radius:10px;color:var(--ed-muted);text-decoration:none;font-size:14px;font-weight:500;transition:background .15s,color .15s}
 .ed-nav a:hover{background:rgba(203,60,255,.08);color:var(--ed-fg)}
 .ed-nav a.is-active{color:var(--ed-fg);background:linear-gradient(90deg,rgba(203,60,255,.22),rgba(127,37,251,.06));box-shadow:inset 2px 0 0 var(--ed-purple)}
 .ed-nav a.is-active svg{color:var(--ed-purple)}
@@ -140,9 +140,12 @@ html,body{margin:0;background:#081028}
 .ed-app a.ed-btn,.ed-app .wel a.ed-btn{color:var(--ed-fg);text-decoration:none}
 .ed-app .wel .wel-kpi-v{font-family:var(--font-anthropic-sans);font-weight:700;letter-spacing:-.6px}
 .ed-app .wel .wel-dl dd{text-align:right}
+/* short desktop windows: the footer already names the team */
+@media (min-width:981px) and (max-height:860px){.ed-team{display:none}}
 @media (max-width:980px){
   .ed-app{grid-template-columns:1fr}
-  .ed-side{position:sticky;top:0;z-index:20;height:auto;flex-direction:row;align-items:center;gap:8px;padding:10px 14px;overflow-x:auto;border-right:0;border-bottom:1px solid var(--ed-line-soft)}
+  .ed-side{position:sticky;top:0;z-index:20;height:auto;flex-direction:row;align-items:center;gap:8px;padding:10px 14px;overflow-x:auto;scrollbar-width:none;border-right:0;border-bottom:1px solid var(--ed-line-soft)}
+  .ed-side::-webkit-scrollbar{display:none}
   .ed-brand{padding:0 8px 0 0;font-size:17px}.ed-brand svg{width:28px;height:28px}
   .ed-navh,.ed-team,.ed-nav.ed-res{display:none}
   .ed-nav{flex-direction:row}.ed-nav a{white-space:nowrap;padding:8px 10px}.ed-nav a svg{display:none}

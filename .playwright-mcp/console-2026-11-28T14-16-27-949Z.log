@@ -1,0 +1,9 @@
+[     554ms] [WARNING] Error with Permissions-Policy header: Unrecognized feature: 'attribution-reporting'. @ :1
+[    1132ms] [ERROR] Failed to load resource: the server responded with a status of 403 () @ https://claude.ai/api/account?parts=identity:1
+[    1266ms] [WARNING] Allow attribute will take precedence over 'allowfullscreen'. @ https://claude.ai/assets/v1/frame-shell-DyKEh4EG.js:1
+[    1316ms] [ERROR] Unrecognized Content-Security-Policy directive 'webrtc'. @ https://cc4f22b5-3fa2-434e-bfd4-9ff926155f32.frame.claudeusercontent.com/_warmup:1
+[    1316ms] [ERROR] Unrecognized Content-Security-Policy directive 'webrtc'. @ https://cc4f22b5-3fa2-434e-bfd4-9ff926155f32.frame.claudeusercontent.com/_warmup:1
+[    2036ms] [ERROR] Unrecognized Content-Security-Policy directive 'webrtc'. @ https://cc4f22b5-3fa2-434e-bfd4-9ff926155f32.frame.claudeusercontent.com/_f/1795866237-50e8/?__frame_v=manifest.28078ec2930ccc84.json:1
+[    8570ms] [WARNING] [appifact-flags:v2] "appifact_inspector_v1" is not declared in dashboard's artifact.json (capabilities.flags.keys), so it can never have a value — the read takes its default @ https://cc4f22b5-3fa2-434e-bfd4-9ff926155f32.frame.claudeusercontent.com/_f/1795866237-50e8/?__frame_v=manifest.28078ec2930ccc84.json:5
+[    9934ms] [WARNING] <meta name="apple-mobile-web-app-capable" content="yes"> is deprecated. Please include <meta name="mobile-web-app-capable" content="yes"> @ https://claude.ai/artifact/SEHE9foz7TyEgRKGSTWCr5:1
+[    9970ms] [INFO] Banner not shown: beforeinstallpromptevent.preventDefault() called. The page must call beforeinstallpromptevent.prompt() to show the banner. @ https://claude.ai/artifact/SEHE9foz7TyEgRKGSTWCr5:1
