@@ -1,6 +1,6 @@
 # EduLeaks pitch script
 
-Deck: https://claude.ai/artifact/8ZojAdBK2a6EWfYdQSQUx9 (12 slides, about 5 minutes).
+Deck: [eduleaks-deck.pdf](eduleaks-deck.pdf) (12 slides, about 5 minutes).
 
 **Speakers:** Charles opens, frames the problem and closes · Ja presents the method, groups, outlook and robustness · Bona presents the stories and the playbook.
 

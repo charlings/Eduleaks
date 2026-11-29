@@ -66,9 +66,9 @@ A ministry planner or a donor deciding where the next budget goes. They open the
 
 The tool itself is cheap: it runs on public data and open code, and rebuilds in seconds. Three steps would make it operational. First, refresh it with the latest UNESCO and World Bank releases, which would also fill gaps such as Nigeria. Second, run it below country level with a ministry's own school data, so it points to districts and schools, not just countries. Third, add costs: what each response costs per child kept in school or per year of learning gained. The recommendations themselves are already being used. Chad, for instance, runs UNICEF cash grants to keep girls in school through the transition, which is the response our index points to.
 
-### 10. "Your dashboard asks me to sign in."
+### 10. "Where can I open the dashboard?"
 
-The original is on claude.ai, which shows its data only to signed-in users. The public version is at https://charlings.github.io/Eduleaks/dashboard/. It's our redesign, with the same data, calculations and wording, and it rebuilds every time we change the code. That's the link to use. The first design is still at https://charlings.github.io/Eduleaks/v1/ if a judge has seen it on claude.ai and wants to compare. (Open both links before the pitch.)
+At https://charlings.github.io/Eduleaks/dashboard/. It opens for anyone, with no sign-in, on a laptop or a phone, and it rebuilds every time we change the code. The first design, with the same data, calculations and wording, is still at https://charlings.github.io/Eduleaks/v1/ if a judge wants to compare. (Open both links before the pitch.)
 
 ## Rehearsals
 

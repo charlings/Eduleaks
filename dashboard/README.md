@@ -1,7 +1,7 @@
 # Dashboard
 
-`index.html` is the source of the interactive dashboard published at
-https://claude.ai/artifact/SEHE9foz7TyEgRKGSTWCr5.
+`index.html` is the source of the interactive dashboard. The public dashboard at
+https://charlings.github.io/Eduleaks/dashboard/ is generated from it (see v2 below).
 
 It reads six data files built by `scripts/build.py` (in `data/processed/`):
 
@@ -16,9 +16,9 @@ It reads six data files built by `scripts/build.py` (in `data/processed/`):
 
 Headline figures, group counts and the 2030 outlook are worked out on the page itself (the `dash.calc` blocks at the top of the first script), so anyone can check them.
 
-**Previewing it locally:** run `python scripts/preview/serve.py` and open http://localhost:8000. The page loads the files in `data/processed/` and reloads itself when you save `index.html` or rebuild the data, so you can check a change without republishing. Filters, the slider and the selected country are kept in the URL, so they survive a reload. The preview uses a small stand-in for the claude.ai runtime (`scripts/preview/runtime.js`). It is close to the live dashboard but not identical: fonts, spacing and list styling differ a little, and it can't show sign-in or sharing problems. Use `--port 9000` if 8000 is taken.
+**Previewing it locally:** run `python scripts/preview/serve.py` and open http://localhost:8000. The page loads the files in `data/processed/` and reloads itself when you save `index.html` or rebuild the data, so you can check a change without republishing. Filters, the slider and the selected country are kept in the URL, so they survive a reload. The preview uses a small dashboard runtime (`scripts/preview/runtime.js`), the same one the public dashboard uses. Use `--port 9000` if 8000 is taken.
 
-**Public copy:** the claude.ai dashboard shows no data to visitors who aren't signed in (#29). So the Pages workflow also publishes the dashboard at https://charlings.github.io/Eduleaks/dashboard/, which anyone can open. Since the redesign that address serves `v2/index.html` (below); the first design stays at https://charlings.github.io/Eduleaks/v1/. Both rebuild on every merge to `main`.
+**Public dashboard:** the Pages workflow publishes the dashboard at https://charlings.github.io/Eduleaks/dashboard/, which anyone can open without signing in. Since the redesign that address serves `v2/index.html` (below); the first design stays at https://charlings.github.io/Eduleaks/v1/. Both rebuild on every merge to `main`.
 
 **Changing it:** edit `index.html` in a PR (CI checks that every script still parses). After merging, Charles republishes the live dashboard from this file and uploads any changed data files.
 
