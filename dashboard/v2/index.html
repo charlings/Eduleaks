@@ -1,0 +1,878 @@
+<meta name="dash-one-writer">
+<meta name="dash-form" content="freeform">
+<style>
+.wel{display:flex;flex-direction:column;gap:var(--cds-gap-xl);font-family:var(--font-anthropic-sans);color:var(--color-fg);max-width:1180px;margin:0 auto}
+.wel h1.wel-title{font-family:var(--font-anthropic-serif);font-weight:400;font-size:calc(var(--cds-font-size-title)*1.5);line-height:1.15;margin:0}
+.wel .wel-kicker{font-size:var(--cds-font-size-caption);color:var(--color-fg-muted);text-transform:uppercase;letter-spacing:.06em;margin:0 0 var(--cds-gap-xs)}
+.wel .wel-lede{font-size:var(--cds-font-size-heading);line-height:1.5;margin:var(--cds-gap-md) 0 0;max-width:62ch}
+.wel .wel-lede b,.wel .wel-num{font-variant-numeric:tabular-nums;font-weight:var(--cds-font-weight-medium)}
+.wel h2.wel-h2{font-family:var(--font-anthropic-serif);font-weight:400;font-size:var(--cds-font-size-title);margin:0 0 var(--cds-gap-xs)}
+.wel h3.wel-h3{font-size:var(--cds-font-size-heading);font-weight:var(--cds-font-weight-medium);margin:0 0 var(--cds-gap-xs)}
+.wel p{margin:0;line-height:1.55}
+.wel .wel-sub{color:var(--color-fg-muted);font-size:var(--cds-font-size-body);max-width:70ch;margin-bottom:var(--cds-gap-md)}
+.wel .wel-cap{color:var(--color-fg-muted);font-size:var(--cds-font-size-caption)}
+.wel .wel-kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:var(--cds-gap-md)}
+.wel .wel-card{background:var(--color-panel);border:1px solid var(--color-border-line);border-radius:var(--cds-radius);padding:var(--cds-pad-lg);min-width:0}
+.wel .wel-kpi-v{font-family:var(--font-anthropic-serif);font-weight:400;font-size:calc(var(--cds-font-size-title)*1.35);font-variant-numeric:tabular-nums;line-height:1.1;margin:var(--cds-gap-xs) 0}
+.wel .wel-grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(340px,1fr));gap:var(--cds-gap-md)}
+.wel .wel-chart{position:relative;min-height:300px;width:100%}
+.wel .wel-chart.wel-tall{min-height:420px}
+.wel .wel-chart svg{display:block;width:100%;overflow:visible}
+.wel .wel-chart text{fill:var(--cds-text-secondary);font-size:var(--cds-font-size-caption);font-family:var(--font-anthropic-sans)}
+.wel .wel-chart .domain{stroke:var(--cds-chart-axis)}
+.wel .wel-chart .tick line{stroke:var(--cds-chart-grid)}
+.wel .wel-tip{position:absolute;pointer-events:none;background:var(--cds-surface-popover);border:1px solid var(--cds-border);box-shadow:var(--cds-shadow-popover);border-radius:var(--cds-radius);padding:var(--cds-pad-sm) var(--cds-pad-md);font-size:var(--cds-font-size-caption);line-height:1.45;color:var(--color-fg);z-index:5;max-width:240px;white-space:nowrap}
+.wel .wel-tip .wel-tip-h{font-weight:var(--cds-font-weight-medium);margin-bottom:2px}
+.wel .wel-tip .wel-tip-m{color:var(--cds-text-secondary)}
+.wel .wel-legend{display:flex;flex-wrap:wrap;gap:var(--cds-gap-sm) var(--cds-gap-md);font-size:var(--cds-font-size-caption);color:var(--color-fg-muted);margin:var(--cds-gap-sm) 0}
+.wel .wel-legend span{display:inline-flex;align-items:center;gap:6px}
+.wel .wel-sw{display:inline-block;width:10px;height:10px;border-radius:50%}
+.wel .wel-line-sw{display:inline-block;width:16px;height:3px;border-radius:2px}
+.wel .wel-row{display:flex;flex-wrap:wrap;gap:var(--cds-gap-md);align-items:center;margin-bottom:var(--cds-gap-md)}
+.wel .wel-tablewrap{overflow-x:auto}
+.wel table.wel-table{width:100%;border-collapse:separate;border-spacing:0;font-size:var(--cds-font-size-body);font-variant-numeric:tabular-nums}
+.wel .wel-table th{text-align:left;font-weight:var(--cds-font-weight-medium);color:var(--color-fg-muted);font-size:var(--cds-font-size-caption);padding:var(--cds-pad-sm);border-bottom:1px solid var(--color-border-line);white-space:nowrap}
+.wel .wel-table td{padding:var(--cds-pad-sm);border-bottom:1px solid var(--color-border-line);white-space:nowrap}
+.wel .wel-table td.wel-r,.wel .wel-table th.wel-r{text-align:right}
+.wel .wel-table tbody tr{cursor:pointer}
+.wel .wel-table tbody tr:hover td{background:var(--color-bg)}
+.wel .wel-table th:nth-child(-n+2),.wel .wel-table td:nth-child(-n+2){position:sticky;background:var(--color-panel);z-index:1}
+.wel .wel-card.wel-tablewrap{padding-left:0;padding-right:0}
+.wel .wel-table th:first-child,.wel .wel-table td:first-child{left:0;padding-left:var(--cds-pad-lg);width:calc(var(--cds-pad-lg) + 3.2em);min-width:calc(var(--cds-pad-lg) + 3.2em);box-sizing:border-box}
+.wel .wel-table th:first-child,.wel .wel-table td:first-child{box-shadow:-4px 0 0 var(--color-panel)}
+.wel .wel-table th:nth-child(2),.wel .wel-table td:nth-child(2){left:calc(var(--cds-pad-lg) + 3.2em);box-shadow:inset -1px 0 0 var(--color-border-line)}
+.wel .wel-table th:last-child,.wel .wel-table td:last-child{padding-right:var(--cds-pad-lg)}
+.wel .wel-scrollhint{display:none}
+@media (max-width:700px){.wel .wel-scrollhint{display:block;margin-top:var(--cds-gap-xs)}}
+.wel .wel-chart.wel-map{min-height:260px}
+.wel .wel-badge{display:inline-flex;align-items:center;gap:6px}
+.wel .wel-prof{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:var(--cds-gap-md)}
+.wel dl.wel-dl{display:grid;grid-template-columns:auto 1fr;gap:6px var(--cds-gap-md);margin:0;font-size:var(--cds-font-size-body)}
+.wel .wel-dl dt{color:var(--color-fg-muted)}
+.wel .wel-dl dd{margin:0;font-variant-numeric:tabular-nums;text-align:right}
+.wel .wel-bars{display:flex;flex-direction:column;gap:var(--cds-gap-sm);margin-top:var(--cds-gap-sm)}
+.wel .wel-bar-l{display:flex;justify-content:space-between;font-size:var(--cds-font-size-caption);color:var(--color-fg-muted);margin-bottom:3px}
+.wel .wel-bar-t{height:8px;border-radius:4px;background:var(--cds-chart-grid);overflow:hidden}
+.wel .wel-bar-f{height:100%;border-radius:4px}
+.wel .wel-action{margin-top:var(--cds-gap-sm)}
+.wel .wel-action ul{margin:var(--cds-gap-xs) 0 0;padding-left:1.2em;line-height:1.55}
+.wel .wel-action ul,.wel .wel-play ul{list-style:disc outside}
+.wel .wel-action li,.wel .wel-play li{display:list-item}
+.wel .wel-action li+li,.wel .wel-play li+li{margin-top:var(--cds-gap-xs)}
+.wel .wel-note{font-size:var(--cds-font-size-caption);color:var(--color-warn);margin-top:var(--cds-gap-sm)}
+.wel .wel-play{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:var(--cds-gap-md)}
+.wel .wel-play ul{margin:var(--cds-gap-sm) 0 0;padding-left:1.2em;line-height:1.55;font-size:var(--cds-font-size-body)}
+.wel .wel-play .wel-count{font-family:var(--font-anthropic-serif);font-size:var(--cds-font-size-title);font-variant-numeric:tabular-nums}
+.wel .wel-slider{display:flex;align-items:center;gap:var(--cds-gap-md);flex-wrap:wrap}
+.wel .wel-slider input[type=range]{width:min(320px,100%)}
+.wel details.wel-details{border-top:1px solid var(--color-border-line);padding-top:var(--cds-gap-md)}
+.wel .wel-details summary{cursor:pointer;font-weight:var(--cds-font-weight-medium)}
+.wel .wel-details ul{line-height:1.6;padding-left:1.2em}
+.wel .wel-fail{color:var(--color-bad);font-size:var(--cds-font-size-body);padding:var(--cds-pad-md) 0}
+.wel .wel-ev{margin-top:var(--cds-gap-sm)}
+
+/* ---------- EduLeaks v2: dark analytics theme ---------- */
+html,body{margin:0;background:#081028}
+.ed-app{
+  --ed-bg:#081028;--ed-panel:#0B1739;--ed-panel-2:#0F1E45;--ed-line:#343B4F;--ed-line-soft:#1E2A4F;
+  --ed-fg:#FFFFFF;--ed-muted:#AEB9E1;--ed-dim:#7E89AC;--ed-purple:#CB3CFF;--ed-violet:#7F25FB;--ed-cyan:#00C2FF;
+  --ed-green:#14CA74;--ed-red:#FF5A65;--ed-amber:#FDB52A;
+  --color-bg:#0F1E45;--color-panel:var(--ed-panel);--color-fg:var(--ed-fg);--color-fg-muted:var(--ed-muted);
+  --color-border-line:var(--ed-line);--color-ok:var(--ed-green);--color-warn:var(--ed-amber);--color-bad:var(--ed-red);
+  --cds-text-secondary:var(--ed-muted);--cds-border:var(--ed-line);--cds-surface-popover:#0F1E45;
+  --cds-shadow-popover:0 12px 32px rgba(1,5,20,.6);--cds-chart-grid:var(--ed-line-soft);--cds-chart-axis:var(--ed-line);
+  --cds-chart-muted:#2B3963;--cds-chart-reference:var(--ed-dim);--cds-chart-status-critical:var(--ed-red);
+  --cds-font-size-caption:12px;--cds-font-size-body:14px;--cds-font-size-heading:16px;--cds-font-size-title:24px;--cds-font-weight-medium:600;
+  --cds-gap-xs:4px;--cds-gap-sm:8px;--cds-gap-md:16px;--cds-gap-lg:24px;--cds-gap-xl:32px;--cds-pad-sm:8px;--cds-pad-md:14px;--cds-pad-lg:24px;--cds-radius:12px;
+  --font-anthropic-sans:'Mona Sans','Inter','Segoe UI',system-ui,sans-serif;--font-anthropic-serif:'Mona Sans','Inter','Segoe UI',system-ui,sans-serif;
+  display:grid;grid-template-columns:260px minmax(0,1fr);min-height:100vh;background:var(--ed-bg);color:var(--ed-fg);
+  font-family:var(--font-anthropic-sans);-webkit-font-smoothing:antialiased}
+.ed-side{position:sticky;top:0;height:100vh;overflow-y:auto;box-sizing:border-box;padding:28px 18px;border-right:1px solid var(--ed-line-soft);
+  background:linear-gradient(180deg,#081028 0%,#0A1533 100%);display:flex;flex-direction:column;gap:6px}
+.ed-brand{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--ed-fg);font-weight:700;font-size:21px;letter-spacing:-.3px;padding:0 8px 22px}
+.ed-brand b{background:linear-gradient(90deg,var(--ed-purple),var(--ed-cyan));-webkit-background-clip:text;background-clip:text;color:transparent}
+.ed-navh{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--ed-dim);margin:18px 10px 6px}
+.ed-nav{display:flex;flex-direction:column;gap:2px}
+.ed-nav a{display:flex;align-items:center;gap:12px;padding:10px 12px;border-radius:10px;color:var(--ed-muted);text-decoration:none;font-size:14px;font-weight:500;transition:background .15s,color .15s}
+.ed-nav a:hover{background:rgba(203,60,255,.08);color:var(--ed-fg)}
+.ed-nav a.is-active{color:var(--ed-fg);background:linear-gradient(90deg,rgba(203,60,255,.22),rgba(127,37,251,.06));box-shadow:inset 2px 0 0 var(--ed-purple)}
+.ed-nav a.is-active svg{color:var(--ed-purple)}
+.ed-team{margin-top:auto;padding:16px;border-radius:14px;background:var(--ed-panel);border:1px solid var(--ed-line-soft)}
+.ed-team h4{margin:0 0 10px;font-size:13px;color:var(--ed-fg)}
+.ed-team p{margin:0 0 8px;font-size:12px;line-height:1.4;color:var(--ed-muted)}
+.ed-team p b{display:block;color:var(--ed-fg);font-weight:600}
+.ed-main{min-width:0;padding:32px 40px 48px;box-sizing:border-box}
+.ed-app .wel{max-width:1240px;margin:0 auto;gap:28px}
+.ed-head{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap}
+.ed-app .wel .wel-kicker{color:var(--ed-dim);letter-spacing:.1em;font-size:11px;margin:0 0 8px}
+.ed-app .wel h1.wel-title{font-family:var(--font-anthropic-sans);font-weight:700;font-size:30px;letter-spacing:-.5px;line-height:1.15}
+.ed-app .wel .wel-sub{color:var(--ed-muted)}
+.ed-head .wel-sub{margin:6px 0 0}
+.ed-actions{display:flex;gap:10px;flex-wrap:wrap}
+.ed-btn{display:inline-flex;align-items:center;gap:8px;padding:10px 16px;border-radius:10px;font-size:13px;font-weight:600;text-decoration:none;
+  color:var(--ed-fg);background:var(--ed-panel);border:1px solid var(--ed-line)}
+.ed-btn:hover{border-color:var(--ed-muted)}
+.ed-btn-primary{background:linear-gradient(90deg,var(--ed-purple),var(--ed-violet));border-color:transparent;box-shadow:0 8px 24px rgba(127,37,251,.35)}
+.ed-app .wel .ed-lede{font-size:16px;line-height:1.65;color:var(--ed-muted);max-width:none;margin:0;padding:18px 22px;border-radius:14px;
+  background:linear-gradient(90deg,rgba(203,60,255,.10),rgba(0,194,255,.06));border:1px solid var(--ed-line-soft)}
+.ed-app .wel .ed-lede b{color:var(--ed-fg)}
+.ed-app .wel .wel-card{background:var(--ed-panel);border:1px solid var(--ed-line-soft);border-radius:14px;box-shadow:0 2px 12px rgba(1,5,20,.35)}
+.ed-app .wel h2.wel-h2{font-family:var(--font-anthropic-sans);font-weight:700;font-size:21px;letter-spacing:-.2px}
+.ed-app .wel h3.wel-h3{font-size:15px;font-weight:600}
+.ed-app .wel section{scroll-margin-top:24px}
+.ed-app .wel .wel-kpis{grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px}
+.ed-kpi{display:flex;flex-direction:column;gap:10px}
+.ed-kpi-top{display:flex;align-items:center;gap:10px}
+.ed-ico{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:9px;color:var(--ed-purple);background:rgba(203,60,255,.12)}
+.ed-ico.c{color:var(--ed-cyan);background:rgba(0,194,255,.12)}
+.ed-ico.r{color:var(--ed-red);background:rgba(255,90,101,.12)}
+.ed-ico.g{color:var(--ed-green);background:rgba(20,202,116,.12)}
+.ed-kpi .wel-cap{color:var(--ed-muted)}
+.ed-kpi-row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.ed-app .wel .ed-kpi .wel-kpi-v{font-family:var(--font-anthropic-sans);font-weight:700;font-size:30px;letter-spacing:-.6px;margin:0}
+.ed-pill{display:inline-flex;align-items:center;gap:4px;padding:3px 8px;border-radius:6px;font-size:12px;font-weight:600;line-height:1.3;font-variant-numeric:tabular-nums}
+.ed-pill.good{color:var(--ed-green);background:rgba(20,202,116,.16);border:1px solid rgba(20,202,116,.3)}
+.ed-pill.bad{color:var(--ed-red);background:rgba(255,90,101,.16);border:1px solid rgba(255,90,101,.3)}
+.ed-pill.info{color:var(--ed-cyan);background:rgba(0,194,255,.14);border:1px solid rgba(0,194,255,.3)}
+.ed-app .wel .wel-legend{color:var(--ed-muted)}
+.ed-app .wel .wel-table th{color:var(--ed-dim);text-transform:uppercase;letter-spacing:.06em;font-size:11px;border-bottom-color:var(--ed-line-soft)}
+.ed-app .wel .wel-table td{border-bottom-color:var(--ed-line-soft)}
+.ed-app .wel .wel-table tbody tr:hover td{background:#13244F}
+.ed-app .wel .wel-badge{padding:3px 9px 3px 7px;border-radius:999px;font-size:12px;font-weight:600}
+.ed-app .wel .wel-badge .wel-sw{width:7px;height:7px}
+.ed-app .wel .dash-select,.ed-app .wel select{background-color:var(--ed-panel-2);color:var(--ed-fg);border:1px solid var(--ed-line);border-radius:10px;padding:8px 12px;font:inherit;font-size:13px}
+.ed-app .wel .wel-tip{background:#0F1E45;border-color:var(--ed-line);border-radius:10px}
+.ed-app .wel .wel-bar-t{background:var(--ed-line-soft)}
+.ed-app .wel .wel-dl dd{color:var(--ed-fg)}
+.ed-app .wel .wel-play .wel-count{font-family:var(--font-anthropic-sans);font-weight:700;font-size:34px}
+.ed-app .wel a{color:var(--ed-cyan)}
+.ed-app .wel input[type=range]{accent-color:var(--ed-purple)}
+.ed-app .wel details.wel-details{border-top-color:var(--ed-line-soft);color:var(--ed-muted)}
+.ed-app .wel .wel-details b{color:var(--ed-fg)}
+.ed-bars{display:flex;flex-direction:column;gap:14px;margin-top:18px;padding-top:18px;border-top:1px solid var(--ed-line-soft)}
+.ed-bar-row{display:grid;grid-template-columns:minmax(110px,1fr) auto;gap:6px 12px;align-items:center;font-size:13px}
+.ed-bar-row .lab{display:flex;align-items:center;gap:8px;color:var(--ed-fg)}
+.ed-bar-row .val{color:var(--ed-muted);font-variant-numeric:tabular-nums}
+.ed-bar-row .trk{grid-column:1/-1;height:6px;border-radius:6px;background:var(--ed-line-soft);overflow:hidden}
+.ed-bar-row .fil{height:100%;border-radius:6px}
+.ed-foot{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-top:8px;padding-top:20px;border-top:1px solid var(--ed-line-soft);color:var(--ed-dim);font-size:12px}
+.ed-foot a{color:var(--ed-muted)}
+.ed-nav a svg,.ed-btn svg,.ed-ico svg{width:18px;height:18px;display:block;flex:0 0 auto}
+.ed-brand svg{width:36px;height:36px;display:block;flex:0 0 auto}
+.ed-nav a{justify-content:flex-start;text-align:left}
+.ed-nav a span{white-space:nowrap;text-align:left}
+.ed-nav a svg{flex:0 0 auto}
+.ed-actions{flex-shrink:0}
+.ed-btn{white-space:nowrap}
+.ed-app a.ed-btn,.ed-app .wel a.ed-btn{color:var(--ed-fg);text-decoration:none}
+.ed-app .wel .wel-kpi-v{font-family:var(--font-anthropic-sans);font-weight:700;letter-spacing:-.6px}
+.ed-app .wel .wel-dl dd{text-align:right}
+@media (max-width:980px){
+  .ed-app{grid-template-columns:1fr}
+  .ed-side{position:sticky;top:0;z-index:20;height:auto;flex-direction:row;align-items:center;gap:8px;padding:10px 14px;overflow-x:auto;border-right:0;border-bottom:1px solid var(--ed-line-soft)}
+  .ed-brand{padding:0 8px 0 0;font-size:17px}.ed-brand svg{width:28px;height:28px}
+  .ed-navh,.ed-team,.ed-nav.ed-res{display:none}
+  .ed-nav{flex-direction:row}.ed-nav a{white-space:nowrap;padding:8px 10px}.ed-nav a svg{display:none}
+  .ed-main{padding:20px 16px 40px}
+}
+
+@media print{.wel .wel-chart{break-inside:avoid}}
+</style>
+
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mona+Sans:wght@400..800&amp;display=swap">
+<div class="ed-app">
+<aside class="ed-side" aria-label="Sections">
+<a class="ed-brand" href="#top"><svg viewBox="0 0 48 48" width="36" height="36" aria-hidden="true">
+  <defs>
+    <linearGradient id="ed-logo-g" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#CB3CFF"/>
+      <stop offset="1" stop-color="#00C2FF"/>
+    </linearGradient>
+  </defs>
+  <rect width="48" height="48" rx="12" fill="url(#ed-logo-g)"/>
+  <path d="M9 13.5c5-2 10.5-2 14 1.6V30.6c-3.6-2.6-9-3.1-14-1.3z" fill="#FFFFFF"/>
+  <path d="M39 13.5c-5-2-10.5-2-14 1.6V30.6c3.6-2.6 9-3.1 14-1.3z" fill="#FFFFFF" fill-opacity="0.82"/>
+  <path d="M24 33.2c-1.9 2.6-3.3 4.6-3.3 6.1a3.3 3.3 0 0 0 6.6 0c0-1.5-1.4-3.5-3.3-6.1z" fill="#FFFFFF"/>
+</svg>
+<span>Edu<b>Leaks</b></span></a>
+<p class="ed-navh">Dashboard</p>
+<nav class="ed-nav"><a href="#top" class="is-active"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg><span>Overview</span></a><a href="#trend"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/></svg><span>Trends</span></a><a href="#leaks"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3c-3.2 4.3-6 7.6-6 11a6 6 0 0 0 12 0c0-3.4-2.8-6.7-6-11z"/></svg><span>Leak Index</span></a><a href="#priority"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 6h13M8 12h13M8 18h13"/><circle cx="3.5" cy="6" r="1"/><circle cx="3.5" cy="12" r="1"/><circle cx="3.5" cy="18" r="1"/></svg><span>Priority list</span></a><a href="#profile"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 21V4"/><path d="M5 4h11l-2 4 2 4H5"/></svg><span>Country profile</span></a><a href="#gender"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v18M5 21h14"/><path d="M6 7l-3 7h6l-3-7zM18 7l-3 7h6l-3-7z"/><path d="M6 7h12"/></svg><span>Gender gap</span></a><a href="#forecast"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18"/><path d="M7 15l4-4 3 3 5-6"/><path d="M19 8v0"/></svg><span>2030 outlook</span></a><a href="#playbook"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19c0-8 6-14 15-14 0 9-6 15-14 15"/><path d="M5 19l7-7"/></svg><span>SDG 12 playbook</span></a><a href="#method"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg><span>Method</span></a></nav>
+<p class="ed-navh">Resources</p>
+<nav class="ed-nav ed-res"><a href="../"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></svg><span>Full report</span></a><a href="https://github.com/charlings/Eduleaks/blob/main/docs/pitch/eduleaks-deck.pdf"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8M12 17v4"/></svg><span>Pitch deck (PDF)</span></a><a href="https://github.com/charlings/Eduleaks"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 8l-4 4 4 4M16 8l4 4-4 4"/></svg><span>Code and data</span></a></nav>
+<div class="ed-team"><h4>Team EduLeaks</h4><p><b>Charles Udeh</b>Engineering and pitch</p><p><b>JaOnwude</b>Data analysis</p><p><b>DevBonavee</b>Research, testing and outreach</p></div>
+</aside>
+<main class="ed-main">
+<div class="wel">
+
+<header id="top" class="ed-head">
+  <div>
+    <p class="wel-kicker">10Alytics Global Data Hackathon 2026 · Education Track · SDG 4 &amp; SDG 12</p>
+    <h1 class="wel-title">Where education leaks</h1>
+    <p class="wel-sub">Where education resources are wasted across 110 countries, and what stops each leak.</p>
+  </div>
+  <div class="ed-actions">
+    <a class="ed-btn" href="https://github.com/charlings/Eduleaks/raw/main/data/processed/leak_index_countries.csv"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5"/><path d="M5 20h14"/></svg>Export data</a>
+    <a class="ed-btn ed-btn-primary" href="../"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></svg>Read the report</a>
+  </div>
+</header>
+
+<p class="wel-lede ed-lede">In 2019, <b data-draw="kv" data-f="world_2019_m" data-u="M" class="dash-skeleton"></b> children and youth of school age were out of school. Sub-Saharan Africa now holds <b data-draw="kv" data-f="ssa_share_pct" data-u="%" class="dash-skeleton"></b> of them and has added <b data-draw="kv" data-f="ssa_added_m" data-u="M" class="dash-skeleton"></b> since 2010, while South Asia cut its total by <b data-draw="kv" data-f="sa_cut_m" data-u="M" class="dash-skeleton"></b> after 2000. Where children drop out before secondary school, the children who stay also learn less (correlation <b data-draw="kv" data-f="corr" data-u="r" class="dash-skeleton"></b>), so education money leaks twice.</p>
+
+<section id="kpis" class="wel-kpis">
+  <div class="wel-card ed-kpi" id="kpi-world">
+    <div class="ed-kpi-top"><span class="ed-ico"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.6 3.4-5.5 6.5-5.5s5.7 1.9 6.5 5.5"/><path d="M16 4.5a3.5 3.5 0 0 1 0 7M18.5 14.8c1.6.8 2.6 2.6 3 5.2"/></svg></span><span class="wel-cap">Out of school worldwide, 2019</span></div>
+    <div class="ed-kpi-row"><div class="wel-kpi-v" data-draw="kv" data-f="world_2019_m" data-u="M">—</div><span class="ed-pill good"><span data-draw="kv" data-f="world_change_pct" data-u="%s">—</span></span></div>
+    <div class="wel-cap">since 2000, down from <span data-draw="kv" data-f="world_2000_m" data-u="M">—</span></div>
+  </div>
+  <div class="wel-card ed-kpi" id="kpi-ssa">
+    <div class="ed-kpi-top"><span class="ed-ico r"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.8 3 2.8 15 0 18M12 3c-2.8 3-2.8 15 0 18"/></svg></span><span class="wel-cap">Sub-Saharan Africa's share, 2019</span></div>
+    <div class="ed-kpi-row"><div class="wel-kpi-v" data-draw="kv" data-f="ssa_share_pct" data-u="%">—</div><span class="ed-pill bad"><span data-draw="kv" data-f="ssa_added_m" data-u="+M">—</span></span></div>
+    <div class="wel-cap">The only region up between 2010 and 2019</div>
+  </div>
+  <div class="wel-card ed-kpi" id="kpi-lays">
+    <div class="ed-kpi-top"><span class="ed-ico c"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 5.5c3-1 6-1 9 1.5 3-2.5 6-2.5 9-1.5V19c-3-1-6-1-9 1.5C9 18 6 18 3 19z"/><path d="M12 7v13"/></svg></span><span class="wel-cap">Learning gap, low vs high income, 2020</span></div>
+    <div class="ed-kpi-row"><div class="wel-kpi-v"><span data-draw="kv" data-f="lays_gap" data-u="y">—</span></div><span class="ed-pill info">LAYS</span></div>
+    <div class="wel-cap">Learning-adjusted years of school: <span data-draw="kv" data-f="lays_low" data-u="">—</span> vs <span data-draw="kv" data-f="lays_high" data-u="">—</span></div>
+  </div>
+  <div class="wel-card ed-kpi" id="kpi-corr">
+    <div class="ed-kpi-top"><span class="ed-ico g"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg></span><span class="wel-cap">Drop-off vs learning</span></div>
+    <div class="ed-kpi-row"><div class="wel-kpi-v" data-draw="kv" data-f="corr" data-u="r">—</div><span class="ed-pill bad">strong link</span></div>
+    <div class="wel-cap">Correlation across <span data-draw="kv" data-f="n_countries" data-u="">—</span> countries: more drop-off, less learning</div>
+  </div>
+</section>
+
+<section id="trend">
+  <h2 class="wel-h2">Two centuries of progress, then a stall where it matters most</h2>
+  <p class="wel-sub">The share of people with no formal education fell from over four in five to about one in eight. But between 2010 and 2019, Sub-Saharan Africa was the only region where the number of out-of-school children rose.</p>
+  <div class="wel-grid2">
+    <div class="wel-card" id="chart-history">
+      <h3 class="wel-h3">Share of the world's population with no formal education</h3>
+      <p class="wel-cap">1820–2020, % of population. The 2015 and 2020 points come from a different series, so the line breaks there.</p>
+      <div class="wel-chart" data-draw="history" data-source="history"></div>
+    </div>
+    <div class="wel-card" id="chart-oos">
+      <h3 class="wel-h3">Out-of-school children and youth by region</h3>
+      <p class="wel-cap">Primary and secondary school age, millions, 1970–2019</p>
+      <div class="wel-legend" data-draw="oosLegend" data-source="oos"></div>
+      <div class="wel-chart" data-draw="oosChart" data-source="oos"></div>
+    </div>
+  </div>
+</section>
+
+<section id="leaks">
+  <h2 class="wel-h2">The Leak Index: three ways education resources are wasted</h2>
+  <p class="wel-sub">Every country with full data gets three scores. <b>Access leak</b>: primary-age children not enrolled. <b>Retention leak</b>: the drop between primary and secondary enrolment. <b>Learning leak</b>: years of learning lost compared with the best performer. The index is their average, scaled 0–100. Countries are then sorted into four groups that each need a different response.</p>
+  <div class="wel-legend" id="group-legend">
+    <span><i class="wel-sw" data-g="Double leak"></i>Double leak: losing children and low learning</span>
+    <span><i class="wel-sw" data-g="Learning leak"></i>Learning leak: children stay, learn little</span>
+    <span><i class="wel-sw" data-g="Enrolment leak"></i>Enrolment leak: losing children, learning OK</span>
+    <span><i class="wel-sw" data-g="On track"></i>On track</span>
+  </div>
+  <p class="wel-sub" id="robustness"><b>The ranking holds.</b> Under <span data-draw="rv" data-f="alternatives">—</span> alternative weightings and scalings, <span data-draw="rv" data-f="kept_min">—</span> to <span data-draw="rv" data-f="kept_max">—</span> of the top 20 countries stay in the top 20, and the full ranking correlates at <span data-draw="rv" data-f="spearman_min">—</span> or more with this one. Read it as a ranking to prioritise from, not a precise score. Group labels depend most on the 7-year learning line, so countries between 6 and 7 years are borderline.</p>
+  <div class="wel-grid2">
+    <div class="wel-card" id="chart-scatter">
+      <h3 class="wel-h3">Where children drop out, the ones who stay learn less</h3>
+      <p class="wel-cap">Each dot is a country. Primary-to-secondary drop-off (percentage points) against learning-adjusted years of school. Dashed lines mark the group thresholds (25 points, 7 years). A country can also count as losing children through its access leak (children who never enrol in primary), which this axis does not show. That is why Liberia and the Marshall Islands are red left of the line; hover a dot to see its access leak.</p>
+      <div class="wel-chart wel-tall" data-draw="scatter" data-source="countries"></div>
+    </div>
+    <div class="wel-card" id="chart-map">
+      <h3 class="wel-h3">Leak groups on the map</h3>
+      <p class="wel-cap">Grey: not enough data to score. Click a country to open its profile below.</p>
+      <div class="wel-chart wel-map" data-draw="map" data-source="map countries"></div>
+      <div class="ed-bars" data-draw="groupBars" data-source="groups"></div>
+    </div>
+  </div>
+</section>
+
+<section id="priority">
+  <h2 class="wel-h2">Priority list: where an extra naira, dollar or textbook does the most</h2>
+  <p class="wel-sub">Ranked by Leak Index, highest first. Click a row to see the country's profile and recommended action.</p>
+  <div class="wel-row">
+    <label class="wel-cap" for="wel-region">Region</label>
+    <select id="wel-region" class="dash-select" data-draw="regionSel" aria-label="Region" data-source="countries"></select>
+    <span class="wel-cap" data-draw="tableCount">—</span>
+  </div>
+  <p class="wel-cap">Regions in this list are continents. The out-of-school chart above uses World Bank regions, so Yemen and Jordan, for example, appear here under Asia.</p>
+  <p class="wel-cap wel-scrollhint">Scroll the table sideways to see every column.</p>
+  <div class="wel-card wel-tablewrap" id="priority-table">
+    <table class="wel-table" data-source="countries" data-row-key="country">
+      <thead><tr>
+        <th data-field="rank" class="wel-r">Rank</th>
+        <th data-field="country">Country</th>
+        <th data-field="group">Group</th>
+        <th data-field="leak_index" class="wel-r">Leak Index</th>
+        <th data-field="access_leak" class="wel-r">Access leak (pp)</th>
+        <th data-field="retention_leak" class="wel-r">Retention leak (pp)</th>
+        <th data-field="lays" class="wel-r">Learning (LAYS, yrs)</th>
+        <th data-field="gender_flag">Gender (secondary)</th>
+      </tr></thead>
+      <tbody data-draw="table"></tbody>
+    </table>
+  </div>
+</section>
+
+<section id="profile">
+  <h2 class="wel-h2">Country profile</h2>
+  <div class="wel-row">
+    <label class="wel-cap" for="wel-country">Country</label>
+    <select id="wel-country" class="dash-select" data-draw="countrySel" aria-label="Country" data-source="countries"></select>
+  </div>
+  <div class="wel-prof">
+    <div class="wel-card" id="profile-score">
+      <h3 class="wel-h3" data-draw="pv" data-f="country" data-fmt="text">—</h3>
+      <p class="wel-cap"><span data-draw="pv" data-f="region" data-fmt="text">—</span> · rank <span data-draw="pv" data-f="rank" data-fmt="int">—</span> of <span data-draw="kv" data-f="n_countries" data-u="">—</span></p>
+      <div class="wel-kpi-v" data-draw="pv" data-f="leak_index" data-fmt="1">—</div>
+      <p class="wel-cap">Leak Index (0 = no leak, 100 = worst observed)</p>
+      <div class="wel-bars" data-draw="pbars" data-source="countries"></div>
+    </div>
+    <div class="wel-card" id="profile-facts">
+      <h3 class="wel-h3">The numbers</h3>
+      <dl class="wel-dl">
+        <dt>Group</dt><dd data-draw="pv" data-f="group" data-fmt="text">—</dd>
+        <dt>Primary net enrolment</dt><dd data-draw="pv" data-f="primary_ner" data-fmt="pct">—</dd>
+        <dt>Secondary net enrolment</dt><dd data-draw="pv" data-f="secondary_ner" data-fmt="pct">—</dd>
+        <dt>Secondary, girls</dt><dd data-draw="pv" data-f="secondary_ner_girls" data-fmt="pct">—</dd>
+        <dt>Secondary, boys</dt><dd data-draw="pv" data-f="secondary_ner_boys" data-fmt="pct">—</dd>
+        <dt>Enrolment data year</dt><dd data-draw="pv" data-f="enrol_year" data-fmt="int">—</dd>
+        <dt>Learning-adjusted years</dt><dd data-draw="pv" data-f="lays" data-fmt="2">—</dd>
+        <dt>Out of school (latest)</dt><dd data-draw="pv" data-f="out_of_school" data-fmt="count">—</dd>
+        <dt>Out-of-school data year</dt><dd data-draw="pv" data-f="oos_year" data-fmt="int">—</dd>
+        <dt>Adults with no formal education, 2020</dt><dd data-draw="pv" data-f="no_formal_edu_2020" data-fmt="pct">—</dd>
+      </dl>
+      <span data-draw="pflag"></span>
+      <p class="wel-note" data-flag="carried">This country's 2020 learning score is identical to its 2018 score, so it was probably carried forward rather than measured again.</p>
+      <p class="wel-note" data-flag="nooos">No out-of-school count since 2010 in the dataset for this country.</p>
+    </div>
+    <div class="wel-card" id="profile-action">
+      <h3 class="wel-h3">Recommended action</h3>
+      <span data-draw="paction"></span>
+      <div class="wel-action" data-g="Double leak" data-lead="access"><p><b>Get children into primary first, then keep them learning.</b> Many primary-age children never enrol, and those who do learn little, so classrooms and textbooks reach only part of the children they were bought for.</p><ul><li>Schools close to home and school meals: new nearby schools raised primary enrolment by 20 points in Burkina Faso, and meals raise attendance</li><li>Shared, reusable classroom kits and textbook-lending libraries, so each new pupil does not mean new printing</li><li>Foundational literacy and numeracy with sustainability examples (water, waste, energy) built into the lessons</li></ul></div>
+      <div class="wel-action" data-g="Double leak" data-lead="retention"><p><b>Fix retention first, then quality.</b> Children are lost before secondary school and those who stay learn little, so new textbooks and buildings are under-used twice.</p><ul><li>Transition support at the end of primary: bursaries, school meals, girls' and boys' retention programmes where the gender flag shows a gap</li><li>Shared, reusable classroom kits and textbook-lending libraries instead of one-off printing</li><li>Foundational literacy and numeracy with sustainability examples (water, waste, energy) built into the lessons</li></ul></div>
+      <div class="wel-action" data-g="Learning leak"><p><b>Children are in school but not learning.</b> The money reaches classrooms; it is the learning that leaks.</p><ul><li>Structured lesson plans and teacher coaching, delivered as reusable, durable materials</li><li>Digital content on shared, refurbished devices rather than new hardware per pupil</li><li>Sustainability and circular-economy topics taught through literacy, maths and science</li></ul></div>
+      <div class="wel-action" data-g="Enrolment leak"><p><b>Learning is reasonable, but children are lost.</b> The system works for those who stay; the waste is in children who never enrol or never reach secondary.</p><ul><li>More secondary places close to home and support for the move from primary to secondary</li><li>Second-chance and accelerated programmes for children who left</li><li>Reuse materials across cohorts so expansion does not multiply waste</li></ul></div>
+      <div class="wel-action" data-g="On track"><p><b>Ready to lead on SDG 12.</b> Children stay and learn, so this is where full sustainability and circular-economy curricula can be scaled first.</p><ul><li>Whole-school sustainability programmes: waste audits, repair and reuse projects</li><li>Circulate surplus learning materials to Double-leak countries</li><li>Use as a source of curricula and teacher-training partnerships</li></ul></div>
+    </div>
+  </div>
+</section>
+
+<section id="gender">
+  <h2 class="wel-h2">The gender gap runs both ways</h2>
+  <p class="wel-sub">Secondary net enrolment, boys minus girls, for countries where the gap exceeds 5 points. A single "girls' education" message would miss the countries where boys are the ones dropping out. In Sub-Saharan Africa overall, girls trail boys by <b data-draw="kv" data-f="ssa_sec_gap" data-u="pp" class="dash-skeleton"></b> (<span data-draw="kv" data-f="ssa_gender_year" data-u="">—</span>).</p>
+  <div class="wel-card" id="chart-gender">
+    <div class="wel-legend"><span><i class="wel-sw" data-g="Girls behind"></i>Girls behind</span><span><i class="wel-sw" data-g="Boys behind"></i>Boys behind</span></div>
+    <div class="wel-chart" data-draw="gender" data-source="countries"></div>
+  </div>
+</section>
+
+<section id="forecast">
+  <h2 class="wel-h2">2030 outlook for Sub-Saharan Africa</h2>
+  <p class="wel-sub">If the 2010–2019 trend continues, the region reaches <b data-draw="fv" data-f="baseline_2030" data-u="M" class="dash-skeleton"></b> out-of-school children by 2030. If it instead cut its total each year at the rate you choose below, it would be at <b data-draw="fv" data-f="scenario_2030" data-u="M" class="dash-skeleton"></b>: <b data-draw="fv" data-f="kept_m" data-u="M" class="dash-skeleton"></b> more children in school. South Asia managed <b data-draw="fv" data-f="sa_rate" data-u="%" class="dash-skeleton"></b> a year between 2000 and 2019.</p>
+  <div class="wel-card" id="chart-forecast">
+    <div class="wel-slider">
+      <label for="wel-rate" class="wel-cap">Yearly reduction from 2019</label>
+      <input id="wel-rate" type="range" min="0" max="6" step="0.1" value="2.6" aria-label="Yearly reduction rate, percent">
+      <b class="wel-num" data-draw="rateLabel">—</b>
+    </div>
+    <div class="wel-legend">
+      <span><i class="wel-line-sw" data-s="actual"></i>Actual</span>
+      <span><i class="wel-line-sw" data-s="baseline"></i>Trend continues</span>
+      <span><i class="wel-line-sw" data-s="scenario"></i>Scenario</span>
+    </div>
+    <div class="wel-chart" data-draw="forecastChart" data-source="forecast"></div>
+    <p class="wel-cap">A simple projection, not a prediction: the trend is a straight line fitted to 2010–2019, and the scenario applies a constant yearly cut to the 2019 level. COVID-19 school closures after 2019 are not in the data.</p>
+  </div>
+</section>
+
+<section id="playbook">
+  <h2 class="wel-h2">SDG 12 playbook: one response per group</h2>
+  <p class="wel-sub">Responsible consumption in education means not paying for learning that does not happen. Each group gets the response that stops its particular leak.</p>
+  <div class="wel-play">
+    <div class="wel-card"><i class="wel-sw" data-g="Double leak"></i> <b>Double leak</b><div class="wel-count" data-draw="gcount" data-g="Double leak">—</div><p class="wel-cap">countries</p><ul><li>Retention before expansion</li><li>Textbook-lending and shared kits</li><li>Sustainability inside foundational literacy</li></ul><p class="wel-cap wel-ev"><b>Evidence:</b> Free secondary scholarships raised attainment in Ghana (Duflo, Dupas and Kremer, 2021); in Sierra Leone, textbooks kept in storerooms changed nothing (World Bank, 2014).</p></div>
+    <div class="wel-card"><i class="wel-sw" data-g="Learning leak"></i> <b>Learning leak</b><div class="wel-count" data-draw="gcount" data-g="Learning leak">—</div><p class="wel-cap">countries</p><ul><li>Teacher coaching and structured lessons</li><li>Refurbished, shared devices</li><li>Circular-economy topics in core subjects</li></ul><p class="wel-cap wel-ev"><b>Evidence:</b> Kenya's structured lessons and coaching roughly doubled the share of children reading at benchmark (RTI, 2018); in Peru, a laptop per child did not raise test scores (Cristia et al., 2017).</p></div>
+    <div class="wel-card"><i class="wel-sw" data-g="Enrolment leak"></i> <b>Enrolment leak</b><div class="wel-count" data-draw="gcount" data-g="Enrolment leak">—</div><p class="wel-cap">countries</p><ul><li>Secondary places and transition support</li><li>Second-chance programmes</li><li>Materials reused across cohorts</li></ul><p class="wel-cap wel-ev"><b>Evidence:</b> In Ethiopia, about 75% of Speed School pupils were still in school six years later, against 66% of their peers (Sussex, 2018).</p></div>
+    <div class="wel-card"><i class="wel-sw" data-g="On track"></i> <b>On track</b><div class="wel-count" data-draw="gcount" data-g="On track">—</div><p class="wel-cap">countries</p><ul><li>Scale full sustainability curricula</li><li>Send surplus materials where leaks are worst</li><li>Curriculum and teacher-training partnerships</li></ul><p class="wel-cap wel-ev"><b>Evidence:</b> UNESCO asks every country to make at least half its schools green by 2030. Weakest evidence of the four: guidance, not impact studies.</p></div>
+  </div>
+  <p class="wel-cap wel-ev">Every source, with how strong its evidence is: <a href="https://github.com/charlings/Eduleaks/blob/main/docs/research/evidence.md">evidence review</a>.</p>
+</section>
+
+<details class="wel-details" id="method">
+  <summary>Method, assumptions and data limitations</summary>
+  <ul>
+    <li><b>Data:</b> the four hackathon datasets: out-of-school children (counts by sex, to 2019), learning-adjusted years of school (2010–2020), net enrolment by sex and level, and share of the population with no formal education.</li>
+    <li><b>Access leak</b> = 100 − primary net enrolment rate (average of girls and boys). <b>Retention leak</b> = primary − secondary net enrolment, from the latest year since 2010 with both. <b>Learning leak</b> = best country's 2020 learning-adjusted years minus the country's own (latest year).</li>
+    <li><b>Leak Index</b> = mean of the three leaks, each scaled 0–100 across the 110 countries that have all three. Equal weights, so no single measure dominates.</li>
+    <li><b>Groups:</b> "losing children" means a retention or access leak of 25 points or more; "low learning" means under 7 learning-adjusted years (close to the lower-middle-income average of 6.9).</li>
+    <li><b>Gender flag:</b> secondary enrolment gap of more than 5 points either way.</li>
+    <li><b>Coverage:</b> 37 double leaks is a lower bound. 64 countries have learning data but no primary-and-secondary enrolment pair since 2010, so they can't be scored; 24 of them have under 7 learning-adjusted years, including Nigeria, DR Congo, Uganda and Bangladesh.</li>
+    <li><b>Retention leak</b> compares primary and secondary enrolment in the same year, so two different age groups. It approximates drop-off; it does not follow the same children.</li>
+    <li><b>Rounding:</b> values are shown rounded, while ranks and labels use unrounded values, so two countries can show the same index with different ranks.</li>
+    <li><b>Checks:</b> an independent recalculation of all 110 countries matched every published value, and a sensitivity analysis tested other weights, scalings and thresholds. Code, validation and sensitivity notes: <a href="https://github.com/charlings/Eduleaks">github.com/charlings/Eduleaks</a>.</li>
+    <li><b>Limitations:</b> Nigeria has no out-of-school or secondary enrolment figures in these files, so it cannot be scored. In the learning dataset, 20 countries' 2020 scores equal their 2018 values (11 of the 110 we score), suggesting they were carried forward. The no-formal-education series changes source after 2010. Enrolment years differ by country (2010–2019). Nothing here covers COVID-19.</li>
+  </ul>
+</details>
+
+<footer class="ed-foot"><span>© 2026 Team EduLeaks · Charles Udeh, JaOnwude, DevBonavee</span><span>Data: 10Alytics Global Data Hackathon education datasets · <a href="https://github.com/charlings/Eduleaks">Code and method</a></span></footer>
+
+</div>
+</main>
+</div>
+
+<script>
+// ---------- calculations (readers can see these) ----------
+dash.calc('kpi', {
+  inputs: ['oos', 'countries', 'lays_income', 'gender_regions'],
+  title: 'Headline figures',
+  description: 'World and regional out-of-school totals, learning gap by income group, and the drop-off vs learning correlation.',
+  fn: (oos, countries, lays_income, gender_regions) => {
+    const v = (reg, yr) => { const r = oos.find((d) => d.region === reg && +d.year === yr); return r ? +r.out_of_school / 1e6 : NaN; };
+    const r1 = (x) => Math.round(x * 10) / 10;
+    const w19 = v('World', 2019), w00 = v('World', 2000), s19 = v('Sub-Saharan Africa', 2019), s10 = v('Sub-Saharan Africa', 2010);
+    const a00 = v('South Asia', 2000), a19 = v('South Asia', 2019);
+    const li = (name) => { const r = lays_income.find((d) => d.entity === name && +d.year === 2020); return r ? +r.lays : NaN; };
+    const xs = countries.map((d) => +d.retention_leak), ys = countries.map((d) => +d.lays);
+    const mx = d3.mean(xs), my = d3.mean(ys);
+    const corr = d3.sum(xs.map((x, i) => (x - mx) * (ys[i] - my))) / Math.sqrt(d3.sum(xs.map((x) => (x - mx) ** 2)) * d3.sum(ys.map((y) => (y - my) ** 2)));
+    const g = gender_regions.filter((d) => d.region === 'Sub-Saharan Africa').sort((a, b) => a.year - b.year).pop() || {};
+    return [{
+      world_2019_m: r1(w19), world_2000_m: r1(w00), world_change_pct: r1((w19 / w00 - 1) * 100),
+      ssa_2019_m: r1(s19), ssa_added_m: r1(s19 - s10), ssa_share_pct: r1(s19 / w19 * 100),
+      sa_cut_m: r1(a00 - a19),
+      lays_low: Math.round(li('Low-income countries') * 100) / 100, lays_high: Math.round(li('High-income countries') * 100) / 100,
+      lays_gap: r1(li('High-income countries') - li('Low-income countries')),
+      corr: Math.round(corr * 100) / 100, n_countries: countries.length,
+      ssa_sec_gap: r1(+g.boys - +g.girls), ssa_gender_year: +g.year
+    }];
+  }
+});
+
+dash.calc('groups', {
+  inputs: ['countries'], title: 'Countries per leak group', description: 'Number of scored countries in each of the four groups.',
+  fn: (countries) => ['Double leak', 'Learning leak', 'Enrolment leak', 'On track'].map((group) => ({ group, countries: countries.filter((c) => c.group === group).length }))
+});
+
+dash.calc('forecast', {
+  inputs: ['oos'], title: 'Sub-Saharan Africa outlook to 2030',
+  description: 'Actual 2000–2019; trend = straight line fitted to 2010–2019 and continued from the 2019 level; scenario = 2019 level cut by the chosen % each year (default: South Asia\'s own 2000–2019 rate).',
+  fn: (oos) => {
+    // Default: South Asia's own 2000-2019 yearly cut (exact, ~2.55%), the same rate the notebook, README and deck use.
+    const sa = (yr) => +oos.find((d) => d.region === 'South Asia' && +d.year === yr).out_of_school;
+    const p = dash.params().rate;
+    const rate = p != null ? Number(p) / 100 : 1 - Math.pow(sa(2019) / sa(2000), 1 / 19);
+    const s = oos.filter((d) => d.region === 'Sub-Saharan Africa').map((d) => ({ year: +d.year, v: +d.out_of_school / 1e6 })).sort((a, b) => a.year - b.year);
+    const fit = s.filter((d) => d.year >= 2010 && d.year <= 2019);
+    const mx = d3.mean(fit, (d) => d.year), my = d3.mean(fit, (d) => d.v);
+    const slope = d3.sum(fit, (d) => (d.year - mx) * (d.v - my)) / d3.sum(fit, (d) => (d.year - mx) ** 2);
+    const last = s.find((d) => d.year === 2019).v;
+    const r1 = (x) => Math.round(x * 10) / 10;
+    const rows = [];
+    for (let y = 2000; y <= 2030; y++) {
+      const a = s.find((d) => d.year === y);
+      rows.push({ year: y, actual: a && y <= 2019 ? r1(a.v) : null,
+        baseline: y >= 2019 ? r1(last + slope * (y - 2019)) : null,
+        scenario: y >= 2019 ? r1(last * Math.pow(1 - rate, y - 2019)) : null });
+    }
+    return rows;
+  }
+});
+
+dash.calc('forecast_sum', {
+  inputs: ['forecast', 'oos'], title: '2030 outlook summary', description: '2030 trend and scenario values, the difference, and South Asia\'s yearly reduction rate 2000–2019.',
+  fn: (forecast, oos) => {
+    const f = forecast.find((d) => d.year === 2030) || {};
+    const sa = (yr) => +oos.find((d) => d.region === 'South Asia' && +d.year === yr).out_of_school;
+    const r1 = (x) => Math.round(x * 10) / 10;
+    return [{ baseline_2030: f.baseline, scenario_2030: f.scenario, kept_m: r1(f.baseline - f.scenario),
+      sa_rate: r1((1 - Math.pow(sa(2019) / sa(2000), 1 / 19)) * 100) }];
+  }
+});
+
+dash.calc('robust', {
+  inputs: ['sensitivity'], title: 'How stable the ranking is',
+  description: 'Across the fixed alternative weightings and scalings in the sensitivity analysis: how many of the baseline top 20 stay in the top 20, and the lowest rank correlation with the baseline.',
+  fn: (sensitivity) => {
+    const alt = sensitivity.filter((r) => (String(r.kind).startsWith('weights') || r.kind === 'scaling') && !String(r.scenario).startsWith('Baseline'));
+    const kept = alt.map((r) => +r.top20_kept), rho = alt.map((r) => +r.spearman);
+    return [{ alternatives: alt.length, kept_min: d3.min(kept), kept_max: d3.max(kept), spearman_min: d3.min(rho) }];
+  }
+});
+
+// ---------- shared helpers ----------
+window.WEL = (() => {
+  const GROUPS = ['Double leak', 'Learning leak', 'Enrolment leak', 'On track'];
+  const GCOL = { 'Double leak': '#FF5A65', 'Learning leak': '#FDB52A', 'Enrolment leak': '#00C2FF', 'On track': '#14CA74',
+    'Girls behind': '#CB3CFF', 'Boys behind': '#00C2FF' };
+  const reduce = typeof matchMedia === 'function' && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function fail(el, msg) { const p = document.createElement('p'); p.className = 'wel-fail'; p.textContent = msg; el.replaceChildren(p); }
+  function dashOut(el) { el.replaceChildren(document.createTextNode('—')); }
+  function tip(el) {
+    let t = el.querySelector(':scope > .wel-tip');
+    if (!t) { t = document.createElement('div'); t.className = 'wel-tip'; t.hidden = true; el.appendChild(t); }
+    return {
+      show(ev, head, lines) {
+        const h = document.createElement('div'); h.className = 'wel-tip-h'; h.textContent = head;
+        t.replaceChildren(h, ...lines.map((l) => { const d = document.createElement('div'); d.className = 'wel-tip-m'; d.textContent = l; return d; }));
+        t.hidden = false;
+        const b = el.getBoundingClientRect(); let x = ev.clientX - b.left + 12, y = ev.clientY - b.top + 12;
+        const tw = t.offsetWidth, th = t.offsetHeight;
+        if (x + tw > b.width) x = Math.max(0, ev.clientX - b.left - tw - 12);
+        if (y + th > b.height) y = Math.max(0, ev.clientY - b.top - th - 12);
+        t.style.left = x + 'px'; t.style.top = y + 'px';
+      },
+      hide() { t.hidden = true; }
+    };
+  }
+  function measure(svg, labels) {
+    const g = svg.append('g'); let w = 0;
+    labels.forEach((s) => { const n = g.append('text').text(s).node(); w = Math.max(w, n.getComputedTextLength()); });
+    g.remove(); return w;
+  }
+  function selected(countries) {
+    const want = dash.params().country;
+    return countries.find((c) => c.country === want) || countries[0];
+  }
+  function goTo(country) {
+    dash.setParams({ country });
+    const p = document.getElementById('profile'); if (p && p.scrollIntoView) p.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
+  }
+  // multi-series line chart
+  function lines(el, series, o) {
+    const W = el.clientWidth || 360, H = o.height || 300;
+    const svg = d3.create('svg').attr('viewBox', `0 0 ${W} ${H}`).attr('height', H).attr('role', 'img').attr('aria-label', o.label);
+    el.replaceChildren(svg.node());
+    const all = series.flatMap((s) => s.points);
+    const y = d3.scaleLinear().domain([0, o.yMax ?? d3.max(all, (d) => d.y) * 1.08]).nice();
+    const yTicks = y.ticks(5).map(o.yFmt);
+    const left = measure(svg, yTicks) + 10, right = 12, top = 10, bottom = 26;
+    y.range([H - bottom, top]);
+    const x = d3.scaleLinear().domain(o.xDomain || d3.extent(all, (d) => d.x)).range([left, W - right]);
+    const nx = Math.max(2, Math.min(8, Math.floor((W - left - right) / 60)));
+    svg.append('g').attr('transform', `translate(0,${H - bottom})`).call(d3.axisBottom(x).ticks(nx).tickFormat(d3.format('d')).tickSizeOuter(0));
+    svg.append('g').attr('transform', `translate(${left},0)`).call(d3.axisLeft(y).ticks(5).tickFormat(o.yFmt).tickSize(-(W - left - right))).call((g) => g.select('.domain').remove());
+    const line = d3.line().defined((d) => d.y != null && !isNaN(d.y)).x((d) => x(d.x)).y((d) => y(d.y));
+    series.forEach((s, si) => {
+      if (s.area) {
+        const gid = 'edg' + Math.random().toString(36).slice(2, 8) + si;
+        const gr = svg.append('defs').append('linearGradient').attr('id', gid).attr('x1', 0).attr('y1', 0).attr('x2', 0).attr('y2', 1);
+        gr.append('stop').attr('offset', '0%').attr('stop-color', s.color).attr('stop-opacity', 0.35);
+        gr.append('stop').attr('offset', '100%').attr('stop-color', s.color).attr('stop-opacity', 0);
+        const area = d3.area().defined((d) => d.y != null && !isNaN(d.y)).x((d) => x(d.x)).y0(y(0)).y1((d) => y(d.y));
+        svg.append('path').datum(s.points).attr('fill', `url(#${gid})`).attr('d', area);
+      }
+      svg.append('path').datum(s.points).attr('fill', 'none').style('stroke', s.color).attr('stroke-width', s.width || 2)
+        .attr('stroke-dasharray', s.dash || null).attr('opacity', s.opacity ?? 1).attr('d', line);
+      if (s.dots) svg.append('g').selectAll('circle').data(s.points.filter((d) => d.y != null)).join('circle').attr('cx', (d) => x(d.x)).attr('cy', (d) => y(d.y)).attr('r', 3).style('fill', s.color);
+    });
+    const tp = tip(el);
+    const xs = [...new Set(all.map((d) => d.x))].sort((a, b) => a - b);
+    const guide = svg.append('line').attr('y1', top).attr('y2', H - bottom).style('stroke', 'var(--cds-chart-reference)').attr('opacity', 0);
+    svg.append('rect').attr('x', left).attr('y', top).attr('width', W - left - right).attr('height', H - top - bottom).attr('fill', 'transparent')
+      .on('pointermove', (ev) => {
+        const [mx] = d3.pointer(ev); const xv = x.invert(mx);
+        const near = xs.reduce((a, b) => (Math.abs(b - xv) < Math.abs(a - xv) ? b : a), xs[0]);
+        guide.attr('x1', x(near)).attr('x2', x(near)).attr('opacity', 1);
+        const ls = series.map((s) => { const p = s.points.find((d) => d.x === near && d.y != null); return p ? `${s.name}: ${o.tipFmt(p.y)}` : null; }).filter(Boolean);
+        if (ls.length) tp.show(ev, String(near), ls); else tp.hide();
+      })
+      .on('pointerleave', () => { tp.hide(); guide.attr('opacity', 0); });
+  }
+  return { GROUPS, GCOL, fail, dashOut, tip, measure, selected, goTo, lines, reduce };
+})();
+
+// static swatch colours (style only)
+document.querySelectorAll('.wel .wel-sw[data-g]').forEach((s) => { s.style.background = WEL.GCOL[s.dataset.g] || 'var(--cds-chart-muted)'; });
+const WEL_LINE = { actual: '#CB3CFF', baseline: '#FF5A65', scenario: '#14CA74' };
+document.querySelectorAll('.wel .wel-line-sw[data-s]').forEach((s) => { s.style.background = WEL_LINE[s.dataset.s]; });
+window.WEL_LINE = WEL_LINE;
+
+// slider listener
+document.querySelectorAll('#wel-rate').forEach((inp) => {
+  inp.value = String(dash.params().rate ?? 2.6);
+  inp.addEventListener('input', () => dash.setParams({ rate: Number(inp.value) }));
+});
+</script>
+
+<script>
+const { GCOL, GROUPS, fail, dashOut, tip, measure, selected, goTo, lines } = window.WEL;
+const wv = (v) => String(v).replace(/%/g, '%25').replace(/&/g, '%26').replace(/=/g, '%3D');
+
+// headline values
+function fmtU(v, u) {
+  if (v == null || isNaN(v)) return '—';
+  if (u === 'M') return v.toFixed(1) + 'M';
+  if (u === '+M') return '+' + v.toFixed(1) + 'M';
+  if (u === '%') return v.toFixed(1) + '%';
+  if (u === '%s') return (v > 0 ? '+' : '−') + Math.abs(v).toFixed(1) + '%';
+  if (u === 'y') return v.toFixed(1) + ' yrs';
+  if (u === 'pp') return v.toFixed(1) + ' points';
+  if (u === 'r') return (v < 0 ? '−' : '') + Math.abs(v).toFixed(2);
+  return String(v);
+}
+function valueDraw(name, src) {
+  dash.draw(name, (el) => {
+    const d = dash.data(src);
+    if (d.status === 'loading') return;
+    el.classList.remove('dash-skeleton');
+    if (d.status !== 'ok' || !d.data || !d.data[0]) { dashOut(el); return; }
+    const f = el.dataset.f, s = document.createElement('span');
+    s.dataset.source = src; s.dataset.field = f; s.dataset.row = '0';
+    const t = fmtU(d.data[0][f], el.dataset.u);
+    const m = /^([+]?)([\d.]+)M$/.exec(t);
+    if (m) { s.textContent = m[2]; el.replaceChildren(m[1], s, 'M'); } else { s.textContent = t; el.replaceChildren(s); }
+  });
+}
+valueDraw('kv', 'kpi');
+valueDraw('fv', 'forecast_sum');
+valueDraw('rv', 'robust');
+
+dash.draw('rateLabel', (el) => {
+  const p = dash.params().rate, f = dash.data('forecast_sum');
+  const sa = f.status === 'ok' && f.data && f.data[0] ? f.data[0].sa_rate : null;
+  const r = p != null ? Number(p) : sa;
+  el.textContent = r == null ? '—' : r.toFixed(1) + '% a year' + (p == null ? " (South Asia's pace)" : '');
+  document.querySelectorAll('#wel-rate').forEach((inp) => { if (r != null && document.activeElement !== inp) inp.value = String(r); });
+});
+
+// history line
+dash.draw('history', (el) => {
+  const d = dash.data('history');
+  if (d.status === 'loading') return; if (d.status === 'error') return fail(el, 'This chart failed to load.'); if (d.status !== 'ok') return dashOut(el);
+  const w = d.data.filter((r) => r.entity === 'World').map((r) => ({ x: +r.year, y: +r.no_edu, brk: r.series_break })).sort((a, b) => a.x - b.x);
+  const main = w.filter((p) => !p.brk), late = w.filter((p) => p.x >= 2010);
+  lines(el, [
+    { name: 'No formal education', color: '#CB3CFF', points: main, dots: true, area: true },
+    { name: 'Later series', color: '#00C2FF', points: late.map((p) => p), dash: '4 4', dots: true, opacity: 0.8 }
+  ], { label: 'Line chart: share of world population with no formal education, 1820 to 2020', yFmt: (v) => v + '%', tipFmt: (v) => v.toFixed(1) + '%', yMax: 100 });
+});
+
+// out-of-school regions
+const OOS_REG = ['Sub-Saharan Africa', 'South Asia', 'East Asia & Pacific', 'Middle East & N. Africa', 'Latin America & Caribbean', 'Europe & Central Asia'];
+const OOS_PAL = ['#CB3CFF', '#00C2FF', '#FDB52A', '#14CA74', '#7E89AC'];
+const oosColor = (r, i) => (r === 'Sub-Saharan Africa' ? '#FF5A65' : OOS_PAL[(i - 1 + OOS_PAL.length) % OOS_PAL.length]);
+dash.draw('oosLegend', (el) => {
+  el.replaceChildren(...OOS_REG.map((r, i) => { const s = document.createElement('span'); const k = document.createElement('i'); k.className = 'wel-line-sw'; k.style.background = oosColor(r, i); s.append(k, document.createTextNode(r)); return s; }));
+});
+dash.draw('oosChart', (el) => {
+  const d = dash.data('oos');
+  if (d.status === 'loading') return; if (d.status === 'error') return fail(el, 'This chart failed to load.'); if (d.status !== 'ok') return dashOut(el);
+  const series = OOS_REG.map((r, i) => ({ name: r, color: oosColor(r, i), width: r === 'Sub-Saharan Africa' ? 3 : 1.6,
+    points: d.data.filter((x) => x.region === r).map((x) => ({ x: +x.year, y: +x.out_of_school / 1e6 })).sort((a, b) => a.x - b.x) }));
+  lines(el, series, { label: 'Line chart: out-of-school children by World Bank region, 1970 to 2019, in millions', yFmt: (v) => v + 'M', tipFmt: (v) => v.toFixed(1) + 'M' });
+});
+
+// scatter
+dash.draw('scatter', (el) => {
+  const d = dash.data('countries');
+  if (d.status === 'loading') return; if (d.status === 'error') return fail(el, 'This chart failed to load.'); if (d.status !== 'ok') return dashOut(el);
+  const W = el.clientWidth || 360, H = 420;
+  const svg = d3.create('svg').attr('viewBox', `0 0 ${W} ${H}`).attr('height', H).attr('role', 'img').attr('aria-label', 'Scatter plot: primary-to-secondary drop-off against learning-adjusted years of school, one dot per country');
+  el.replaceChildren(svg.node());
+  const y = d3.scaleLinear().domain([0, 14]).nice();
+  const left = measure(svg, ['14']) + 30, right = 12, top = 10, bottom = 40;
+  y.range([H - bottom, top]);
+  const x = d3.scaleLinear().domain([0, Math.max(80, d3.max(d.data, (c) => +c.retention_leak))]).range([left, W - right]);
+  svg.append('g').attr('transform', `translate(0,${H - bottom})`).call(d3.axisBottom(x).ticks(Math.max(3, Math.floor((W - left) / 70))).tickSizeOuter(0));
+  svg.append('g').attr('transform', `translate(${left},0)`).call(d3.axisLeft(y).ticks(7).tickSize(-(W - left - right))).call((g) => g.select('.domain').remove());
+  svg.append('text').attr('x', (left + W - right) / 2).attr('y', H - 6).attr('text-anchor', 'middle').text('Drop-off, primary to secondary (pp)');
+  svg.append('text').attr('transform', `translate(12,${(top + H - bottom) / 2}) rotate(-90)`).attr('text-anchor', 'middle').text('Learning-adjusted years');
+  [[x(25), x(25), top, H - bottom], [left, W - right, y(7), y(7)]].forEach(([x1, x2, y1, y2]) => svg.append('line').attr('x1', x1).attr('x2', x2).attr('y1', y1).attr('y2', y2).style('stroke', 'var(--cds-chart-reference)').attr('stroke-dasharray', '4 4'));
+  const tp = tip(el);
+  svg.append('g').selectAll('circle').data(d.data).join('circle')
+    .attr('cx', (c) => x(+c.retention_leak)).attr('cy', (c) => y(+c.lays)).attr('r', 5).style('fill', (c) => GCOL[c.group]).attr('fill-opacity', 0.85)
+    .style('stroke', 'var(--color-panel)').attr('stroke-width', 1).style('cursor', 'pointer')
+    .on('pointermove', (ev, c) => tp.show(ev, c.country, [c.group, `Drop-off: ${(+c.retention_leak).toFixed(1)} pp`, `Access leak: ${(+c.access_leak).toFixed(1)} pp`, `Learning: ${(+c.lays).toFixed(2)} yrs`, `Leak Index: ${(+c.leak_index).toFixed(1)}`]))
+    .on('pointerleave', () => tp.hide())
+    .on('click', (ev, c) => goTo(c.country));
+});
+
+// map
+dash.draw('map', (el) => {
+  const m = dash.data('map'), d = dash.data('countries');
+  if (m.status === 'loading' || d.status === 'loading') return;
+  if (m.status === 'error' || d.status === 'error') return fail(el, 'The map failed to load.');
+  if (m.status !== 'ok' || d.status !== 'ok' || !m.data || !m.data.features) return dashOut(el);
+  const byCode = new Map(d.data.map((c) => [c.code, c]));
+  const W = el.clientWidth || 360, H = Math.max(260, Math.round(W * 0.56));
+  const proj = d3.geoNaturalEarth1().fitSize([W, H], m.data);
+  const path = d3.geoPath(proj);
+  const svg = d3.create('svg').attr('viewBox', `0 0 ${W} ${H}`).attr('height', H).attr('role', 'img').attr('aria-label', 'World map coloured by leak group');
+  el.replaceChildren(svg.node());
+  const tp = tip(el);
+  svg.append('g').selectAll('path').data(m.data.features).join('path').attr('d', path)
+    .style('fill', (f) => { const c = byCode.get(f.properties.code); return c ? GCOL[c.group] : 'var(--cds-chart-grid)'; })
+    .style('stroke', 'var(--color-panel)').attr('stroke-width', 0.5).style('cursor', (f) => (byCode.get(f.properties.code) ? 'pointer' : 'default'))
+    .on('pointermove', (ev, f) => { const c = byCode.get(f.properties.code); tp.show(ev, c ? c.country : f.properties.name, c ? [c.group, `Leak Index: ${(+c.leak_index).toFixed(1)} (rank ${c.rank})`] : ['Not enough data to score']); })
+    .on('pointerleave', () => tp.hide())
+    .on('click', (ev, f) => { const c = byCode.get(f.properties.code); if (c) goTo(c.country); });
+});
+
+// region select + table
+dash.draw('regionSel', (sel) => {
+  const d = dash.data('countries');
+  const regs = d.status === 'ok' ? [...new Set(d.data.map((c) => c.region))].sort() : [];
+  sel.replaceChildren(new Option('All regions', ''), ...regs.map((r) => new Option(r, r)));
+  sel.value = dash.params().region ?? '';
+  sel.onchange = () => dash.setParams({ region: sel.value || null });
+});
+function tableRows() {
+  const d = dash.data('countries'); if (d.status !== 'ok') return null;
+  const reg = dash.params().region;
+  // All regions: the top 25. One region: every scored country in it.
+  const rows = d.data.filter((c) => !reg || c.region === reg).sort((a, b) => a.rank - b.rank);
+  return reg ? rows : rows.slice(0, 25);
+}
+dash.draw('tableCount', (el) => {
+  const r = tableRows(), reg = dash.params().region, d = dash.data('countries');
+  if (!r) { el.textContent = '—'; return; }
+  el.textContent = reg
+    ? `Showing all ${r.length} scored ${r.length === 1 ? 'country' : 'countries'} in ${reg}`
+    : `Showing the top ${r.length} of ${d.data.length}`;
+});
+dash.draw('table', (tb) => {
+  const d = dash.data('countries');
+  if (d.status === 'loading') return;
+  if (d.status !== 'ok') { const tr = document.createElement('tr'); const td = document.createElement('td'); td.colSpan = 8; td.className = d.status === 'error' ? 'wel-fail' : ''; td.textContent = d.status === 'error' ? 'The priority list failed to load.' : '—'; tr.append(td); tb.replaceChildren(tr); return; }
+  const rows = tableRows();
+  tb.replaceChildren(...rows.map((c) => {
+    const tr = document.createElement('tr'); tr.dataset.key = c.country; tr.tabIndex = 0;
+    const cell = (txt, cls) => { const td = document.createElement('td'); if (cls) td.className = cls; td.textContent = txt; return td; };
+    const g = document.createElement('td'); const b = document.createElement('span'); b.className = 'wel-badge'; const sw = document.createElement('i'); sw.className = 'wel-sw'; sw.style.background = GCOL[c.group]; b.style.color = GCOL[c.group]; b.style.background = `color-mix(in srgb, ${GCOL[c.group]} 16%, transparent)`; b.append(sw, document.createTextNode(c.group)); g.append(b);
+    tr.append(cell(String(c.rank), 'wel-r'), cell(c.country), g, cell((+c.leak_index).toFixed(1), 'wel-r'), cell((+c.access_leak).toFixed(1), 'wel-r'), cell((+c.retention_leak).toFixed(1), 'wel-r'), cell((+c.lays).toFixed(2), 'wel-r'), cell(c.gender_flag));
+    tr.onclick = () => goTo(c.country);
+    tr.onkeydown = (e) => { if (e.key === 'Enter') goTo(c.country); };
+    return tr;
+  }));
+});
+
+// profile
+dash.draw('countrySel', (sel) => {
+  const d = dash.data('countries');
+  const names = d.status === 'ok' ? d.data.map((c) => c.country).sort() : [];
+  sel.replaceChildren(...names.map((n) => new Option(n, n)));
+  const cur = d.status === 'ok' ? selected(d.data) : null;
+  if (cur) sel.value = cur.country;
+  sel.onchange = () => dash.setParams({ country: sel.value });
+});
+function pfmt(v, f) {
+  if (v == null || v === '' || (typeof v === 'number' && isNaN(v))) return 'no data';
+  if (f === 'text') return String(v);
+  if (f === 'int') return String(Math.round(+v));
+  if (f === 'pct') return (+v).toFixed(1) + '%';
+  if (f === 'count') return d3.format(',')(Math.round(+v));
+  if (f === '2') return (+v).toFixed(2);
+  return (+v).toFixed(1);
+}
+dash.draw('pv', (el) => {
+  const d = dash.data('countries'); if (d.status === 'loading') return; if (d.status !== 'ok') return dashOut(el);
+  const c = selected(d.data); const f = el.dataset.f;
+  const s = document.createElement('span'); s.dataset.source = 'countries'; s.dataset.field = f; s.dataset.where = 'country=' + wv(c.country);
+  s.textContent = pfmt(c[f], el.dataset.fmt);
+  el.replaceChildren(s);
+});
+dash.draw('pbars', (el) => {
+  const d = dash.data('countries'); if (d.status === 'loading') return; if (d.status !== 'ok') return dashOut(el);
+  const c = selected(d.data);
+  const items = [['Access leak', 'access_leak_score', `${(+c.access_leak).toFixed(1)} pp not in primary`], ['Retention leak', 'retention_leak_score', `${(+c.retention_leak).toFixed(1)} pp lost before secondary`], ['Learning leak', 'learning_leak_score', `${(+c.learning_leak).toFixed(1)} yrs behind the best`]];
+  el.replaceChildren(...items.map(([lab, f, note]) => {
+    const w = document.createElement('div');
+    const l = document.createElement('div'); l.className = 'wel-bar-l';
+    const a = document.createElement('span'); a.textContent = `${lab} · ${note}`;
+    const b = document.createElement('span'); b.dataset.source = 'countries'; b.dataset.field = f; b.dataset.where = 'country=' + wv(c.country); b.textContent = (+c[f]).toFixed(1);
+    l.append(a, b);
+    const t = document.createElement('div'); t.className = 'wel-bar-t';
+    const fl = document.createElement('div'); fl.className = 'wel-bar-f'; fl.style.width = Math.max(0, Math.min(100, +c[f])) + '%'; fl.style.background = GCOL[c.group];
+    t.append(fl); w.append(l, t); return w;
+  }));
+});
+dash.draw('pflag', (el) => {
+  const d = dash.data('countries'); if (d.status !== 'ok') return;
+  const c = selected(d.data); const box = el.parentElement;
+  box.querySelectorAll('[data-flag="carried"]').forEach((p) => { p.hidden = !c.lays_2018_eq_2020; });
+  box.querySelectorAll('[data-flag="nooos"]').forEach((p) => { p.hidden = c.out_of_school != null; });
+});
+dash.draw('paction', (el) => {
+  const d = dash.data('countries'); if (d.status !== 'ok') return;
+  const c = selected(d.data);
+  // Double leaks split by their bigger enrolment leak: access (never enrol) or retention (lost before secondary).
+  const lead = +c.access_leak > +c.retention_leak ? 'access' : 'retention';
+  el.parentElement.querySelectorAll('.wel-action[data-g]').forEach((a) => {
+    a.hidden = a.dataset.g !== c.group || (a.dataset.lead != null && a.dataset.lead !== lead);
+  });
+});
+
+// gender diverging bars
+dash.draw('gender', (el) => {
+  const d = dash.data('countries');
+  if (d.status === 'loading') return; if (d.status === 'error') return fail(el, 'This chart failed to load.'); if (d.status !== 'ok') return dashOut(el);
+  // Same rule as the gender flag in the table, which uses the unrounded gap (Iran 5.0, Marshall Islands −5.0 are in).
+  const rows = d.data.filter((c) => c.gender_flag !== 'Near parity').sort((a, b) => b.sec_gap_boys_minus_girls - a.sec_gap_boys_minus_girls);
+  const W = el.clientWidth || 360, bh = 18, top = 8, bottom = 28, H = top + bottom + rows.length * bh;
+  const svg = d3.create('svg').attr('viewBox', `0 0 ${W} ${H}`).attr('height', H).attr('role', 'img').attr('aria-label', 'Bar chart: secondary enrolment gap, boys minus girls, by country');
+  el.replaceChildren(svg.node());
+  const lw = measure(svg, rows.map((r) => r.country)) + 10;
+  const ext = d3.max(rows, (r) => Math.abs(+r.sec_gap_boys_minus_girls)) || 10;
+  const x = d3.scaleLinear().domain([-ext, ext]).nice().range([lw, W - 10]);
+  const y = d3.scaleBand().domain(rows.map((r) => r.country)).range([top, H - bottom]).padding(0.2);
+  svg.append('g').attr('transform', `translate(0,${H - bottom})`).call(d3.axisBottom(x).ticks(Math.max(3, Math.floor((W - lw) / 70))).tickFormat((v) => (v > 0 ? '+' : '') + v).tickSize(-(H - top - bottom)).tickSizeOuter(0)).call((g) => g.select('.domain').remove());
+  svg.append('line').attr('x1', x(0)).attr('x2', x(0)).attr('y1', top).attr('y2', H - bottom).style('stroke', 'var(--cds-chart-axis)');
+  svg.append('g').selectAll('text').data(rows).join('text').attr('x', lw - 8).attr('y', (r) => y(r.country) + y.bandwidth() / 2).attr('dy', '0.35em').attr('text-anchor', 'end').text((r) => r.country);
+  const tp = tip(el);
+  svg.append('g').selectAll('rect').data(rows).join('rect')
+    .attr('x', (r) => Math.min(x(0), x(+r.sec_gap_boys_minus_girls))).attr('width', (r) => Math.abs(x(+r.sec_gap_boys_minus_girls) - x(0)))
+    .attr('y', (r) => y(r.country)).attr('height', y.bandwidth()).attr('rx', 2).style('fill', (r) => GCOL[r.gender_flag])
+    .on('pointermove', (ev, r) => tp.show(ev, r.country, [r.gender_flag, `Boys ${(+r.secondary_ner_boys).toFixed(1)}% · Girls ${(+r.secondary_ner_girls).toFixed(1)}%`, `Gap: ${(+r.sec_gap_boys_minus_girls).toFixed(1)} pp`]))
+    .on('pointerleave', () => tp.hide()).on('click', (ev, r) => goTo(r.country)).style('cursor', 'pointer');
+});
+
+// forecast
+dash.draw('forecastChart', (el) => {
+  const d = dash.data('forecast');
+  if (d.status === 'loading') return; if (d.status === 'error') return fail(el, 'This chart failed to load.'); if (d.status !== 'ok' || !d.data) return dashOut(el);
+  const L = window.WEL_LINE;
+  const pts = (k) => d.data.map((r) => ({ x: r.year, y: r[k] }));
+  lines(el, [
+    { name: 'Actual', color: L.actual, points: pts('actual'), width: 2.5, area: true },
+    { name: 'Trend continues', color: L.baseline, points: pts('baseline'), dash: '6 4' },
+    { name: 'Scenario', color: L.scenario, points: pts('scenario'), width: 2.5 }
+  ], { label: 'Line chart: Sub-Saharan Africa out-of-school children, actual 2000 to 2019 and projections to 2030', yFmt: (v) => v + 'M', tipFmt: (v) => v.toFixed(1) + 'M', xDomain: [2000, 2030] });
+});
+
+// playbook counts
+dash.draw('gcount', (el) => {
+  const d = dash.data('groups'); if (d.status === 'loading') return; if (d.status !== 'ok' || !d.data) return dashOut(el);
+  const g = el.dataset.g; const r = d.data.find((x) => x.group === g);
+  const s = document.createElement('span'); s.dataset.source = 'groups'; s.dataset.field = 'countries'; s.dataset.where = 'group=' + wv(g); s.textContent = r ? String(r.countries) : '—';
+  el.replaceChildren(s);
+});
+
+// group breakdown under the map
+dash.draw('groupBars', (el) => {
+  const d = dash.data('groups'); if (d.status === 'loading') return; if (d.status !== 'ok' || !d.data) return dashOut(el);
+  const total = d3.sum(d.data, (r) => r.countries) || 1;
+  el.replaceChildren(...d.data.map((r) => {
+    const row = document.createElement('div'); row.className = 'ed-bar-row';
+    const lab = document.createElement('span'); lab.className = 'lab';
+    const sw = document.createElement('i'); sw.className = 'wel-sw'; sw.style.background = GCOL[r.group];
+    lab.append(sw, document.createTextNode(r.group));
+    const val = document.createElement('span'); val.className = 'val';
+    const n = document.createElement('span'); n.dataset.source = 'groups'; n.dataset.field = 'countries'; n.dataset.where = 'group=' + wv(r.group); n.textContent = String(r.countries);
+    val.append(n, document.createTextNode(` countries · ${Math.round((r.countries / total) * 100)}%`));
+    const trk = document.createElement('div'); trk.className = 'trk';
+    const fil = document.createElement('div'); fil.className = 'fil'; fil.style.width = (r.countries / total) * 100 + '%'; fil.style.background = GCOL[r.group];
+    trk.append(fil); row.append(lab, val, trk); return row;
+  }));
+});
+
+// sidebar: highlight the section in view
+(() => {
+  const links = [...document.querySelectorAll('.ed-nav:not(.ed-res) a[href^="#"]')];
+  if (!links.length || typeof IntersectionObserver !== 'function') return;
+  const byId = new Map(links.map((a) => [a.getAttribute('href').slice(1), a]));
+  const io = new IntersectionObserver((entries) => {
+    entries.filter((e) => e.isIntersecting).forEach((e) => {
+      const a = byId.get(e.target.id); if (!a) return;
+      links.forEach((l) => l.classList.toggle('is-active', l === a));
+    });
+  }, { root: null, rootMargin: '-30% 0px -60% 0px' });
+  byId.forEach((_, id) => { const s = document.getElementById(id); if (s) io.observe(s); });
+})();
+</script>

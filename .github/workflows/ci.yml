@@ -58,3 +58,4 @@ jobs:
         with:
           node-version: "20"
       - run: python3 scripts/check_dashboard.py dashboard/index.html
+      - run: python3 scripts/check_dashboard.py dashboard/v2/index.html
