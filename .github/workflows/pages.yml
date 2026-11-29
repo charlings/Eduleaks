@@ -35,6 +35,8 @@ jobs:
           cp data/processed/*.json site/data/
       - name: Build the public copy of the dashboard (opens without a claude.ai account)
         run: python scripts/preview/serve.py --build site/dashboard
+      - name: Build the redesigned dashboard (v2)
+        run: python scripts/preview/serve.py --build site/v2 --page dashboard/v2/index.html --no-bar
       - uses: actions/upload-pages-artifact@v3
         with:
           path: site
