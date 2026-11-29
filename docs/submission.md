@@ -8,6 +8,7 @@ Target: submitted by **23:00 WAT, 28 Nov** (deadline midnight).
 |---|---|
 | Interactive dashboard | https://charlings.github.io/Eduleaks/dashboard/ (opens for anyone, no sign-in) |
 | Pitch deck | PDF: [docs/pitch/eduleaks-deck.pdf](pitch/eduleaks-deck.pdf) |
+| Pitch video | [docs/pitch/eduleaks-pitch-video.mp4](pitch/eduleaks-pitch-video.mp4) (1:55, MP4) |
 | Report (notebook) | https://charlings.github.io/Eduleaks/ |
 | Code and data | https://github.com/charlings/Eduleaks |
 
