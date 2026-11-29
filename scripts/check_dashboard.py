@@ -25,7 +25,7 @@ for i, js in enumerate(scripts):
     if r.returncode:
         errors.append(f"script {i} does not parse:\n{r.stderr}")
 
-for ds in ["countries", "oos", "history", "lays_income", "gender_regions", "map"]:
+for ds in ["countries", "oos", "history", "lays_income", "gender_regions", "map", "spotlight"]:
     if f"'{ds}'" not in page and f'"{ds}"' not in page:
         errors.append(f"dataset id '{ds}' is no longer referenced")
 
