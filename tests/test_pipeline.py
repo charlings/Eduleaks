@@ -61,6 +61,7 @@ def test_headline_numbers(built):
 
 def test_committed_outputs_are_current(built):
     """data/processed must match a fresh rebuild: run `python scripts/build.py` before you commit."""
-    for name in ["countries.json", "oos_regions.json", "history.json", "lays_income.json", "gender_regions.json"]:
+    for name in ["countries.json", "oos_regions.json", "history.json", "lays_income.json", "gender_regions.json",
+                 "nigeria_spotlight.json"]:
         fresh, committed = rows(built, name), rows(ROOT / "data/processed", name)
         pd.testing.assert_frame_equal(fresh, committed, check_dtype=False, obj=name)
