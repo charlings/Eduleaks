@@ -90,7 +90,7 @@ The script says "about 5 minutes". Read at 140 words a minute, it runs about **5
 | 8. 2030 outlook | Ja | 61 | 0:26 | 0:25 |
 | 9. SDG 12 playbook | Bona | 117 | 0:50 | 0:40 |
 | 10. Built to be checked | Ja | 139 | 1:00 | 0:40 |
-| 11. Meet Team EduLeaks | Charles | 33 | 0:14 | 0:10 |
+| 11. Meet 3Pods | Charles | 33 | 0:14 | 0:10 |
 | 12. Thank you | Charles | 43 | 0:18 | 0:15 |
 | **Total** | | **824** | **5:53** | **5:00** |
 
