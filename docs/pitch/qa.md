@@ -68,18 +68,18 @@ The tool itself is cheap: it runs on public data and open code, and rebuilds in 
 
 ### 10. "Your dashboard asks me to sign in."
 
-The original is on claude.ai, which shows its data only to signed-in users. The same dashboard is public at https://charlings.github.io/Eduleaks/dashboard/, built from the same file every time we change it. That's the link to use. (Check it opens before the pitch: it goes live when PR #37 is merged.)
+The original is on claude.ai, which shows its data only to signed-in users. The public version is at https://charlings.github.io/Eduleaks/dashboard/. It's our redesign, with the same data, calculations and wording, and it rebuilds every time we change the code. That's the link to use. The first design is still at https://charlings.github.io/Eduleaks/v1/ if a judge has seen it on claude.ai and wants to compare. (Open both links before the pitch.)
 
 ## Rehearsals
 
 ### Time budget
 
-The script says "about 5 minutes". Read at 140 words a minute, it runs about **5 min 40 s**. Ja carries almost half of it.
+The script says "about 5 minutes". Read at 140 words a minute, it runs about **5 min 53 s** since the team slide was added (#45). Ja carries almost half of it.
 
 | Slide | Speaker | Words | At 140 wpm | Target |
 |---|---|---|---|---|
 | 1. EduLeaks | Charles | 44 | 0:19 | 0:15 |
-| 2. Out of school, or not learning | Charles | 65 | 0:28 | 0:25 |
+| 2. Out of school, or not learning | Charles | 65 | 0:28 | 0:20 |
 | 3. Sub-Saharan Africa going backwards | Charles | 44 | 0:19 | 0:20 |
 | 4. The insight | Ja | 61 | 0:26 | 0:25 |
 | 5. The Leak Index | Ja | 60 | 0:26 | 0:25 |
@@ -87,20 +87,22 @@ The script says "about 5 minutes". Read at 140 words a minute, it runs about **5
 | 7. Gender gap both ways | Bona | 100 | 0:43 | 0:40 |
 | 8. 2030 outlook | Ja | 61 | 0:26 | 0:25 |
 | 9. SDG 12 playbook | Bona | 117 | 0:50 | 0:40 |
-| 10. Built to be checked | Ja | 139 | 1:00 | 0:45 |
-| 11. Close | Charles | 43 | 0:18 | 0:15 |
-| **Total** | | **791** | **5:39** | **5:00** |
+| 10. Built to be checked | Ja | 139 | 1:00 | 0:40 |
+| 11. Meet Team EduLeaks | Charles | 33 | 0:14 | 0:10 |
+| 12. Thank you | Charles | 43 | 0:18 | 0:15 |
+| **Total** | | **824** | **5:53** | **5:00** |
 
-By speaker: Charles about 1:25, Ja about 2:40, Bona about 1:35.
+By speaker: Charles about 1:38, Ja about 2:42, Bona about 1:33.
 
-### Cuts that get back to 5 minutes (about 35 s), for the speakers to decide
+### Cuts that get back to 5 minutes (about 53 s), for the speakers to decide
 
 - **Slide 10 (Ja), about 16 s:** drop "Across a thousand random weightings, eight countries… every time or nearly every time" (the fixed alternatives already make the point), and "Every number rebuilds from the raw data, with tests on every change", which repeats the sentence before it. Keep both as Q&A answers.
 - **Slide 9 (Bona), about 10 s:** keep one example per side, e.g. Ghana scholarships and Peru laptops. The slide shows all four, and the rest are in Q&A answer 4.
 - **Slide 7 (Bona), about 5 s:** say "girls trail in 13 countries, boys in 18" and drop "Across our data".
 - **Slides 1 and 2 (Charles), about 5 s:** the opening and slide 2 both explain the leak. One of them can be shorter.
-
-Also check slide 10: "neither can 63 other countries, 24 of them" should be **23** (PR #40 fixes the script).
+- **Slide 11 (Charles), about 5 s:** drop "Everything we did is in one shared repository, reviewed through pull requests." Slide 10 already says the numbers are tested and rebuilt.
+- **Slide 9 (Bona), about 6 s more:** drop "And we're honest that the On-track recommendations rest on guidance, not impact studies." It is Q&A answer 6.
+- **Slide 10 (Ja), about 7 s more, only if still over:** drop "I also rebuilt all 110 countries from the raw files with separate code: every value matched." It is in Ja's answer to "How do we know the numbers on your slides are right?"
 
 ### Log
 
