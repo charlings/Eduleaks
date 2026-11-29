@@ -8,7 +8,7 @@ Figures come from `data/processed/`, Ja's validation and sensitivity notes, and 
 
 ## 1. EduLeaks
 
-Charles opens. “Every year, governments and donors pay for classrooms, textbooks and teachers. Too often that money leaks: children never enrol, leave before secondary school, or sit in class without learning. We built EduLeaks to show exactly where it leaks and what to do about it.”
+Charles opens. “Every year, governments and donors pay for classrooms, textbooks and teachers. Too often that money leaks: children never enrol, leave before secondary school, or sit in class without learning. We’re 3Pods, and we built EduLeaks to show exactly where it leaks and what to do about it.”
 
 ## 2. Out of school, or not learning in it
 
@@ -50,9 +50,9 @@ Ja. “We know weights and thresholds are judgement calls, so we tested them. Un
 
 Charles. “And Nigeria? Using UNESCO’s 2020 figures, it is a double leak: more than a quarter of primary-age children never enrol, 40% of older teenagers are out of school, and those in school get about five years of real learning. It would rank 34th of 111. The first fix is access: get children into primary, then keep them learning.”
 
-## 12. Meet Team EduLeaks
+## 12. Meet 3Pods
 
-Charles. “Quickly, who we are: I’m Charles, team lead and engineer. James is our data analyst, and Bonaventure leads research and testing. Everything we did is in one shared repository, reviewed through pull requests.”
+Charles. “Quickly, who we are: we’re 3Pods. I’m Charles, team lead and engineer. James is our data analyst, and Bonaventure leads research and testing. Everything we did is in one shared repository, reviewed through pull requests.”
 
 ## 13. Thank you: find the leak. Fix the leak. Then teach sustainability to children who stay and learn.
 

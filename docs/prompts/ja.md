@@ -8,7 +8,7 @@ Each task is also a GitHub issue assigned to you (see the Issues tab, filtered b
 Prove the numbers are right before anyone presents them.
 
 ```text
-I'm on team EduLeaks in the 10Alytics Global Data Hackathon 2026 (Education Track, SDG 4 and SDG 12).
+I'm on team 3Pods, building EduLeaks, in the 10Alytics Global Data Hackathon 2026 (Education Track, SDG 4 and SDG 12).
 The brief: analyse basic-education access, learning quality (Learning-Adjusted Years of Schooling, LAYS), out-of-school
 populations and gender parity, and build insights or decision-support tools that cut educational resource waste,
 improve primary-to-secondary retention, and show where sustainability curricula and reusable learning materials
@@ -41,7 +41,7 @@ or from a source with a working link that I can open and check.
 Answer the judges' obvious question: *why these weights and thresholds?* Show the ranking is robust.
 
 ```text
-I'm on team EduLeaks in the 10Alytics Global Data Hackathon 2026 (Education Track, SDG 4 and SDG 12).
+I'm on team 3Pods, building EduLeaks, in the 10Alytics Global Data Hackathon 2026 (Education Track, SDG 4 and SDG 12).
 The brief: analyse basic-education access, learning quality (Learning-Adjusted Years of Schooling, LAYS), out-of-school
 populations and gender parity, and build insights or decision-support tools that cut educational resource waste,
 improve primary-to-secondary retention, and show where sustainability curricula and reusable learning materials
@@ -74,7 +74,7 @@ or from a source with a working link that I can open and check.
 Make CI catch a broken number before it reaches the dashboard or the deck.
 
 ```text
-I'm on team EduLeaks in the 10Alytics Global Data Hackathon 2026 (Education Track, SDG 4 and SDG 12).
+I'm on team 3Pods, building EduLeaks, in the 10Alytics Global Data Hackathon 2026 (Education Track, SDG 4 and SDG 12).
 The brief: analyse basic-education access, learning quality (Learning-Adjusted Years of Schooling, LAYS), out-of-school
 populations and gender parity, and build insights or decision-support tools that cut educational resource waste,
 improve primary-to-secondary retention, and show where sustainability curricula and reusable learning materials
@@ -107,7 +107,7 @@ or from a source with a working link that I can open and check.
 No wrong number reaches the judges.
 
 ```text
-I'm on team EduLeaks in the 10Alytics Global Data Hackathon 2026 (Education Track, SDG 4 and SDG 12).
+I'm on team 3Pods, building EduLeaks, in the 10Alytics Global Data Hackathon 2026 (Education Track, SDG 4 and SDG 12).
 The brief: analyse basic-education access, learning quality (Learning-Adjusted Years of Schooling, LAYS), out-of-school
 populations and gender parity, and build insights or decision-support tools that cut educational resource waste,
 improve primary-to-secondary retention, and show where sustainability curricula and reusable learning materials
@@ -140,7 +140,7 @@ or from a source with a working link that I can open and check.
 If we make the top 10/12, deliver a sharp 3-speaker pitch on 6 Dec (7-9 PM).
 
 ```text
-I'm on team EduLeaks in the 10Alytics Global Data Hackathon 2026 (Education Track, SDG 4 and SDG 12).
+I'm on team 3Pods, building EduLeaks, in the 10Alytics Global Data Hackathon 2026 (Education Track, SDG 4 and SDG 12).
 The brief: analyse basic-education access, learning quality (Learning-Adjusted Years of Schooling, LAYS), out-of-school
 populations and gender parity, and build insights or decision-support tools that cut educational resource waste,
 improve primary-to-secondary retention, and show where sustainability curricula and reusable learning materials
