@@ -16,6 +16,7 @@ By **3Pods** · 10Alytics Global Data Hackathon 2026 · Education Track · SDG 4
 | **Interactive dashboard** | https://charlings.github.io/Eduleaks/dashboard/ (opens for anyone, no sign-in) |
 | **Report (notebook)** | https://charlings.github.io/Eduleaks/ |
 | **Pitch deck** | PDF: [docs/pitch/eduleaks-deck.pdf](docs/pitch/eduleaks-deck.pdf) · script: [docs/pitch/script.md](docs/pitch/script.md) |
+| **Pitch video** | [docs/pitch/eduleaks-pitch-video.mp4](docs/pitch/eduleaks-pitch-video.mp4) (1:55) |
 
 ## In one minute
 
