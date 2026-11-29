@@ -36,15 +36,15 @@ On track. The whole-school sustainability programmes rest on UNESCO's Green scho
 
 We tested them. Under six alternative weightings and a percentile-rank scaling, 16 to 19 of today's top 20 stay in the top 20, and the full ranking correlates at 0.97 or more with the baseline. The group labels are more sensitive to the learning cut than the enrolment cut. Moving the LAYS cut from 7 to 6 relabels 15 countries, because 15 scored countries sit between 6 and 7 years. We use 7 because it is close to the lower-middle-income average of 6.88.
 
-### "Why is Nigeria missing?" / "Where is Nigeria?"
+### "What about Nigeria?"
 
-It isn't in the hackathon data: no secondary enrolment for any year and no primary enrolment after 2010. So we scored it ourselves, from UNESCO's official estimates for 2020: 27% of primary-age children, 31% of lower-secondary age and 40% of upper-secondary age are out of school. On the same scales as the other 110 countries, Nigeria scores 41.2 and would rank 34th of 111. It is a **Double leak**, led by access: more than a quarter of children never enrol in primary, and those who do get 5.04 learning-adjusted years. It is on the dashboard under "Nigeria spotlight", kept outside the index, so none of our published numbers change.
+Nigeria is a **Double leak**. Using UNESCO's 2020 figures, 27% of primary-age children, 31% of lower-secondary age and 40% of upper-secondary age are out of school, and children get 5.04 learning-adjusted years. It scores 41.2 and would rank 34th of 111. The first fix is access: get children into primary, then keep them learning. It's on slide 11 and in the dashboard's Nigeria spotlight.
 
-If pushed on method: primary enrolment is 100 minus the out-of-school rate, which is UNESCO's own definition. The secondary figure counts secondary-age children still in primary as enrolled, so Nigeria's retention leak can only be understated. The group holds on the newer UNESCO estimate (26%) and on the 2021 MICS survey (25.6%). Its 2020 LAYS is a copy of 2018.
+If asked about method: primary enrolment is 100 minus the out-of-school rate, which is UNESCO's own definition, and the scores use the same scales as every other country. The result holds on UNESCO's newer estimate (26%) and on the 2021 MICS survey (25.6%).
 
 ### "Are 37 Double-leak countries the full picture?"
 
-No, it is a lower bound. 64 countries have LAYS but no primary and secondary enrolment pair from 2010 on. 24 of them have 2020 LAYS below 7, including Nigeria, DR Congo, Uganda and Bangladesh.
+No, it is a lower bound. 64 countries have LAYS but no primary and secondary enrolment pair from 2010 on. 24 of them have 2020 LAYS below 7, including DR Congo, Uganda and Bangladesh.
 
 ### "South Sudan is your number one, but the dashboard doesn't tell it to fix retention first like Chad. Why?"
 

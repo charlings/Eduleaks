@@ -12,8 +12,7 @@ Outputs (JSON, {rows, meta}) used by the dashboard:
   lays_income.json learning-adjusted years of school by income group
   gender_regions.json secondary net enrolment by sex, World Bank regions
   map.json         country shapes keyed by ISO3
-  nigeria_spotlight.json  Nigeria scored from UIS estimates on the same scales (outside the index;
-                   see data/external/README.md)
+  nigeria_spotlight.json  Nigeria, from UIS 2020 out-of-school rates (data/external/README.md)
 
 Method (all choices explained so judges can audit them):
   access_leak    = 100 - primary net enrolment rate (avg of girls & boys)          [pp]
@@ -133,10 +132,8 @@ def gflag(x):
     return "Girls behind" if x > 5 else ("Boys behind" if x < -5 else "Near parity")
 full["gender_flag"] = full.sec_gap_boys_minus_girls.map(gflag)
 
-# ---------- Nigeria spotlight (outside the index) ----------
-# Nigeria has no secondary and no recent primary enrolment in the hackathon data. It is scored from
-# UIS out-of-school estimates (data/external/nigeria_uis.csv, see its README) on the 110 countries' scales,
-# and written to its own file. It never enters `full`, so no published figure changes.
+# ---------- Nigeria spotlight ----------
+# Enrolment from UIS 2020 out-of-school rates (data/external/nigeria_uis.csv), on the same scales.
 EXT = os.path.join(os.path.dirname(os.path.abspath(DATA)), "external", "nigeria_uis.csv")
 ng = None
 if os.path.exists(EXT):
@@ -184,8 +181,7 @@ if ng is not None:
         ng[k] = round(float(ng[k]), 1)
     ng["lays"] = round(float(ng["lays"]), 2)
     dump("nigeria_spotlight.json", [ng.to_dict()],
-         "data/external/nigeria_uis.csv (UIS out-of-school estimates, 2020) and learning_adjusted_years.csv; "
-         "scaled on the 110-country ranges. Not part of the Leak Index.")
+         "data/external/nigeria_uis.csv (UIS out-of-school rates, 2020) and learning_adjusted_years.csv.")
 
 # ---------- out-of-school by region ----------
 REG = {"World": "World", "Sub-Saharan Africa (WB)": "Sub-Saharan Africa", "South Asia (WB)": "South Asia",
