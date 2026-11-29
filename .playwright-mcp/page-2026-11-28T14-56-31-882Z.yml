@@ -1,0 +1,968 @@
+- generic [active] [ref=e1]:
+  - generic [ref=e2]:
+    - generic [ref=e3]: Local preview of dashboard/index.html. Close to the live dashboard, not identical.
+    - button "Light / dark" [ref=e4] [cursor=pointer]
+  - generic [ref=e5]:
+    - banner [ref=e6]:
+      - paragraph [ref=e7]: 10Alytics Global Data Hackathon 2026 · Education Track · SDG 4 & SDG 12
+      - heading "EduLeaks" [level=1] [ref=e8]
+      - paragraph [ref=e9]: Where education resources leak, and how to stop it.
+      - paragraph [ref=e10]:
+        - text: In 2019,
+        - generic [ref=e11]: 257.0M
+        - text: children and youth of school age were out of school. Sub-Saharan Africa now holds
+        - generic [ref=e12]: 39.8%
+        - text: of them and has added
+        - generic [ref=e13]: 14.6M
+        - text: since 2010, while South Asia cut its total by
+        - generic [ref=e14]: 59.2M
+        - text: after 2000. Where children drop out before secondary school, the children who stay also learn less (correlation
+        - generic [ref=e15]: −0.81
+        - text: ), so education money leaks twice.
+    - generic [ref=e16]:
+      - generic [ref=e17]:
+        - generic [ref=e18]: Out of school worldwide, 2019
+        - generic [ref=e19]: 257.0M
+        - generic [ref=e20]:
+          - generic [ref=e21]: −31.5%
+          - text: since 2000 (
+          - generic [ref=e22]: 375.4M
+          - text: )
+      - generic [ref=e23]:
+        - generic [ref=e24]: Sub-Saharan Africa's share, 2019
+        - generic [ref=e25]: 39.8%
+        - generic [ref=e26]:
+          - text: "The only region up between 2010 and 2019:"
+          - generic [ref=e27]: +14.6M
+      - generic [ref=e28]:
+        - generic [ref=e29]: Learning gap, low vs high income, 2020
+        - generic [ref=e30]: 6.5 yrs
+        - generic [ref=e32]:
+          - text: "Learning-adjusted years of school:"
+          - generic [ref=e33]: "4.31"
+          - text: vs
+          - generic [ref=e34]: "10.81"
+      - generic [ref=e35]:
+        - generic [ref=e36]: Drop-off vs learning, across countries
+        - generic [ref=e37]: −0.81
+        - generic [ref=e38]:
+          - text: Correlation across
+          - generic [ref=e39]: "110"
+          - text: "countries: more drop-off, less learning"
+    - generic [ref=e40]:
+      - heading "Two centuries of progress, then a stall where it matters most" [level=2] [ref=e41]
+      - paragraph [ref=e42]: The share of people with no formal education fell from over four in five to about one in eight. But between 2010 and 2019, Sub-Saharan Africa was the only region where the number of out-of-school children rose.
+      - generic [ref=e43]:
+        - generic [ref=e44]:
+          - heading "Share of the world's population with no formal education" [level=3] [ref=e45]
+          - paragraph [ref=e46]: 1820–2020, % of population. The 2015 and 2020 points come from a different series, so the line breaks there.
+          - 'img "Line chart: share of world population with no formal education, 1820 to 2020" [ref=e48]':
+            - generic [ref=e49]:
+              - generic [ref=e50]: "1820"
+              - generic [ref=e52]: "1840"
+              - generic [ref=e54]: "1860"
+              - generic [ref=e56]: "1880"
+              - generic [ref=e58]: "1900"
+              - generic [ref=e60]: "1920"
+              - generic [ref=e62]: "1940"
+              - generic [ref=e64]: "1960"
+              - generic [ref=e66]: "1980"
+              - generic [ref=e68]: "2000"
+              - generic [ref=e70]: "2020"
+            - generic [ref=e72]:
+              - generic [ref=e73]: 0%
+              - generic [ref=e75]: 20%
+              - generic [ref=e77]: 40%
+              - generic [ref=e79]: 60%
+              - generic [ref=e81]: 80%
+              - generic [ref=e83]: 100%
+        - generic [ref=e109]:
+          - heading "Out-of-school children and youth by region" [level=3] [ref=e110]
+          - paragraph [ref=e111]: Primary and secondary school age, millions, 1970–2019
+          - generic [ref=e112]:
+            - generic [ref=e113]: Sub-Saharan Africa
+            - generic [ref=e115]: South Asia
+            - generic [ref=e117]: East Asia & Pacific
+            - generic [ref=e119]: Middle East & N. Africa
+            - generic [ref=e121]: Latin America & Caribbean
+            - generic [ref=e123]: Europe & Central Asia
+          - 'img "Line chart: out-of-school children by World Bank region, 1970 to 2019, in millions" [ref=e126]':
+            - generic [ref=e127]:
+              - generic [ref=e128]: "1970"
+              - generic [ref=e130]: "1975"
+              - generic [ref=e132]: "1980"
+              - generic [ref=e134]: "1985"
+              - generic [ref=e136]: "1990"
+              - generic [ref=e138]: "1995"
+              - generic [ref=e140]: "2000"
+              - generic [ref=e142]: "2005"
+              - generic [ref=e144]: "2010"
+              - generic [ref=e146]: "2015"
+            - generic [ref=e148]:
+              - generic [ref=e149]: 0M
+              - generic [ref=e151]: 50M
+              - generic [ref=e153]: 100M
+              - generic [ref=e155]: 150M
+    - generic [ref=e164]:
+      - 'heading "The Leak Index: three ways education resources are wasted" [level=2] [ref=e165]'
+      - paragraph [ref=e166]: "Every country with full data gets three scores. Access leak: primary-age children not enrolled. Retention leak: the drop between primary and secondary enrolment. Learning leak: years of learning lost compared with the best performer. The index is their average, scaled 0–100. Countries are then sorted into four groups that each need a different response."
+      - generic [ref=e167]:
+        - generic [ref=e168]: "Double leak: losing children and low learning"
+        - generic [ref=e170]: "Learning leak: children stay, learn little"
+        - generic [ref=e172]: "Enrolment leak: losing children, learning OK"
+        - generic [ref=e174]: On track
+      - paragraph [ref=e176]:
+        - text: The ranking holds. Under
+        - generic [ref=e177]: "7"
+        - text: alternative weightings and scalings,
+        - generic [ref=e178]: "16"
+        - text: to
+        - generic [ref=e179]: "19"
+        - text: of the top 20 countries stay in the top 20, and the full ranking correlates at
+        - generic [ref=e180]: "0.97"
+        - text: or more with this one. Read it as a ranking to prioritise from, not a precise score. Group labels depend most on the 7-year learning line, so countries between 6 and 7 years are borderline.
+      - generic [ref=e181]:
+        - generic [ref=e182]:
+          - heading "Where children drop out, the ones who stay learn less" [level=3] [ref=e183]
+          - paragraph [ref=e184]: Each dot is a country. Primary-to-secondary drop-off (percentage points) against learning-adjusted years of school. Dashed lines mark the group thresholds (25 points, 7 years). A country can also count as losing children through its access leak (children who never enrol in primary), which this axis does not show. That is why Liberia and the Marshall Islands are red left of the line; hover a dot to see its access leak.
+          - 'img "Scatter plot: primary-to-secondary drop-off against learning-adjusted years of school, one dot per country" [ref=e186]':
+            - generic [ref=e187]:
+              - generic [ref=e188]: "0"
+              - generic [ref=e190]: "10"
+              - generic [ref=e192]: "20"
+              - generic [ref=e194]: "30"
+              - generic [ref=e196]: "40"
+              - generic [ref=e198]: "50"
+              - generic [ref=e200]: "60"
+              - generic [ref=e202]: "70"
+              - generic [ref=e204]: "80"
+            - generic [ref=e206]:
+              - generic [ref=e207]: "0"
+              - generic [ref=e209]: "2"
+              - generic [ref=e211]: "4"
+              - generic [ref=e213]: "6"
+              - generic [ref=e215]: "8"
+              - generic [ref=e217]: "10"
+              - generic [ref=e219]: "12"
+              - generic [ref=e221]: "14"
+            - generic [ref=e223]: Drop-off, primary to secondary (pp)
+            - generic [ref=e224]: Learning-adjusted years
+            - generic [ref=e225]:
+              - generic [ref=e226] [cursor=pointer]
+              - generic [ref=e227] [cursor=pointer]
+              - generic [ref=e228] [cursor=pointer]
+              - generic [ref=e229] [cursor=pointer]
+              - generic [ref=e230] [cursor=pointer]
+              - generic [ref=e231] [cursor=pointer]
+              - generic [ref=e232] [cursor=pointer]
+              - generic [ref=e233] [cursor=pointer]
+              - generic [ref=e234] [cursor=pointer]
+              - generic [ref=e235] [cursor=pointer]
+              - generic [ref=e236] [cursor=pointer]
+              - generic [ref=e237] [cursor=pointer]
+              - generic [ref=e238] [cursor=pointer]
+              - generic [ref=e239] [cursor=pointer]
+              - generic [ref=e240] [cursor=pointer]
+              - generic [ref=e241] [cursor=pointer]
+              - generic [ref=e242] [cursor=pointer]
+              - generic [ref=e243] [cursor=pointer]
+              - generic [ref=e244] [cursor=pointer]
+              - generic [ref=e245] [cursor=pointer]
+              - generic [ref=e246] [cursor=pointer]
+              - generic [ref=e247] [cursor=pointer]
+              - generic [ref=e248] [cursor=pointer]
+              - generic [ref=e249] [cursor=pointer]
+              - generic [ref=e250] [cursor=pointer]
+              - generic [ref=e251] [cursor=pointer]
+              - generic [ref=e252] [cursor=pointer]
+              - generic [ref=e253] [cursor=pointer]
+              - generic [ref=e254] [cursor=pointer]
+              - generic [ref=e255] [cursor=pointer]
+              - generic [ref=e256] [cursor=pointer]
+              - generic [ref=e257] [cursor=pointer]
+              - generic [ref=e258] [cursor=pointer]
+              - generic [ref=e259] [cursor=pointer]
+              - generic [ref=e260] [cursor=pointer]
+              - generic [ref=e261] [cursor=pointer]
+              - generic [ref=e262] [cursor=pointer]
+              - generic [ref=e263] [cursor=pointer]
+              - generic [ref=e264] [cursor=pointer]
+              - generic [ref=e265] [cursor=pointer]
+              - generic [ref=e266] [cursor=pointer]
+              - generic [ref=e267] [cursor=pointer]
+              - generic [ref=e268] [cursor=pointer]
+              - generic [ref=e269] [cursor=pointer]
+              - generic [ref=e270] [cursor=pointer]
+              - generic [ref=e271] [cursor=pointer]
+              - generic [ref=e272] [cursor=pointer]
+              - generic [ref=e273] [cursor=pointer]
+              - generic [ref=e274] [cursor=pointer]
+              - generic [ref=e275] [cursor=pointer]
+              - generic [ref=e276] [cursor=pointer]
+              - generic [ref=e277] [cursor=pointer]
+              - generic [ref=e278] [cursor=pointer]
+              - generic [ref=e279] [cursor=pointer]
+              - generic [ref=e280] [cursor=pointer]
+              - generic [ref=e281] [cursor=pointer]
+              - generic [ref=e282] [cursor=pointer]
+              - generic [ref=e283] [cursor=pointer]
+              - generic [ref=e284] [cursor=pointer]
+              - generic [ref=e285] [cursor=pointer]
+              - generic [ref=e286] [cursor=pointer]
+              - generic [ref=e287] [cursor=pointer]
+              - generic [ref=e288] [cursor=pointer]
+              - generic [ref=e289] [cursor=pointer]
+              - generic [ref=e290] [cursor=pointer]
+              - generic [ref=e291] [cursor=pointer]
+              - generic [ref=e292] [cursor=pointer]
+              - generic [ref=e293] [cursor=pointer]
+              - generic [ref=e294] [cursor=pointer]
+              - generic [ref=e295] [cursor=pointer]
+              - generic [ref=e296] [cursor=pointer]
+              - generic [ref=e297] [cursor=pointer]
+              - generic [ref=e298] [cursor=pointer]
+              - generic [ref=e299] [cursor=pointer]
+              - generic [ref=e300] [cursor=pointer]
+              - generic [ref=e301] [cursor=pointer]
+              - generic [ref=e302] [cursor=pointer]
+              - generic [ref=e303] [cursor=pointer]
+              - generic [ref=e304] [cursor=pointer]
+              - generic [ref=e305] [cursor=pointer]
+              - generic [ref=e306] [cursor=pointer]
+              - generic [ref=e307] [cursor=pointer]
+              - generic [ref=e308] [cursor=pointer]
+              - generic [ref=e309] [cursor=pointer]
+              - generic [ref=e310] [cursor=pointer]
+              - generic [ref=e311] [cursor=pointer]
+              - generic [ref=e312] [cursor=pointer]
+              - generic [ref=e313] [cursor=pointer]
+              - generic [ref=e314] [cursor=pointer]
+              - generic [ref=e315] [cursor=pointer]
+              - generic [ref=e316] [cursor=pointer]
+              - generic [ref=e317] [cursor=pointer]
+              - generic [ref=e318] [cursor=pointer]
+              - generic [ref=e319] [cursor=pointer]
+              - generic [ref=e320] [cursor=pointer]
+              - generic [ref=e321] [cursor=pointer]
+              - generic [ref=e322] [cursor=pointer]
+              - generic [ref=e323] [cursor=pointer]
+              - generic [ref=e324] [cursor=pointer]
+              - generic [ref=e325] [cursor=pointer]
+              - generic [ref=e326] [cursor=pointer]
+              - generic [ref=e327] [cursor=pointer]
+              - generic [ref=e328] [cursor=pointer]
+              - generic [ref=e329] [cursor=pointer]
+              - generic [ref=e330] [cursor=pointer]
+              - generic [ref=e331] [cursor=pointer]
+              - generic [ref=e332] [cursor=pointer]
+              - generic [ref=e333] [cursor=pointer]
+              - generic [ref=e334] [cursor=pointer]
+              - generic [ref=e335] [cursor=pointer]
+        - generic [ref=e336]:
+          - heading "Leak groups on the map" [level=3] [ref=e337]
+          - paragraph [ref=e338]: "Grey: not enough data to score. Click a country to open its profile below."
+          - img "World map coloured by leak group" [ref=e340]:
+            - generic [ref=e341]:
+              - generic [ref=e343] [cursor=pointer]
+              - generic [ref=e346] [cursor=pointer]
+              - generic [ref=e348] [cursor=pointer]
+              - generic [ref=e349] [cursor=pointer]
+              - generic [ref=e350] [cursor=pointer]
+              - generic [ref=e352] [cursor=pointer]
+              - generic [ref=e356] [cursor=pointer]
+              - generic [ref=e357] [cursor=pointer]
+              - generic [ref=e359] [cursor=pointer]
+              - generic [ref=e360] [cursor=pointer]
+              - generic [ref=e363] [cursor=pointer]
+              - generic [ref=e366] [cursor=pointer]
+              - generic [ref=e367] [cursor=pointer]
+              - generic [ref=e368] [cursor=pointer]
+              - generic [ref=e370] [cursor=pointer]
+              - generic [ref=e371] [cursor=pointer]
+              - generic [ref=e373] [cursor=pointer]
+              - generic [ref=e374] [cursor=pointer]
+              - generic [ref=e375] [cursor=pointer]
+              - generic [ref=e376] [cursor=pointer]
+              - generic [ref=e377] [cursor=pointer]
+              - generic [ref=e378] [cursor=pointer]
+              - generic [ref=e379] [cursor=pointer]
+              - generic [ref=e380] [cursor=pointer]
+              - generic [ref=e385] [cursor=pointer]
+              - generic [ref=e388] [cursor=pointer]
+              - generic [ref=e393] [cursor=pointer]
+              - generic [ref=e394] [cursor=pointer]
+              - generic [ref=e395] [cursor=pointer]
+              - generic [ref=e397] [cursor=pointer]
+              - generic [ref=e399] [cursor=pointer]
+              - generic [ref=e400] [cursor=pointer]
+              - generic [ref=e401] [cursor=pointer]
+              - generic [ref=e402] [cursor=pointer]
+              - generic [ref=e403] [cursor=pointer]
+              - generic [ref=e405] [cursor=pointer]
+              - generic [ref=e406] [cursor=pointer]
+              - generic [ref=e407] [cursor=pointer]
+              - generic [ref=e408] [cursor=pointer]
+              - generic [ref=e414] [cursor=pointer]
+              - generic [ref=e415] [cursor=pointer]
+              - generic [ref=e416] [cursor=pointer]
+              - generic [ref=e417] [cursor=pointer]
+              - generic [ref=e421] [cursor=pointer]
+              - generic [ref=e425] [cursor=pointer]
+              - generic [ref=e430] [cursor=pointer]
+              - generic [ref=e431] [cursor=pointer]
+              - generic [ref=e434] [cursor=pointer]
+              - generic [ref=e435] [cursor=pointer]
+              - generic [ref=e438] [cursor=pointer]
+              - generic [ref=e440] [cursor=pointer]
+              - generic [ref=e442] [cursor=pointer]
+              - generic [ref=e444] [cursor=pointer]
+              - generic [ref=e449] [cursor=pointer]
+              - generic [ref=e451] [cursor=pointer]
+              - generic [ref=e453] [cursor=pointer]
+              - generic [ref=e454] [cursor=pointer]
+              - generic [ref=e455] [cursor=pointer]
+              - generic [ref=e456] [cursor=pointer]
+              - generic [ref=e457] [cursor=pointer]
+              - generic [ref=e458] [cursor=pointer]
+              - generic [ref=e459] [cursor=pointer]
+              - generic [ref=e461] [cursor=pointer]
+              - generic [ref=e462] [cursor=pointer]
+              - generic [ref=e463] [cursor=pointer]
+              - generic [ref=e464] [cursor=pointer]
+              - generic [ref=e465] [cursor=pointer]
+              - generic [ref=e466] [cursor=pointer]
+              - generic [ref=e467] [cursor=pointer]
+              - generic [ref=e468] [cursor=pointer]
+              - generic [ref=e469] [cursor=pointer]
+              - generic [ref=e470] [cursor=pointer]
+              - generic [ref=e471] [cursor=pointer]
+              - generic [ref=e472] [cursor=pointer]
+              - generic [ref=e473] [cursor=pointer]
+              - generic [ref=e474] [cursor=pointer]
+              - generic [ref=e478] [cursor=pointer]
+              - generic [ref=e479] [cursor=pointer]
+              - generic [ref=e480] [cursor=pointer]
+              - generic [ref=e483] [cursor=pointer]
+              - generic [ref=e484] [cursor=pointer]
+              - generic [ref=e485] [cursor=pointer]
+              - generic [ref=e486] [cursor=pointer]
+              - generic [ref=e487] [cursor=pointer]
+              - generic [ref=e488] [cursor=pointer]
+              - generic [ref=e489] [cursor=pointer]
+              - generic [ref=e490] [cursor=pointer]
+              - generic [ref=e492] [cursor=pointer]
+              - generic [ref=e493] [cursor=pointer]
+              - generic [ref=e494] [cursor=pointer]
+              - generic [ref=e495] [cursor=pointer]
+              - generic [ref=e498] [cursor=pointer]
+              - generic [ref=e499] [cursor=pointer]
+              - generic [ref=e500] [cursor=pointer]
+              - generic [ref=e502] [cursor=pointer]
+              - generic [ref=e503] [cursor=pointer]
+              - generic [ref=e506] [cursor=pointer]
+              - generic [ref=e510] [cursor=pointer]
+              - generic [ref=e513] [cursor=pointer]
+              - generic [ref=e514] [cursor=pointer]
+              - generic [ref=e517] [cursor=pointer]
+    - generic [ref=e518]:
+      - 'heading "Priority list: where an extra naira, dollar or textbook does the most" [level=2] [ref=e519]'
+      - paragraph [ref=e520]: Ranked by Leak Index, highest first. Click a row to see the country's profile and recommended action.
+      - generic [ref=e521]:
+        - generic [ref=e522]: Region
+        - combobox "Region" [ref=e523]:
+          - option "All regions" [selected]
+          - option "Asia"
+          - option "Europe"
+          - option "North Africa"
+          - option "North America & Caribbean"
+          - option "Oceania"
+          - option "South America"
+          - option "Sub-Saharan Africa"
+        - generic [ref=e524]: Showing the top 25
+      - table [ref=e526]:
+        - rowgroup [ref=e527]:
+          - row [ref=e528]:
+            - columnheader "Rank" [ref=e529]
+            - columnheader "Country" [ref=e530]
+            - columnheader "Group" [ref=e531]
+            - columnheader "Leak Index" [ref=e532]
+            - columnheader "Access leak (pp)" [ref=e533]
+            - columnheader "Retention leak (pp)" [ref=e534]
+            - columnheader "Learning (LAYS, yrs)" [ref=e535]
+            - columnheader "Gender (secondary)" [ref=e536]
+        - rowgroup [ref=e537]:
+          - row [ref=e538] [cursor=pointer]:
+            - cell "1" [ref=e539]
+            - cell "South Sudan" [ref=e540]
+            - cell "Double leak" [ref=e541]
+            - cell "79.3" [ref=e544]
+            - cell "64.8" [ref=e545]
+            - cell "29.7" [ref=e546]
+            - cell "2.51" [ref=e547]
+            - cell "Near parity" [ref=e548]
+          - row [ref=e549] [cursor=pointer]:
+            - cell "2" [ref=e550]
+            - cell "Liberia" [ref=e551]
+            - cell "Double leak" [ref=e552]
+            - cell "74.9" [ref=e555]
+            - cell "61.6" [ref=e556]
+            - cell "21.4" [ref=e557]
+            - cell "2.21" [ref=e558]
+            - cell "Near parity" [ref=e559]
+          - row [ref=e560] [cursor=pointer]:
+            - cell "3" [ref=e561]
+            - cell "Central African Republic" [ref=e562]
+            - cell "Double leak" [ref=e563]
+            - cell "73.2" [ref=e566]
+            - cell "33.7" [ref=e567]
+            - cell "52.7" [ref=e568]
+            - cell "2.70" [ref=e569]
+            - cell "Girls behind" [ref=e570]
+          - row [ref=e571] [cursor=pointer]:
+            - cell "4" [ref=e572]
+            - cell "Niger" [ref=e573]
+            - cell "Double leak" [ref=e574]
+            - cell "70.4" [ref=e577]
+            - cell "35.0" [ref=e578]
+            - cell "45.0" [ref=e579]
+            - cell "2.68" [ref=e580]
+            - cell "Girls behind" [ref=e581]
+          - row [ref=e582] [cursor=pointer]:
+            - cell "5" [ref=e583]
+            - cell "Chad" [ref=e584]
+            - cell "Double leak" [ref=e585]
+            - cell "70.0" [ref=e588]
+            - cell "26.9" [ref=e589]
+            - cell "54.3" [ref=e590]
+            - cell "2.83" [ref=e591]
+            - cell "Girls behind" [ref=e592]
+          - row [ref=e593] [cursor=pointer]:
+            - cell "6" [ref=e594]
+            - cell "Angola" [ref=e595]
+            - cell "Double leak" [ref=e596]
+            - cell "68.4" [ref=e599]
+            - cell "24.2" [ref=e600]
+            - cell "64.5" [ref=e601]
+            - cell "4.23" [ref=e602]
+            - cell "Near parity" [ref=e603]
+          - row [ref=e604] [cursor=pointer]:
+            - cell "7" [ref=e605]
+            - cell "Mali" [ref=e606]
+            - cell "Double leak" [ref=e607]
+            - cell "66.5" [ref=e610]
+            - cell "41.1" [ref=e611]
+            - cell "29.0" [ref=e612]
+            - cell "2.58" [ref=e613]
+            - cell "Girls behind" [ref=e614]
+          - row [ref=e615] [cursor=pointer]:
+            - cell "8" [ref=e616]
+            - cell "Mozambique" [ref=e617]
+            - cell "Double leak" [ref=e618]
+            - cell "63.1" [ref=e621]
+            - cell "8.5" [ref=e622]
+            - cell "72.2" [ref=e623]
+            - cell "4.47" [ref=e624]
+            - cell "Near parity" [ref=e625]
+          - row [ref=e626] [cursor=pointer]:
+            - cell "9" [ref=e627]
+            - cell "Tanzania" [ref=e628]
+            - cell "Double leak" [ref=e629]
+            - cell "60.2" [ref=e632]
+            - cell "18.7" [ref=e633]
+            - cell "54.8" [ref=e634]
+            - cell "4.48" [ref=e635]
+            - cell "Near parity" [ref=e636]
+          - row [ref=e637] [cursor=pointer]:
+            - cell "10" [ref=e638]
+            - cell "Sudan" [ref=e639]
+            - cell "Double leak" [ref=e640]
+            - cell "59.8" [ref=e643]
+            - cell "41.3" [ref=e644]
+            - cell "27.2" [ref=e645]
+            - cell "4.30" [ref=e646]
+            - cell "Near parity" [ref=e647]
+          - row [ref=e648] [cursor=pointer]:
+            - cell "11" [ref=e649]
+            - cell "Mauritania" [ref=e650]
+            - cell "Double leak" [ref=e651]
+            - cell "59.1" [ref=e654]
+            - cell "20.4" [ref=e655]
+            - cell "48.6" [ref=e656]
+            - cell "4.23" [ref=e657]
+            - cell "Near parity" [ref=e658]
+          - row [ref=e659] [cursor=pointer]:
+            - cell "12" [ref=e660]
+            - cell "Ethiopia" [ref=e661]
+            - cell "Double leak" [ref=e662]
+            - cell "58.5" [ref=e665]
+            - cell "15.4" [ref=e666]
+            - cell "53.8" [ref=e667]
+            - cell "4.35" [ref=e668]
+            - cell "Near parity" [ref=e669]
+          - row [ref=e670] [cursor=pointer]:
+            - cell "13" [ref=e671]
+            - cell "Burkina Faso" [ref=e672]
+            - cell "Double leak" [ref=e673]
+            - cell "58.1" [ref=e676]
+            - cell "21.4" [ref=e677]
+            - cell "47.6" [ref=e678]
+            - cell "4.53" [ref=e679]
+            - cell "Near parity" [ref=e680]
+          - row [ref=e681] [cursor=pointer]:
+            - cell "14" [ref=e682]
+            - cell "Guinea" [ref=e683]
+            - cell "Double leak" [ref=e684]
+            - cell "57.6" [ref=e687]
+            - cell "23.1" [ref=e688]
+            - cell "44.7" [ref=e689]
+            - cell "4.57" [ref=e690]
+            - cell "Girls behind" [ref=e691]
+          - row [ref=e692] [cursor=pointer]:
+            - cell "15" [ref=e693]
+            - cell "Rwanda" [ref=e694]
+            - cell "Double leak" [ref=e695]
+            - cell "57.1" [ref=e698]
+            - cell "5.2" [ref=e699]
+            - cell "58.9" [ref=e700]
+            - cell "3.93" [ref=e701]
+            - cell "Boys behind" [ref=e702]
+          - row [ref=e703] [cursor=pointer]:
+            - cell "16" [ref=e704]
+            - cell "Burundi" [ref=e705]
+            - cell "Double leak" [ref=e706]
+            - cell "56.8" [ref=e709]
+            - cell "7.2" [ref=e710]
+            - cell "65.3" [ref=e711]
+            - cell "5.16" [ref=e712]
+            - cell "Boys behind" [ref=e713]
+          - row [ref=e714] [cursor=pointer]:
+            - cell "17" [ref=e715]
+            - cell "Sierra Leone" [ref=e716]
+            - cell "Double leak" [ref=e717]
+            - cell "55.4" [ref=e720]
+            - cell "4.9" [ref=e721]
+            - cell "62.6" [ref=e722]
+            - cell "4.85" [ref=e723]
+            - cell "Near parity" [ref=e724]
+          - row [ref=e725] [cursor=pointer]:
+            - cell "18" [ref=e726]
+            - cell "Senegal" [ref=e727]
+            - cell "Double leak" [ref=e728]
+            - cell "54.1" [ref=e731]
+            - cell "24.6" [ref=e732]
+            - cell "37.7" [ref=e733]
+            - cell "4.84" [ref=e734]
+            - cell "Near parity" [ref=e735]
+          - row [ref=e736] [cursor=pointer]:
+            - cell "19" [ref=e737]
+            - cell "Pakistan" [ref=e738]
+            - cell "Double leak" [ref=e739]
+            - cell "53.9" [ref=e742]
+            - cell "32.6" [ref=e743]
+            - cell "30.1" [ref=e744]
+            - cell "5.08" [ref=e745]
+            - cell "Girls behind" [ref=e746]
+          - row [ref=e747] [cursor=pointer]:
+            - cell "20" [ref=e748]
+            - cell "Eswatini" [ref=e749]
+            - cell "Double leak" [ref=e750]
+            - cell "52.9" [ref=e753]
+            - cell "15.8" [ref=e754]
+            - cell "42.4" [ref=e755]
+            - cell "4.53" [ref=e756]
+            - cell "Boys behind" [ref=e757]
+          - row [ref=e758] [cursor=pointer]:
+            - cell "21" [ref=e759]
+            - cell "Papua New Guinea" [ref=e760]
+            - cell "Double leak" [ref=e761]
+            - cell "52.7" [ref=e764]
+            - cell "26.4" [ref=e765]
+            - cell "41.3" [ref=e766]
+            - cell "6.00" [ref=e767]
+            - cell "Girls behind" [ref=e768]
+          - row [ref=e769] [cursor=pointer]:
+            - cell "22" [ref=e770]
+            - cell "Cote d'Ivoire" [ref=e771]
+            - cell "Double leak" [ref=e772]
+            - cell "52.3" [ref=e775]
+            - cell "9.7" [ref=e776]
+            - cell "50.1" [ref=e777]
+            - cell "4.81" [ref=e778]
+            - cell "Girls behind" [ref=e779]
+          - row [ref=e780] [cursor=pointer]:
+            - cell "23" [ref=e781]
+            - cell "Yemen" [ref=e782]
+            - cell "Double leak" [ref=e783]
+            - cell "51.5" [ref=e786]
+            - cell "15.9" [ref=e787]
+            - cell "36.6" [ref=e788]
+            - cell "4.18" [ref=e789]
+            - cell "Girls behind" [ref=e790]
+          - row [ref=e791] [cursor=pointer]:
+            - cell "24" [ref=e792]
+            - cell "Togo" [ref=e793]
+            - cell "Double leak" [ref=e794]
+            - cell "47.8" [ref=e797]
+            - cell "9.1" [ref=e798]
+            - cell "49.9" [ref=e799]
+            - cell "5.97" [ref=e800]
+            - cell "Girls behind" [ref=e801]
+          - row [ref=e802] [cursor=pointer]:
+            - cell "25" [ref=e803]
+            - cell "Cameroon" [ref=e804]
+            - cell "Double leak" [ref=e805]
+            - cell "47.7" [ref=e808]
+            - cell "5.5" [ref=e809]
+            - cell "48.5" [ref=e810]
+            - cell "5.29" [ref=e811]
+            - cell "Girls behind" [ref=e812]
+    - generic [ref=e813]:
+      - heading "Country profile" [level=2] [ref=e814]
+      - generic [ref=e815]:
+        - generic [ref=e816]: Country
+        - combobox "Country" [ref=e817]:
+          - option "Albania"
+          - option "Angola"
+          - option "Antigua and Barbuda"
+          - option "Armenia"
+          - option "Australia"
+          - option "Austria"
+          - option "Azerbaijan"
+          - option "Bahrain"
+          - option "Belarus"
+          - option "Belgium"
+          - option "Bhutan"
+          - option "Brazil"
+          - option "Bulgaria"
+          - option "Burkina Faso"
+          - option "Burundi"
+          - option "Cameroon"
+          - option "Central African Republic"
+          - option "Chad"
+          - option "Chile"
+          - option "Colombia"
+          - option "Comoros"
+          - option "Costa Rica"
+          - option "Cote d'Ivoire"
+          - option "Croatia"
+          - option "Cyprus"
+          - option "Czechia"
+          - option "Denmark"
+          - option "Dominican Republic"
+          - option "East Timor"
+          - option "El Salvador"
+          - option "Estonia"
+          - option "Eswatini"
+          - option "Ethiopia"
+          - option "Finland"
+          - option "France"
+          - option "Georgia"
+          - option "Germany"
+          - option "Ghana"
+          - option "Greece"
+          - option "Guatemala"
+          - option "Guinea"
+          - option "Honduras"
+          - option "Hungary"
+          - option "Iceland"
+          - option "India"
+          - option "Indonesia"
+          - option "Iran"
+          - option "Italy"
+          - option "Jamaica"
+          - option "Jordan"
+          - option "Laos"
+          - option "Latvia"
+          - option "Lesotho"
+          - option "Liberia"
+          - option "Luxembourg"
+          - option "Macao"
+          - option "Malaysia"
+          - option "Mali"
+          - option "Marshall Islands"
+          - option "Mauritania"
+          - option "Moldova"
+          - option "Montenegro"
+          - option "Morocco"
+          - option "Mozambique"
+          - option "Myanmar"
+          - option "Nauru"
+          - option "Netherlands"
+          - option "New Zealand"
+          - option "Nicaragua"
+          - option "Niger"
+          - option "Norway"
+          - option "Oman"
+          - option "Pakistan"
+          - option "Palestine"
+          - option "Panama"
+          - option "Papua New Guinea"
+          - option "Paraguay"
+          - option "Peru"
+          - option "Philippines"
+          - option "Poland"
+          - option "Portugal"
+          - option "Romania"
+          - option "Russia"
+          - option "Rwanda"
+          - option "Saint Lucia"
+          - option "Saint Vincent and the Grenadines"
+          - option "Saudi Arabia"
+          - option "Senegal"
+          - option "Serbia"
+          - option "Sierra Leone"
+          - option "Slovakia"
+          - option "Slovenia"
+          - option "South Africa"
+          - option "South Korea"
+          - option "South Sudan" [selected]
+          - option "Spain"
+          - option "Sri Lanka"
+          - option "Sudan"
+          - option "Switzerland"
+          - option "Tanzania"
+          - option "Togo"
+          - option "Turkey"
+          - option "Tuvalu"
+          - option "Ukraine"
+          - option "United Kingdom"
+          - option "United States"
+          - option "Uruguay"
+          - option "Uzbekistan"
+          - option "Vanuatu"
+          - option "Yemen"
+      - generic [ref=e818]:
+        - generic [ref=e819]:
+          - heading "South Sudan" [level=3] [ref=e820]
+          - paragraph [ref=e821]:
+            - generic [ref=e822]: Sub-Saharan Africa
+            - text: · rank
+            - generic [ref=e823]: "1"
+            - text: of
+            - generic [ref=e824]: "110"
+          - generic [ref=e825]: "79.3"
+          - paragraph [ref=e826]: Leak Index (0 = no leak, 100 = worst observed)
+          - generic [ref=e827]:
+            - generic [ref=e829]:
+              - generic [ref=e830]: Access leak · 64.8 pp not in primary
+              - generic [ref=e831]: "100.0"
+            - generic [ref=e835]:
+              - generic [ref=e836]: Retention leak · 29.7 pp lost before secondary
+              - generic [ref=e837]: "41.1"
+            - generic [ref=e841]:
+              - generic [ref=e842]: Learning leak · 10.3 yrs behind the best
+              - generic [ref=e843]: "96.8"
+        - generic [ref=e846]:
+          - heading "The numbers" [level=3] [ref=e847]
+          - generic [ref=e848]:
+            - term [ref=e849]: Group
+            - definition [ref=e850]: Double leak
+            - term [ref=e851]: Primary net enrolment
+            - definition [ref=e852]: 35.2%
+            - term [ref=e853]: Secondary net enrolment
+            - definition [ref=e854]: 5.5%
+            - term [ref=e855]: Secondary, girls
+            - definition [ref=e856]: 4.5%
+            - term [ref=e857]: Secondary, boys
+            - definition [ref=e858]: 6.5%
+            - term [ref=e859]: Enrolment data year
+            - definition [ref=e860]: "2015"
+            - term [ref=e861]: Learning-adjusted years
+            - definition [ref=e862]: "2.51"
+            - term [ref=e863]: Out of school (latest)
+            - definition [ref=e864]: 2,003,570
+            - term [ref=e865]: Out-of-school data year
+            - definition [ref=e866]: "2015"
+            - term [ref=e867]: Adults with no formal education, 2020
+            - definition [ref=e868]: no data
+          - paragraph [ref=e869]: This country's 2020 learning score is identical to its 2018 score, so it was probably carried forward rather than measured again.
+        - generic [ref=e870]:
+          - heading "Recommended action" [level=3] [ref=e871]
+          - generic [ref=e872]:
+            - paragraph [ref=e873]: Get children into primary first, then keep them learning. Many primary-age children never enrol, and those who do learn little, so classrooms and textbooks reach only part of the children they were bought for.
+            - list [ref=e874]:
+              - listitem [ref=e875]: "Schools close to home and school meals: new nearby schools raised primary enrolment by 20 points in Burkina Faso, and meals raise attendance"
+              - listitem [ref=e876]: Shared, reusable classroom kits and textbook-lending libraries, so each new pupil does not mean new printing
+              - listitem [ref=e877]: Foundational literacy and numeracy with sustainability examples (water, waste, energy) built into the lessons
+    - generic [ref=e878]:
+      - heading "The gender gap runs both ways" [level=2] [ref=e879]
+      - paragraph [ref=e880]:
+        - text: Secondary net enrolment, boys minus girls, for countries where the gap exceeds 5 points. A single "girls' education" message would miss the countries where boys are the ones dropping out. In Sub-Saharan Africa overall, girls trail boys by
+        - generic [ref=e881]: 3.2 points
+        - text: (
+        - generic [ref=e882]: "2018"
+        - text: ).
+      - generic [ref=e883]:
+        - generic [ref=e884]:
+          - generic [ref=e885]: Girls behind
+          - generic [ref=e887]: Boys behind
+        - 'img "Bar chart: secondary enrolment gap, boys minus girls, by country" [ref=e890]':
+          - generic [ref=e891]:
+            - generic [ref=e892]: "-20"
+            - generic [ref=e894]: "-18"
+            - generic [ref=e896]: "-16"
+            - generic [ref=e898]: "-14"
+            - generic [ref=e900]: "-12"
+            - generic [ref=e902]: "-10"
+            - generic [ref=e904]: "-8"
+            - generic [ref=e906]: "-6"
+            - generic [ref=e908]: "-4"
+            - generic [ref=e910]: "-2"
+            - generic [ref=e912]: "0"
+            - generic [ref=e914]: "+2"
+            - generic [ref=e916]: "+4"
+            - generic [ref=e918]: "+6"
+            - generic [ref=e920]: "+8"
+            - generic [ref=e922]: "+10"
+            - generic [ref=e924]: "+12"
+            - generic [ref=e926]: "+14"
+            - generic [ref=e928]: "+16"
+            - generic [ref=e930]: "+18"
+            - generic [ref=e932]: "+20"
+          - generic [ref=e934]:
+            - generic [ref=e935]: Togo
+            - generic [ref=e936]: Yemen
+            - generic [ref=e937]: Guinea
+            - generic [ref=e938]: Chad
+            - generic [ref=e939]: Cote d'Ivoire
+            - generic [ref=e940]: Nauru
+            - generic [ref=e941]: Central African Republic
+            - generic [ref=e942]: Pakistan
+            - generic [ref=e943]: Papua New Guinea
+            - generic [ref=e944]: Mali
+            - generic [ref=e945]: Niger
+            - generic [ref=e946]: Cameroon
+            - generic [ref=e947]: Colombia
+            - generic [ref=e948]: Malaysia
+            - generic [ref=e949]: Honduras
+            - generic [ref=e950]: Rwanda
+            - generic [ref=e951]: Uruguay
+            - generic [ref=e952]: Bahrain
+            - generic [ref=e953]: Burundi
+            - generic [ref=e954]: Nicaragua
+            - generic [ref=e955]: Dominican Republic
+            - generic [ref=e956]: Palestine
+            - generic [ref=e957]: East Timor
+            - generic [ref=e958]: Tuvalu
+            - generic [ref=e959]: Eswatini
+            - generic [ref=e960]: Philippines
+            - generic [ref=e961]: Bhutan
+            - generic [ref=e962]: South Africa
+            - generic [ref=e963]: Lesotho
+          - generic [ref=e964]:
+            - generic [ref=e965] [cursor=pointer]
+            - generic [ref=e966] [cursor=pointer]
+            - generic [ref=e967] [cursor=pointer]
+            - generic [ref=e968] [cursor=pointer]
+            - generic [ref=e969] [cursor=pointer]
+            - generic [ref=e970] [cursor=pointer]
+            - generic [ref=e971] [cursor=pointer]
+            - generic [ref=e972] [cursor=pointer]
+            - generic [ref=e973] [cursor=pointer]
+            - generic [ref=e974] [cursor=pointer]
+            - generic [ref=e975] [cursor=pointer]
+            - generic [ref=e976] [cursor=pointer]
+            - generic [ref=e977] [cursor=pointer]
+            - generic [ref=e978] [cursor=pointer]
+            - generic [ref=e979] [cursor=pointer]
+            - generic [ref=e980] [cursor=pointer]
+            - generic [ref=e981] [cursor=pointer]
+            - generic [ref=e982] [cursor=pointer]
+            - generic [ref=e983] [cursor=pointer]
+            - generic [ref=e984] [cursor=pointer]
+            - generic [ref=e985] [cursor=pointer]
+            - generic [ref=e986] [cursor=pointer]
+            - generic [ref=e987] [cursor=pointer]
+            - generic [ref=e988] [cursor=pointer]
+            - generic [ref=e989] [cursor=pointer]
+            - generic [ref=e990] [cursor=pointer]
+            - generic [ref=e991] [cursor=pointer]
+            - generic [ref=e992] [cursor=pointer]
+            - generic [ref=e993] [cursor=pointer]
+    - generic [ref=e994]:
+      - heading "2030 outlook for Sub-Saharan Africa" [level=2] [ref=e995]
+      - paragraph [ref=e996]:
+        - text: If the 2010–2019 trend continues, the region reaches
+        - generic [ref=e997]: 122.0M
+        - text: out-of-school children by 2030. If it instead cut its total each year at the rate you choose below, it would be at
+        - generic [ref=e998]: 77.5M
+        - text: ":"
+        - generic [ref=e999]: 44.5M
+        - text: more children in school. South Asia managed
+        - generic [ref=e1000]: 2.6%
+        - text: a year between 2000 and 2019.
+      - generic [ref=e1001]:
+        - generic [ref=e1002]:
+          - generic [ref=e1003]: Yearly reduction from 2019
+          - slider "Yearly reduction rate, percent" [ref=e1004]: "2.5"
+          - generic [ref=e1005]: 2.5% a year
+        - generic [ref=e1006]:
+          - generic [ref=e1007]: Actual
+          - generic [ref=e1009]: Trend continues
+          - generic [ref=e1011]: Scenario
+        - 'img "Line chart: Sub-Saharan Africa out-of-school children, actual 2000 to 2019 and projections to 2030" [ref=e1014]':
+          - generic [ref=e1015]:
+            - generic [ref=e1016]: "2000"
+            - generic [ref=e1018]: "2005"
+            - generic [ref=e1020]: "2010"
+            - generic [ref=e1022]: "2015"
+            - generic [ref=e1024]: "2020"
+            - generic [ref=e1026]: "2025"
+            - generic [ref=e1028]: "2030"
+          - generic [ref=e1030]:
+            - generic [ref=e1031]: 0M
+            - generic [ref=e1033]: 20M
+            - generic [ref=e1035]: 40M
+            - generic [ref=e1037]: 60M
+            - generic [ref=e1039]: 80M
+            - generic [ref=e1041]: 100M
+            - generic [ref=e1043]: 120M
+            - generic [ref=e1045]: 140M
+        - paragraph [ref=e1051]: "A simple projection, not a prediction: the trend is a straight line fitted to 2010–2019, and the scenario applies a constant yearly cut to the 2019 level. COVID-19 school closures after 2019 are not in the data."
+    - generic [ref=e1052]:
+      - 'heading "SDG 12 playbook: one response per group" [level=2] [ref=e1053]'
+      - paragraph [ref=e1054]: Responsible consumption in education means not paying for learning that does not happen. Each group gets the response that stops its particular leak.
+      - generic [ref=e1055]:
+        - generic [ref=e1056]:
+          - text: Double leak
+          - generic [ref=e1058]: "37"
+          - paragraph [ref=e1059]: countries
+          - list [ref=e1060]:
+            - listitem [ref=e1061]: Retention before expansion
+            - listitem [ref=e1062]: Textbook-lending and shared kits
+            - listitem [ref=e1063]: Sustainability inside foundational literacy
+          - paragraph [ref=e1064]: "Evidence: Free secondary scholarships raised attainment in Ghana (Duflo, Dupas and Kremer, 2021); in Sierra Leone, textbooks kept in storerooms changed nothing (World Bank, 2014)."
+        - generic [ref=e1065]:
+          - text: Learning leak
+          - generic [ref=e1067]: "7"
+          - paragraph [ref=e1068]: countries
+          - list [ref=e1069]:
+            - listitem [ref=e1070]: Teacher coaching and structured lessons
+            - listitem [ref=e1071]: Refurbished, shared devices
+            - listitem [ref=e1072]: Circular-economy topics in core subjects
+          - paragraph [ref=e1073]: "Evidence: Kenya's structured lessons and coaching roughly doubled the share of children reading at benchmark (RTI, 2018); in Peru, a laptop per child did not raise test scores (Cristia et al., 2017)."
+        - generic [ref=e1074]:
+          - text: Enrolment leak
+          - generic [ref=e1076]: "3"
+          - paragraph [ref=e1077]: countries
+          - list [ref=e1078]:
+            - listitem [ref=e1079]: Secondary places and transition support
+            - listitem [ref=e1080]: Second-chance programmes
+            - listitem [ref=e1081]: Materials reused across cohorts
+          - paragraph [ref=e1082]: "Evidence: In Ethiopia, about 75% of Speed School pupils were still in school six years later, against 66% of their peers (Sussex, 2018)."
+        - generic [ref=e1083]:
+          - text: On track
+          - generic [ref=e1085]: "63"
+          - paragraph [ref=e1086]: countries
+          - list [ref=e1087]:
+            - listitem [ref=e1088]: Scale full sustainability curricula
+            - listitem [ref=e1089]: Send surplus materials where leaks are worst
+            - listitem [ref=e1090]: Curriculum and teacher-training partnerships
+          - paragraph [ref=e1091]: "Evidence: UNESCO asks every country to make at least half its schools green by 2030. Weakest evidence of the four: guidance, not impact studies."
+      - paragraph [ref=e1092]:
+        - text: "Every source, with how strong its evidence is:"
+        - link "evidence review" [ref=e1093] [cursor=pointer]:
+          - /url: https://github.com/charlings/Eduleaks/blob/main/docs/research/evidence.md
+        - text: .
+    - group [ref=e1094]:
+      - generic "Method, assumptions and data limitations" [ref=e1095] [cursor=pointer]
