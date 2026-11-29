@@ -29,13 +29,11 @@ DATA_FILES = (
     "countries.json", "oos_regions.json", "history.json", "lays_income.json",
     "gender_regions.json", "map.json", "sensitivity.csv",
 )
-LIVE = "https://claude.ai/artifact/SEHE9foz7TyEgRKGSTWCr5"
-
 NOTE_LOCAL = "Local preview of dashboard/index.html. Close to the live dashboard, not identical."
 NOTE_STATIC = (
     "Public copy of the EduLeaks dashboard, built from "
-    '<a href="https://github.com/charlings/Eduleaks/blob/main/dashboard/index.html">dashboard/index.html</a>. '
-    f'The original is on <a href="{LIVE}">claude.ai</a> and needs a free sign-in.'
+    '<a href="https://github.com/charlings/Eduleaks/blob/main/dashboard/index.html">dashboard/index.html</a>, '
+    'and rebuilt on every change.'
 )
 
 SHELL = """<!doctype html>

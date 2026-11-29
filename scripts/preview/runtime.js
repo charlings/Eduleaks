@@ -1,8 +1,8 @@
-// Local stand-in for the claude.ai dashboard runtime, so dashboard/index.html
-// can be previewed on localhost. It implements only what the page uses:
+// Small runtime for dashboard/index.html, so the page can be
+// previewed on localhost. It implements only what the page uses:
 // dash.data, dash.calc, dash.draw, dash.params, dash.setParams, dash.colors.
 // Also used for the public static copy on GitHub Pages (serve.py --build),
-// which anyone can open without a claude.ai account.
+// which anyone can open without signing in.
 (() => {
   // dataset id on the page -> file under data/processed/
   const FILES = {
