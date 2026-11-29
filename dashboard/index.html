@@ -256,7 +256,7 @@
     <li><b>Retention leak</b> compares primary and secondary enrolment in the same year, so two different age groups. It approximates drop-off; it does not follow the same children.</li>
     <li><b>Rounding:</b> values are shown rounded, while ranks and labels use unrounded values, so two countries can show the same index with different ranks.</li>
     <li><b>Checks:</b> an independent recalculation of all 110 countries matched every published value, and a sensitivity analysis tested other weights, scalings and thresholds. Code, validation and sensitivity notes: <a href="https://github.com/charlings/Eduleaks">github.com/charlings/Eduleaks</a>.</li>
-    <li><b>Limitations:</b> Nigeria has no out-of-school or secondary enrolment figures in these files, so it cannot be scored. Twenty countries' 2020 learning scores equal their 2018 values, suggesting they were carried forward. The no-formal-education series changes source after 2010. Enrolment years differ by country (2010–2021). Nothing here covers COVID-19.</li>
+    <li><b>Limitations:</b> Nigeria has no out-of-school or secondary enrolment figures in these files, so it cannot be scored. In the learning dataset, 20 countries' 2020 scores equal their 2018 values (11 of the 110 we score), suggesting they were carried forward. The no-formal-education series changes source after 2010. Enrolment years differ by country (2010–2019). Nothing here covers COVID-19.</li>
   </ul>
 </details>
 
@@ -622,7 +622,8 @@ dash.draw('paction', (el) => {
 dash.draw('gender', (el) => {
   const d = dash.data('countries');
   if (d.status === 'loading') return; if (d.status === 'error') return fail(el, 'This chart failed to load.'); if (d.status !== 'ok') return dashOut(el);
-  const rows = d.data.filter((c) => Math.abs(+c.sec_gap_boys_minus_girls) > 5).sort((a, b) => b.sec_gap_boys_minus_girls - a.sec_gap_boys_minus_girls);
+  // Same rule as the gender flag in the table, which uses the unrounded gap (Iran 5.0, Marshall Islands −5.0 are in).
+  const rows = d.data.filter((c) => c.gender_flag !== 'Near parity').sort((a, b) => b.sec_gap_boys_minus_girls - a.sec_gap_boys_minus_girls);
   const W = el.clientWidth || 360, bh = 18, top = 8, bottom = 28, H = top + bottom + rows.length * bh;
   const svg = d3.create('svg').attr('viewBox', `0 0 ${W} ${H}`).attr('height', H).attr('role', 'img').attr('aria-label', 'Bar chart: secondary enrolment gap, boys minus girls, by country');
   el.replaceChildren(svg.node());

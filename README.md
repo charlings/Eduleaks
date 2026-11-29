@@ -34,7 +34,7 @@ Two stories behind the numbers: [Chad](docs/case-studies/chad.md), where girls n
 
 Each leak is scaled 0–100; the index is their equal-weighted mean. Countries fall into four groups, each with its own SDG 12 response:
 
-- **Double leak** (37 countries): fix retention first; shared, reusable materials; sustainability inside foundational literacy
+- **Double leak** (37 countries): fix retention first (or, in the 6 where more children never enrol than drop out, such as South Sudan and Liberia, get them into primary first); shared, reusable materials; sustainability inside foundational literacy
 - **Learning leak** (7): teacher coaching, refurbished shared devices, circular-economy topics in core subjects
 - **Enrolment leak** (3): secondary places, transition support, second-chance programmes
 - **On track** (63): scale full sustainability curricula; send surplus materials to the worst leaks
@@ -73,9 +73,9 @@ jupyter notebook notebooks/eduleaks.ipynb
 ## Limitations
 
 - Nigeria has no out-of-school or secondary enrolment figures in these datasets, so it cannot be scored.
-- 20 countries' 2020 LAYS equal their 2018 values, suggesting they were carried forward.
+- 20 countries' 2020 LAYS equal their 2018 values (11 of the 110 we score), suggesting they were carried forward.
 - The no-formal-education series changes source after 2010.
-- Enrolment years differ by country (2010–2021); out-of-school data ends in 2019, so COVID-19 is not covered.
+- Enrolment years differ by country (2010–2019); out-of-school data ends in 2019, so COVID-19 is not covered.
 - Thresholds (25 points, 7 years, 5-point gender gap) are judgement calls, tested in `docs/analysis/sensitivity.md`.
 
 Map shapes: Natural Earth 1:110m via the `world-atlas` package (public domain).
