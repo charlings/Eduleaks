@@ -1,6 +1,6 @@
 # EduLeaks pitch script
 
-Deck: [eduleaks-deck.pdf](eduleaks-deck.pdf) (12 slides, about 5 minutes).
+Deck: [eduleaks-deck.pdf](eduleaks-deck.pdf) (13 slides, about 5½ minutes).
 
 **Speakers:** Charles opens, frames the problem and closes · Ja presents the method, groups, outlook and robustness · Bona presents the stories and the playbook.
 
@@ -46,10 +46,14 @@ Bona. “Each group gets the response that stops its particular leak. In double-
 
 Ja. “We know weights and thresholds are judgement calls, so we tested them. Under seven alternative weightings and scalings, 16 to 19 of our top 20 stay in the top 20, and the rankings correlate at 0.97 or more. Across a thousand random weightings, eight countries, including Chad, Niger and the Central African Republic, stay in the top 20 every time or nearly every time. I also rebuilt all 110 countries from the raw files with separate code: every value matched. Every number rebuilds from the raw data, with tests on every change. And we’re open about what the data can’t tell us: Nigeria has no out-of-school or secondary figures in these datasets, so it can’t be scored, and neither can 63 other countries, 23 of them with low learning. So 37 double leaks is a floor, not a ceiling.”
 
-## 11. Meet Team EduLeaks
+## 11. And Nigeria? A double leak
+
+Charles. “You may be wondering about Nigeria. It isn’t in the hackathon data, so we scored it ourselves from UNESCO’s 2020 estimates, on the same scales. It comes out as a double leak: more than a quarter of primary-age children never enrol, 40% of older teenagers are out of school, and those in school get about five years of real learning. It would rank 34th of 111. The first fix is access: get children into primary, then keep them learning.”
+
+## 12. Meet Team EduLeaks
 
 Charles. “Quickly, who we are: I’m Charles, team lead and engineer. James is our data analyst, and Bonaventure leads research and testing. Everything we did is in one shared repository, reviewed through pull requests.”
 
-## 12. Thank you: find the leak. Fix the leak. Then teach sustainability to children who stay and learn.
+## 13. Thank you: find the leak. Fix the leak. Then teach sustainability to children who stay and learn.
 
 Charles closes. “EduLeaks turns four datasets into a decision: where education money leaks, what kind of leak it is, and what stops it. Every recommendation is matched to the leak it fixes, and every number can be checked. Thank you, and we’d love your questions.”
