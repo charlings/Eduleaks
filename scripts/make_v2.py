@@ -29,6 +29,7 @@ ICONS = {
     "drop": '<path d="M12 3c-3.2 4.3-6 7.6-6 11a6 6 0 0 0 12 0c0-3.4-2.8-6.7-6-11z"/>',
     "list": '<path d="M8 6h13M8 12h13M8 18h13"/><circle cx="3.5" cy="6" r="1"/><circle cx="3.5" cy="12" r="1"/><circle cx="3.5" cy="18" r="1"/>',
     "flag": '<path d="M5 21V4"/><path d="M5 4h11l-2 4 2 4H5"/>',
+    "pin": '<path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/>',
     "scale": '<path d="M12 3v18M5 21h14"/><path d="M6 7l-3 7h6l-3-7zM18 7l-3 7h6l-3-7z"/><path d="M6 7h12"/>',
     "forecast": '<path d="M3 3v18h18"/><path d="M7 15l4-4 3 3 5-6"/><path d="M19 8v0"/>',
     "leaf": '<path d="M5 19c0-8 6-14 15-14 0 9-6 15-14 15"/><path d="M5 19l7-7"/>',
@@ -168,7 +169,8 @@ SIDE = (
     f'<a class="ed-brand" href="#top">{mark_inline}<span>Edu<b>Leaks</b></span></a>\n'
     '<p class="ed-navh">Dashboard</p>\n'
     + nav([("#top", "overview", "Overview"), ("#trend", "trend", "Trends"), ("#leaks", "drop", "Leak Index"),
-           ("#priority", "list", "Priority list"), ("#profile", "flag", "Country profile"), ("#gender", "scale", "Gender gap"),
+           ("#priority", "list", "Priority list"), ("#profile", "flag", "Country profile"), ("#nigeria", "pin", "Nigeria spotlight"),
+           ("#gender", "scale", "Gender gap"),
            ("#forecast", "forecast", "2030 outlook"), ("#playbook", "leaf", "SDG 12 playbook"), ("#method", "info", "Method")])
     + '\n<p class="ed-navh">Resources</p>\n'
     + nav([("../", "doc", "Full report"), ("https://github.com/charlings/Eduleaks/blob/main/docs/pitch/eduleaks-deck.pdf", "slides", "Pitch deck (PDF)"),

@@ -12,6 +12,8 @@ Outputs (JSON, {rows, meta}) used by the dashboard:
   lays_income.json learning-adjusted years of school by income group
   gender_regions.json secondary net enrolment by sex, World Bank regions
   map.json         country shapes keyed by ISO3
+  nigeria_spotlight.json  Nigeria scored from UIS estimates on the same scales (outside the index;
+                   see data/external/README.md)
 
 Method (all choices explained so judges can audit them):
   access_leak    = 100 - primary net enrolment rate (avg of girls & boys)          [pp]
@@ -130,6 +132,38 @@ full["group"] = full.apply(group, axis=1)
 def gflag(x):
     return "Girls behind" if x > 5 else ("Boys behind" if x < -5 else "Near parity")
 full["gender_flag"] = full.sec_gap_boys_minus_girls.map(gflag)
+
+# ---------- Nigeria spotlight (outside the index) ----------
+# Nigeria has no secondary and no recent primary enrolment in the hackathon data. It is scored from
+# UIS out-of-school estimates (data/external/nigeria_uis.csv, see its README) on the 110 countries' scales,
+# and written to its own file. It never enters `full`, so no published figure changes.
+EXT = os.path.join(os.path.dirname(os.path.abspath(DATA)), "external", "nigeria_uis.csv")
+ng = None
+if os.path.exists(EXT):
+    ext = pd.read_csv(EXT)
+    sc = ext[ext.use == "score"].set_index("level")
+    ng_lays = lat.set_index("code").loc["NGA"]
+    ng = pd.Series({"country": "Nigeria", "code": "NGA", "region": region("NGA"),
+                    "enrol_year": int(sc.loc["primary", "year"]),
+                    "primary_ner": 100 - sc.loc["primary", "value"],
+                    "secondary_ner": 100 - (sc.loc["lower_secondary", "value"] + sc.loc["upper_secondary", "value"]) / 2,
+                    "lays": float(ng_lays.lays), "lays_year": int(ng_lays.lays_year),
+                    "lays_2018_eq_2020": bool(ng_lays.lays_2018_eq_2020)})
+    ng["access_leak"] = max(0.0, 100 - ng.primary_ner)
+    ng["retention_leak"] = max(0.0, ng.primary_ner - ng.secondary_ner)
+    ng["learning_leak"] = max(0.0, frontier - ng.lays)
+    for k in ["access_leak", "retention_leak", "learning_leak"]:
+        lo, hi = full[k].min(), full[k].max()
+        ng[k + "_score"] = min(100.0, max(0.0, (ng[k] - lo) / (hi - lo) * 100))
+    ng["leak_index"] = (ng.access_leak_score + ng.retention_leak_score + ng.learning_leak_score) / 3
+    ng["would_rank"] = int((full.leak_index > ng.leak_index).sum()) + 1
+    ng["n_with_nigeria"] = len(full) + 1
+    ng["group"] = group(ng)
+    ng["lead"] = "access" if ng.access_leak > ng.retention_leak else "retention"
+    ng["primary_oos_rate"] = float(sc.loc["primary", "value"])
+    ng["lower_secondary_oos_rate"] = float(sc.loc["lower_secondary", "value"])
+    ng["upper_secondary_oos_rate"] = float(sc.loc["upper_secondary", "value"])
+    ng["source"] = sc.loc["primary", "source"]
 full = full.sort_values("rank")
 for k in ["primary_ner", "secondary_ner", "secondary_ner_girls", "secondary_ner_boys", "sec_gap_boys_minus_girls",
           "pri_gap_boys_minus_girls", "access_leak", "retention_leak", "learning_leak", "access_leak_score",
@@ -144,6 +178,14 @@ cols = ["rank", "country", "code", "region", "group", "gender_flag", "leak_index
 dump("countries.json", full[cols], "gender_edu_gap.csv, learning_adjusted_years.csv, out_of_school_children.csv, "
      f"basic_edu_share.csv. Learning frontier = {frontier_country} {frontier:.2f} years (2020).")
 print(full.group.value_counts().to_dict(), full.gender_flag.value_counts().to_dict())
+if ng is not None:
+    for k in ["primary_ner", "secondary_ner", "access_leak", "retention_leak", "learning_leak", "access_leak_score",
+              "retention_leak_score", "learning_leak_score", "leak_index"]:
+        ng[k] = round(float(ng[k]), 1)
+    ng["lays"] = round(float(ng["lays"]), 2)
+    dump("nigeria_spotlight.json", [ng.to_dict()],
+         "data/external/nigeria_uis.csv (UIS out-of-school estimates, 2020) and learning_adjusted_years.csv; "
+         "scaled on the 110-country ranges. Not part of the Leak Index.")
 
 # ---------- out-of-school by region ----------
 REG = {"World": "World", "Sub-Saharan Africa (WB)": "Sub-Saharan Africa", "South Asia (WB)": "South Asia",

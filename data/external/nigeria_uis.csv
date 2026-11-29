@@ -1,0 +1,7 @@
+use,indicator,level,year,value,source,url
+score,out_of_school_rate,primary,2020,27,"UIS and GEM Report out-of-school model (VIEW), 2022 release","https://world-education-blog.org/2022/09/02/nigeria-has-more-children-out-of-school-than-any-other-country-why/"
+score,out_of_school_rate,lower_secondary,2020,31,"UIS and GEM Report out-of-school model (VIEW), 2022 release","https://world-education-blog.org/2022/09/02/nigeria-has-more-children-out-of-school-than-any-other-country-why/"
+score,out_of_school_rate,upper_secondary,2020,40,"UIS and GEM Report out-of-school model (VIEW), 2022 release","https://world-education-blog.org/2022/09/02/nigeria-has-more-children-out-of-school-than-any-other-country-why/"
+check,out_of_school_rate,primary,2020,26,"UIS SDG 4 country profile, modelled series (generated 2025)","https://uis.unesco.org/sites/default/files/country-profile/SDG4-Profile-Nigeria.pdf"
+check,out_of_school_rate,primary,2021,25.6,"UIS SDG 4 country profile, household survey (MICS 2021)","https://uis.unesco.org/sites/default/files/country-profile/SDG4-Profile-Nigeria.pdf"
+check,out_of_school_rate,lower_secondary,2021,24.9,"UIS SDG 4 country profile, household survey (MICS 2021)","https://uis.unesco.org/sites/default/files/country-profile/SDG4-Profile-Nigeria.pdf"
