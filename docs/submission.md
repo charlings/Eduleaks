@@ -6,8 +6,8 @@ Target: submitted by **23:00 WAT, 28 Nov** (deadline midnight).
 
 | What | Link |
 |---|---|
-| Interactive dashboard | https://charlings.github.io/Eduleaks/dashboard/ (no sign-in). Original: https://claude.ai/artifact/SEHE9foz7TyEgRKGSTWCr5 (needs a free claude.ai sign-in; logged-out visitors see no data, #29) |
-| Pitch deck | https://claude.ai/artifact/8ZojAdBK2a6EWfYdQSQUx9 (also export as PDF into `docs/pitch/`) |
+| Interactive dashboard | https://charlings.github.io/Eduleaks/dashboard/ (opens for anyone, no sign-in) |
+| Pitch deck | PDF: [docs/pitch/eduleaks-deck.pdf](pitch/eduleaks-deck.pdf) |
 | Report (notebook) | https://charlings.github.io/Eduleaks/ |
 | Code and data | https://github.com/charlings/Eduleaks |
 
