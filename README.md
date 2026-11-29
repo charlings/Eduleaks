@@ -1,3 +1,8 @@
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/brand/eduleaks-wordmark.svg">
+  <img alt="EduLeaks" src="docs/brand/eduleaks-wordmark-light-bg.svg" height="56">
+</picture>
+
 # EduLeaks
 
 **Where education resources leak, and how to stop it.**

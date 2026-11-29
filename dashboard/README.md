@@ -21,3 +21,5 @@ Headline figures, group counts and the 2030 outlook are worked out on the page i
 **Public copy:** the original dashboard shows no data to visitors who aren't signed in (#29). So the Pages workflow also runs `python scripts/preview/serve.py --build site/dashboard` and publishes the same page at https://charlings.github.io/Eduleaks/dashboard/, which anyone can open. It rebuilds on every merge to `main`, so it always matches this file.
 
 **Changing it:** edit `index.html` in a PR (CI checks that every script still parses). After merging, Charles republishes the live dashboard from this file and uploads any changed data files.
+
+**v2 (redesign):** `v2/index.html` is the same dashboard in a dark analytics layout with the EduLeaks logo: sidebar navigation, KPI tiles with change pills, gradient charts, and group breakdown bars under the map. Same data, calculations and wording as `index.html`. It is published at https://charlings.github.io/Eduleaks/v2/ and kept separate from the submitted version. It is generated from `index.html` by `python scripts/make_v2.py .`, so after changing `index.html`, rerun that and commit both files. Logo files are in `docs/brand/`.

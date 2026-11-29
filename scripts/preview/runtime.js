@@ -1,5 +1,5 @@
-// Local stand-in for the original dashboard runtime, so dashboard/index.html
-// can be previewed on localhost. It implements only what the page uses:
+// Small runtime for dashboard/index.html, so the page can be
+// previewed on localhost. It implements only what the page uses:
 // dash.data, dash.calc, dash.draw, dash.params, dash.setParams, dash.colors.
 // Also used for the public static copy on GitHub Pages (serve.py --build),
 // which anyone can open without signing in.
