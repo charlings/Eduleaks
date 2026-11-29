@@ -77,7 +77,7 @@ jupyter notebook notebooks/eduleaks.ipynb
 
 ## Limitations
 
-- Nigeria has no out-of-school or secondary enrolment figures in these datasets, so it is not in the index. The dashboard scores it separately from UNESCO (UIS) estimates on the same scales: 41.2, would rank 34th of 111, Double leak. See `data/external/README.md`.
+- Nigeria's enrolment figures come from UNESCO (UIS) 2020 out-of-school rates; see `data/external/README.md`.
 - 20 countries' 2020 LAYS equal their 2018 values (11 of the 110 we score), suggesting they were carried forward.
 - The no-formal-education series changes source after 2010.
 - Enrolment years differ by country (2010–2019); out-of-school data ends in 2019, so COVID-19 is not covered.

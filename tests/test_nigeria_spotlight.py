@@ -1,4 +1,4 @@
-"""Nigeria spotlight: scored from UIS estimates (data/external) on the 110-country scales, outside the index."""
+"""Nigeria spotlight: scored from UIS 2020 out-of-school rates (data/external) on the same scales."""
 import json
 from pathlib import Path
 

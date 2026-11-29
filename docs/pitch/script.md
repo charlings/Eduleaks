@@ -48,7 +48,7 @@ Ja. “We know weights and thresholds are judgement calls, so we tested them. Un
 
 ## 11. And Nigeria? A double leak
 
-Charles. “You may be wondering about Nigeria. It isn’t in the hackathon data, so we scored it ourselves from UNESCO’s 2020 estimates, on the same scales. It comes out as a double leak: more than a quarter of primary-age children never enrol, 40% of older teenagers are out of school, and those in school get about five years of real learning. It would rank 34th of 111. The first fix is access: get children into primary, then keep them learning.”
+Charles. “And Nigeria? Using UNESCO’s 2020 figures, it is a double leak: more than a quarter of primary-age children never enrol, 40% of older teenagers are out of school, and those in school get about five years of real learning. It would rank 34th of 111. The first fix is access: get children into primary, then keep them learning.”
 
 ## 12. Meet Team EduLeaks
 
