@@ -1,8 +1,8 @@
 name: Publish report
 
 # Every merge to main republishes the notebook as a web report on GitHub Pages,
-# with the cleaned data next to it for download, and a public copy of the
-# dashboard at /dashboard/ that opens without a claude.ai account.
+# with the cleaned data next to it for download, and the public dashboard
+# at /dashboard/ that anyone can open.
 on:
   push:
     branches: [main]
