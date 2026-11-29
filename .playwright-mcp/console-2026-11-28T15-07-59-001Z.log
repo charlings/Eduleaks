@@ -1,6 +1,0 @@
-[   11319ms] [ERROR] Failed to load resource: net::ERR_EMPTY_RESPONSE @ http://localhost:8765/assets/theme.css:1
-[   11322ms] [ERROR] Failed to load resource: net::ERR_EMPTY_RESPONSE @ http://localhost:8765/assets/runtime.js:1
-[   11326ms] ReferenceError: dash is not defined
-    at http://localhost:8765/:283:1
-[   11327ms] TypeError: Cannot destructure property 'GCOL' of 'window.WEL' as it is undefined.
-    at http://localhost:8765/:448:9
