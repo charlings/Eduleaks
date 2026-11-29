@@ -219,7 +219,7 @@
   <div class="wel-card" id="chart-forecast">
     <div class="wel-slider">
       <label for="wel-rate" class="wel-cap">Yearly reduction from 2019</label>
-      <input id="wel-rate" type="range" min="0" max="6" step="0.5" value="2.5" aria-label="Yearly reduction rate, percent">
+      <input id="wel-rate" type="range" min="0" max="6" step="0.1" value="2.6" aria-label="Yearly reduction rate, percent">
       <b class="wel-num" data-draw="rateLabel">—</b>
     </div>
     <div class="wel-legend">
@@ -297,9 +297,12 @@ dash.calc('groups', {
 
 dash.calc('forecast', {
   inputs: ['oos'], title: 'Sub-Saharan Africa outlook to 2030',
-  description: 'Actual 2000–2019; trend = straight line fitted to 2010–2019 and continued from the 2019 level; scenario = 2019 level cut by the chosen % each year.',
+  description: 'Actual 2000–2019; trend = straight line fitted to 2010–2019 and continued from the 2019 level; scenario = 2019 level cut by the chosen % each year (default: South Asia\'s own 2000–2019 rate).',
   fn: (oos) => {
-    const rate = Number(dash.params().rate ?? 2.5) / 100;
+    // Default: South Asia's own 2000-2019 yearly cut (exact, ~2.55%), the same rate the notebook, README and deck use.
+    const sa = (yr) => +oos.find((d) => d.region === 'South Asia' && +d.year === yr).out_of_school;
+    const p = dash.params().rate;
+    const rate = p != null ? Number(p) / 100 : 1 - Math.pow(sa(2019) / sa(2000), 1 / 19);
     const s = oos.filter((d) => d.region === 'Sub-Saharan Africa').map((d) => ({ year: +d.year, v: +d.out_of_school / 1e6 })).sort((a, b) => a.year - b.year);
     const fit = s.filter((d) => d.year >= 2010 && d.year <= 2019);
     const mx = d3.mean(fit, (d) => d.year), my = d3.mean(fit, (d) => d.v);
@@ -420,7 +423,7 @@ window.WEL_LINE = WEL_LINE;
 
 // slider listener
 document.querySelectorAll('#wel-rate').forEach((inp) => {
-  inp.value = String(dash.params().rate ?? 2.5);
+  inp.value = String(dash.params().rate ?? 2.6);
   inp.addEventListener('input', () => dash.setParams({ rate: Number(inp.value) }));
 });
 </script>
@@ -458,7 +461,13 @@ valueDraw('kv', 'kpi');
 valueDraw('fv', 'forecast_sum');
 valueDraw('rv', 'robust');
 
-dash.draw('rateLabel', (el) => { el.textContent = (Number(dash.params().rate ?? 2.5)).toFixed(1) + '% a year'; });
+dash.draw('rateLabel', (el) => {
+  const p = dash.params().rate, f = dash.data('forecast_sum');
+  const sa = f.status === 'ok' && f.data && f.data[0] ? f.data[0].sa_rate : null;
+  const r = p != null ? Number(p) : sa;
+  el.textContent = r == null ? '—' : r.toFixed(1) + '% a year' + (p == null ? " (South Asia's pace)" : '');
+  document.querySelectorAll('#wel-rate').forEach((inp) => { if (r != null && document.activeElement !== inp) inp.value = String(r); });
+});
 
 // history line
 dash.draw('history', (el) => {
