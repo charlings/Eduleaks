@@ -1,6 +1,6 @@
 # EduLeaks pitch script
 
-Deck: https://claude.ai/artifact/8ZojAdBK2a6EWfYdQSQUx9 (11 slides, about 5 minutes).
+Deck: https://claude.ai/artifact/8ZojAdBK2a6EWfYdQSQUx9 (12 slides, about 5 minutes).
 
 **Speakers:** Charles opens, frames the problem and closes · Ja presents the method, groups, outlook and robustness · Bona presents the stories and the playbook.
 
@@ -46,6 +46,10 @@ Bona. “Each group gets the response that stops its particular leak. In double-
 
 Ja. “We know weights and thresholds are judgement calls, so we tested them. Under seven alternative weightings and scalings, 16 to 19 of our top 20 stay in the top 20, and the rankings correlate at 0.97 or more. Across a thousand random weightings, eight countries, including Chad, Niger and the Central African Republic, stay in the top 20 every time or nearly every time. I also rebuilt all 110 countries from the raw files with separate code: every value matched. Every number rebuilds from the raw data, with tests on every change. And we’re open about what the data can’t tell us: Nigeria has no out-of-school or secondary figures in these datasets, so it can’t be scored, and neither can 63 other countries, 23 of them with low learning. So 37 double leaks is a floor, not a ceiling.”
 
-## 11. Find the leak. Fix the leak. Then teach sustainability to children who stay and learn.
+## 11. Meet Team EduLeaks
+
+Charles. “Quickly, who we are: I’m Charles, team lead and engineer. James is our data analyst, and Bonaventure leads research and testing. Everything we did is in one shared repository, reviewed through pull requests.”
+
+## 12. Thank you: find the leak. Fix the leak. Then teach sustainability to children who stay and learn.
 
 Charles closes. “EduLeaks turns four datasets into a decision: where education money leaks, what kind of leak it is, and what stops it. Every recommendation is matched to the leak it fixes, and every number can be checked. Thank you, and we’d love your questions.”
