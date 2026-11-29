@@ -1,4 +1,4 @@
-/* Design tokens for the local preview and the public copy.
+/* Design tokens for the local preview and the public dashboard.
    Close to the live look, not pixel-identical. */
 :root {
   --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
