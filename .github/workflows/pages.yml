@@ -33,10 +33,12 @@ jobs:
           jupyter nbconvert --to html --execute notebooks/eduleaks.ipynb --output-dir site --output index
           cp data/processed/leak_index_countries.csv site/data/
           cp data/processed/*.json site/data/
-      - name: Build the public copy of the dashboard (opens without signing in)
-        run: python scripts/preview/serve.py --build site/dashboard
-      - name: Build the redesigned dashboard (v2)
-        run: python scripts/preview/serve.py --build site/v2 --page dashboard/v2/index.html --no-bar
+      - name: Build the public dashboard (the redesign)
+        run: python scripts/preview/serve.py --build site/dashboard --page dashboard/v2/index.html --no-bar
+      - name: Keep /v2/ working and the first design at /v1/
+        run: |
+          python scripts/preview/serve.py --build site/v2 --page dashboard/v2/index.html --no-bar
+          python scripts/preview/serve.py --build site/v1
       - uses: actions/upload-pages-artifact@v3
         with:
           path: site
