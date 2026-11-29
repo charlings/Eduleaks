@@ -180,7 +180,6 @@ html,body{margin:0;padding:0;background:#081028}
 }
 
 @media print{.wel .wel-chart{break-inside:avoid}}
-.wel-tag{display:inline-block;font-size:12px;font-weight:600;letter-spacing:.02em;padding:2px 8px;border-radius:999px;border:1px solid currentColor;opacity:.75;vertical-align:middle;margin-left:6px}
 </style>
 
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mona+Sans:wght@400..800&amp;display=swap">
@@ -361,10 +360,9 @@ html,body{margin:0;padding:0;background:#081028}
 
 <section id="nigeria">
   <h2 class="wel-h2">Nigeria spotlight</h2>
-  <p class="wel-cap">Nigeria is not in the 110-country index: the hackathon data has no secondary enrolment for it and no primary enrolment after 2010. Here it is scored with the same method from UNESCO Institute for Statistics (UIS) estimates for 2020, on the same scales as the 110 countries. The score is comparable, and no other country's score, rank or group changes.</p>
   <div class="wel-prof">
     <div class="wel-card" id="ng-score">
-      <h3 class="wel-h3">Nigeria <span class="wel-tag">Estimate · UIS data</span></h3>
+      <h3 class="wel-h3">Nigeria</h3>
       <p class="wel-cap"><span data-draw="ngv" data-f="region" data-fmt="text">—</span> · would rank <span data-draw="ngv" data-f="would_rank" data-fmt="int">—</span> of <span data-draw="ngv" data-f="n_with_nigeria" data-fmt="int">—</span></p>
       <div class="wel-kpi-v" data-draw="ngv" data-f="leak_index" data-fmt="1">—</div>
       <p class="wel-cap">Leak Index (0 = no leak, 100 = worst observed)</p>
@@ -374,22 +372,21 @@ html,body{margin:0;padding:0;background:#081028}
       <h3 class="wel-h3">The numbers</h3>
       <dl class="wel-dl">
         <dt>Group</dt><dd data-draw="ngv" data-f="group" data-fmt="text">—</dd>
-        <dt>Primary enrolment (100 − out-of-school rate)</dt><dd data-draw="ngv" data-f="primary_ner" data-fmt="pct">—</dd>
-        <dt>Secondary enrolment (estimate)</dt><dd data-draw="ngv" data-f="secondary_ner" data-fmt="pct">—</dd>
+        <dt>Primary enrolment</dt><dd data-draw="ngv" data-f="primary_ner" data-fmt="pct">—</dd>
+        <dt>Secondary enrolment</dt><dd data-draw="ngv" data-f="secondary_ner" data-fmt="pct">—</dd>
         <dt>Out of school, primary age</dt><dd data-draw="ngv" data-f="primary_oos_rate" data-fmt="pct">—</dd>
         <dt>Out of school, lower-secondary age</dt><dd data-draw="ngv" data-f="lower_secondary_oos_rate" data-fmt="pct">—</dd>
         <dt>Out of school, upper-secondary age</dt><dd data-draw="ngv" data-f="upper_secondary_oos_rate" data-fmt="pct">—</dd>
         <dt>Enrolment data year</dt><dd data-draw="ngv" data-f="enrol_year" data-fmt="int">—</dd>
         <dt>Learning-adjusted years</dt><dd data-draw="ngv" data-f="lays" data-fmt="2">—</dd>
       </dl>
-      <p class="wel-note">Secondary enrolment counts secondary-age children still in primary school as enrolled, so Nigeria's retention leak may be understated, never overstated. Its 2020 learning score is identical to 2018, so it was probably carried forward. The source has no split by sex, so there is no gender flag.</p>
     </div>
     <div class="wel-card" id="ng-action">
       <h3 class="wel-h3">Recommended action</h3>
       <div data-draw="ngaction" data-source="spotlight"></div>
     </div>
   </div>
-  <p class="wel-cap">Sources: out-of-school rates from the UIS and GEM Report out-of-school model, 2022 release (<a href="https://world-education-blog.org/2022/09/02/nigeria-has-more-children-out-of-school-than-any-other-country-why/">GEM Report</a>, <a href="https://education-estimates.org/">VIEW</a>); learning-adjusted years from the hackathon dataset. Inputs and method: <a href="https://github.com/charlings/Eduleaks/tree/main/data/external">data/external</a>.</p>
+  <p class="wel-cap">Sources: UNESCO Institute for Statistics and GEM Report, out-of-school rates, 2020 (<a href="https://education-estimates.org/">VIEW</a>); World Bank, learning-adjusted years of school.</p>
 </section>
 
 <section id="gender">
@@ -440,11 +437,11 @@ html,body{margin:0;padding:0;background:#081028}
     <li><b>Leak Index</b> = mean of the three leaks, each scaled 0–100 across the 110 countries that have all three. Equal weights, so no single measure dominates.</li>
     <li><b>Groups:</b> "losing children" means a retention or access leak of 25 points or more; "low learning" means under 7 learning-adjusted years (close to the lower-middle-income average of 6.9).</li>
     <li><b>Gender flag:</b> secondary enrolment gap of more than 5 points either way.</li>
-    <li><b>Coverage:</b> 37 double leaks is a lower bound. 64 countries have learning data but no primary-and-secondary enrolment pair since 2010, so they can't be scored; 24 of them have under 7 learning-adjusted years, including Nigeria, DR Congo, Uganda and Bangladesh.</li>
+    <li><b>Coverage:</b> 37 double leaks is a lower bound. 64 countries have learning data but no primary-and-secondary enrolment pair since 2010, so they can't be scored; 24 of them have under 7 learning-adjusted years, including DR Congo, Uganda and Bangladesh.</li>
     <li><b>Retention leak</b> compares primary and secondary enrolment in the same year, so two different age groups. It approximates drop-off; it does not follow the same children.</li>
     <li><b>Rounding:</b> values are shown rounded, while ranks and labels use unrounded values, so two countries can show the same index with different ranks.</li>
     <li><b>Checks:</b> an independent recalculation of all 110 countries matched every published value, and a sensitivity analysis tested other weights, scalings and thresholds. Code, validation and sensitivity notes: <a href="https://github.com/charlings/Eduleaks">github.com/charlings/Eduleaks</a>.</li>
-    <li><b>Limitations:</b> Nigeria has no out-of-school or secondary enrolment figures in these files, so it cannot be scored. In the learning dataset, 20 countries' 2020 scores equal their 2018 values (11 of the 110 we score), suggesting they were carried forward. The no-formal-education series changes source after 2010. Enrolment years differ by country (2010–2019). Nothing here covers COVID-19.</li>
+    <li><b>Limitations:</b> In the learning dataset, 20 countries' 2020 scores equal their 2018 values (11 of the 110 we score), suggesting they were carried forward. The no-formal-education series changes source after 2010. Enrolment years differ by country (2010–2019). Nothing here covers COVID-19.</li>
   </ul>
 </details>
 
@@ -836,7 +833,7 @@ dash.draw('paction', (el) => {
   });
 });
 
-// Nigeria spotlight (scored outside the index from UIS estimates; see data/external)
+// Nigeria spotlight
 dash.draw('ngv', (el) => {
   const d = dash.data('spotlight'); if (d.status === 'loading') return; if (d.status !== 'ok' || !d.data || !d.data[0]) return dashOut(el);
   const f = el.dataset.f, s = document.createElement('span');

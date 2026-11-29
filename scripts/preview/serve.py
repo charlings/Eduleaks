@@ -28,11 +28,9 @@ DATA_FILES = (
     "countries.json", "oos_regions.json", "history.json", "lays_income.json",
     "gender_regions.json", "map.json", "sensitivity.csv", "nigeria_spotlight.json",
 )
-NOTE_LOCAL = "Local preview of dashboard/index.html. Close to the live dashboard, not identical."
+NOTE_LOCAL = "Local preview of dashboard/index.html."
 NOTE_STATIC = (
-    "Public copy of the EduLeaks dashboard, built from "
-    '<a href="https://github.com/charlings/Eduleaks/blob/main/dashboard/index.html">dashboard/index.html</a>, '
-    'and rebuilt on every change.'
+    'EduLeaks dashboard, first design. The current dashboard is at <a href="../dashboard/">/dashboard/</a>.'
 )
 
 SHELL = """<!doctype html>
