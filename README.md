@@ -6,7 +6,7 @@
 # EduLeaks
 
 **Where education resources leak, and how to stop it.**
-10Alytics Global Data Hackathon 2026 · Education Track · SDG 4 & SDG 12
+By **3Pods** · 10Alytics Global Data Hackathon 2026 · Education Track · SDG 4 & SDG 12
 
 [![CI](https://github.com/charlings/Eduleaks/actions/workflows/ci.yml/badge.svg)](https://github.com/charlings/Eduleaks/actions/workflows/ci.yml)
 [![Publish report](https://github.com/charlings/Eduleaks/actions/workflows/pages.yml/badge.svg)](https://github.com/charlings/Eduleaks/actions/workflows/pages.yml)
@@ -44,13 +44,13 @@ Each leak is scaled 0–100; the index is their equal-weighted mean. Countries f
 - **Enrolment leak** (3): secondary places, transition support, second-chance programmes
 - **On track** (63): scale full sustainability curricula; send surplus materials to the worst leaks
 
-## Team
+## Team: 3Pods
 
 | Member | Role |
 |---|---|
-| [@charlings](https://github.com/charlings) (Charles) | Lead engineer and pitch lead: repo, CI/CD, dashboard, deck, presentation |
-| [@JaOnwude](https://github.com/JaOnwude) | Data analyst: validation, sensitivity analysis, tests, fact-checking |
-| [@DevBonavee](https://github.com/DevBonavee) | Research, testing and outreach lead: evidence, case studies, QA, voting campaign, docs |
+| Charles Udeh ([@charlings](https://github.com/charlings)) | Team lead and engineer: repo, CI/CD, dashboard, deck, presentation |
+| James Onwude ([@JaOnwude](https://github.com/JaOnwude)) | Data analyst: validation, sensitivity analysis, tests, fact-checking |
+| Bonaventure Nnamah ([@DevBonavee](https://github.com/DevBonavee)) | Research and testing lead: evidence, case studies, QA, voting campaign, docs |
 
 How we work: [CONTRIBUTING.md](CONTRIBUTING.md) · Roles and milestones: [docs/team.md](docs/team.md)
 

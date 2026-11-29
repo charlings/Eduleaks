@@ -175,8 +175,8 @@ SIDE = (
     + '\n<p class="ed-navh">Resources</p>\n'
     + nav([("../", "doc", "Full report"), ("https://github.com/charlings/Eduleaks/blob/main/docs/pitch/eduleaks-deck.pdf", "slides", "Pitch deck (PDF)"),
            ("https://github.com/charlings/Eduleaks", "code", "Code and data")], "ed-nav ed-res")
-    + '\n<div class="ed-team"><h4>Team EduLeaks</h4>'
-      '<p><b>Charles Udeh</b>Engineering and pitch</p><p><b>JaOnwude</b>Data analysis</p><p><b>DevBonavee</b>Research, testing and outreach</p></div>\n'
+    + '\n<div class="ed-team"><h4>Built by 3Pods</h4>'
+      '<p><b>Charles Udeh</b>Team lead, engineering</p><p><b>James Onwude</b>Data analysis</p><p><b>Bonaventure Nnamah</b>Research and testing</p></div>\n'
     '</aside>\n<main class="ed-main">\n<div class="wel">'
 )
 
@@ -232,7 +232,7 @@ out = rep(out, '<div class="wel-chart wel-map" data-draw="map" data-source="map 
 
 # close app shell + footer
 out = rep(out, "</details>\n\n</div>\n\n<script>",
-          '</details>\n\n<footer class="ed-foot"><span>© 2026 Team EduLeaks · Charles Udeh, JaOnwude, DevBonavee</span>'
+          '</details>\n\n<footer class="ed-foot"><span>© 2026 EduLeaks by 3Pods · Charles Udeh, James Onwude, Bonaventure Nnamah</span>'
           '<span>Data: 10Alytics Global Data Hackathon education datasets · <a href="https://github.com/charlings/Eduleaks">Code and method</a></span></footer>\n\n'
           "</div>\n</main>\n</div>\n\n<script>")
 
