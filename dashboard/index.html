@@ -30,12 +30,21 @@
 .wel .wel-line-sw{display:inline-block;width:16px;height:3px;border-radius:2px}
 .wel .wel-row{display:flex;flex-wrap:wrap;gap:var(--cds-gap-md);align-items:center;margin-bottom:var(--cds-gap-md)}
 .wel .wel-tablewrap{overflow-x:auto}
-.wel table.wel-table{width:100%;border-collapse:collapse;font-size:var(--cds-font-size-body);font-variant-numeric:tabular-nums}
+.wel table.wel-table{width:100%;border-collapse:separate;border-spacing:0;font-size:var(--cds-font-size-body);font-variant-numeric:tabular-nums}
 .wel .wel-table th{text-align:left;font-weight:var(--cds-font-weight-medium);color:var(--color-fg-muted);font-size:var(--cds-font-size-caption);padding:var(--cds-pad-sm);border-bottom:1px solid var(--color-border-line);white-space:nowrap}
 .wel .wel-table td{padding:var(--cds-pad-sm);border-bottom:1px solid var(--color-border-line);white-space:nowrap}
 .wel .wel-table td.wel-r,.wel .wel-table th.wel-r{text-align:right}
 .wel .wel-table tbody tr{cursor:pointer}
-.wel .wel-table tbody tr:hover{background:var(--color-bg)}
+.wel .wel-table tbody tr:hover td{background:var(--color-bg)}
+.wel .wel-table th:nth-child(-n+2),.wel .wel-table td:nth-child(-n+2){position:sticky;background:var(--color-panel);z-index:1}
+.wel .wel-card.wel-tablewrap{padding-left:0;padding-right:0}
+.wel .wel-table th:first-child,.wel .wel-table td:first-child{left:0;padding-left:var(--cds-pad-lg);width:calc(var(--cds-pad-lg) + 3.2em);min-width:calc(var(--cds-pad-lg) + 3.2em);box-sizing:border-box}
+.wel .wel-table th:first-child,.wel .wel-table td:first-child{box-shadow:-4px 0 0 var(--color-panel)}
+.wel .wel-table th:nth-child(2),.wel .wel-table td:nth-child(2){left:calc(var(--cds-pad-lg) + 3.2em);box-shadow:inset -1px 0 0 var(--color-border-line)}
+.wel .wel-table th:last-child,.wel .wel-table td:last-child{padding-right:var(--cds-pad-lg)}
+.wel .wel-scrollhint{display:none}
+@media (max-width:700px){.wel .wel-scrollhint{display:block;margin-top:var(--cds-gap-xs)}}
+.wel .wel-chart.wel-map{min-height:260px}
 .wel .wel-badge{display:inline-flex;align-items:center;gap:6px}
 .wel .wel-prof{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:var(--cds-gap-md)}
 .wel dl.wel-dl{display:grid;grid-template-columns:auto 1fr;gap:6px var(--cds-gap-md);margin:0;font-size:var(--cds-font-size-body)}
@@ -47,6 +56,9 @@
 .wel .wel-bar-f{height:100%;border-radius:4px}
 .wel .wel-action{margin-top:var(--cds-gap-sm)}
 .wel .wel-action ul{margin:var(--cds-gap-xs) 0 0;padding-left:1.2em;line-height:1.55}
+.wel .wel-action ul,.wel .wel-play ul{list-style:disc outside}
+.wel .wel-action li,.wel .wel-play li{display:list-item}
+.wel .wel-action li+li,.wel .wel-play li+li{margin-top:var(--cds-gap-xs)}
 .wel .wel-note{font-size:var(--cds-font-size-caption);color:var(--color-warn);margin-top:var(--cds-gap-sm)}
 .wel .wel-play{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:var(--cds-gap-md)}
 .wel .wel-play ul{margin:var(--cds-gap-sm) 0 0;padding-left:1.2em;line-height:1.55;font-size:var(--cds-font-size-body)}
@@ -130,7 +142,7 @@
     <div class="wel-card" id="chart-map">
       <h3 class="wel-h3">Leak groups on the map</h3>
       <p class="wel-cap">Grey: not enough data to score. Click a country to open its profile below.</p>
-      <div class="wel-chart wel-tall" data-draw="map" data-source="map countries"></div>
+      <div class="wel-chart wel-map" data-draw="map" data-source="map countries"></div>
     </div>
   </div>
 </section>
@@ -141,8 +153,10 @@
   <div class="wel-row">
     <label class="wel-cap" for="wel-region">Region</label>
     <select id="wel-region" class="dash-select" data-draw="regionSel" aria-label="Region" data-source="countries"></select>
-    <span class="wel-cap">Showing the top <span data-draw="tableCount">—</span></span>
+    <span class="wel-cap" data-draw="tableCount">—</span>
   </div>
+  <p class="wel-cap">Regions in this list are continents. The out-of-school chart above uses World Bank regions, so Yemen and Jordan, for example, appear here under Asia.</p>
+  <p class="wel-cap wel-scrollhint">Scroll the table sideways to see every column.</p>
   <div class="wel-card wel-tablewrap" id="priority-table">
     <table class="wel-table" data-source="countries" data-row-key="country">
       <thead><tr>
@@ -552,9 +566,17 @@ dash.draw('regionSel', (sel) => {
 function tableRows() {
   const d = dash.data('countries'); if (d.status !== 'ok') return null;
   const reg = dash.params().region;
-  return d.data.filter((c) => !reg || c.region === reg).sort((a, b) => a.rank - b.rank).slice(0, 25);
+  // All regions: the top 25. One region: every scored country in it.
+  const rows = d.data.filter((c) => !reg || c.region === reg).sort((a, b) => a.rank - b.rank);
+  return reg ? rows : rows.slice(0, 25);
 }
-dash.draw('tableCount', (el) => { const r = tableRows(); el.textContent = r ? String(r.length) : '—'; });
+dash.draw('tableCount', (el) => {
+  const r = tableRows(), reg = dash.params().region, d = dash.data('countries');
+  if (!r) { el.textContent = '—'; return; }
+  el.textContent = reg
+    ? `Showing all ${r.length} scored ${r.length === 1 ? 'country' : 'countries'} in ${reg}`
+    : `Showing the top ${r.length} of ${d.data.length}`;
+});
 dash.draw('table', (tb) => {
   const d = dash.data('countries');
   if (d.status === 'loading') return;
