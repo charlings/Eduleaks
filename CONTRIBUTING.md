@@ -4,7 +4,7 @@ Every change reaches `main` through a pull request (PR). Nobody pushes to `main`
 
 ## The loop
 
-1. **Pick your issue.** Issues tab → filter by your name. Each issue says what to do, what to deliver.
+1. **Pick your issue.** Issues tab → filter by your name. Each issue says what to do and what to deliver.
 2. **Make a branch** named `yourname/short-topic` (the issue suggests one):
    ```bash
    git checkout main && git pull
@@ -22,7 +22,6 @@ Every change reaches `main` through a pull request (PR). Nobody pushes to `main`
 - **Numbers come from data.** Every figure in the dashboard, deck or docs must trace to `data/processed/` or to a cited source with a link.
 - **Changed the method?** Run `python scripts/build.py`, commit the updated `data/processed/`, update the expected values in `tests/`, and say so in the PR.
 - **Ran the notebook?** It rewrites `data/processed/`. Run `python scripts/build.py` afterwards so the committed files match the pipeline (CI checks this).
-- **Using AI** is allowed by the hackathon, but originality is scored: rewrite in your own words and check every claim.
 - **Found a bug?** Open an issue with the *Bug report* template.
 
 ## Checks run on every PR

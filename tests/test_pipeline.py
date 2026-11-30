@@ -1,6 +1,6 @@
 """Pipeline tests: rebuild everything from data/raw and check the numbers the dashboard and pitch rely on.
 
-Extend these (see docs/team.md). If a test fails after you changed the method on purpose,
+Extend these. If a test fails after you changed the method on purpose,
 update the expected value AND say so in your pull request.
 """
 import json

@@ -15,7 +15,7 @@ By **3Pods** · 10Alytics Global Data Hackathon 2026 · Education Track · SDG 4
 |---|---|
 | **Interactive dashboard** | https://charlings.github.io/Eduleaks/dashboard/ (opens for anyone, no sign-in) |
 | **Report (notebook)** | https://charlings.github.io/Eduleaks/ |
-| **Pitch deck** | PDF: [docs/pitch/eduleaks-deck.pdf](docs/pitch/eduleaks-deck.pdf) · script: [docs/pitch/script.md](docs/pitch/script.md) |
+| **Pitch deck** | PDF: [docs/pitch/eduleaks-deck.pdf](docs/pitch/eduleaks-deck.pdf) |
 | **Pitch video** | [docs/pitch/eduleaks-pitch-video.mp4](docs/pitch/eduleaks-pitch-video.mp4) (1:55) |
 
 ## In one minute
@@ -53,18 +53,19 @@ Each leak is scaled 0–100; the index is their equal-weighted mean. Countries f
 | James Onwude ([@JaOnwude](https://github.com/JaOnwude)) | Data analyst: validation, sensitivity analysis, tests, fact-checking |
 | Bonaventure Nnamah ([@DevBonavee](https://github.com/DevBonavee)) | Research and testing lead: evidence, case studies, QA, voting campaign, docs |
 
-How we work: [CONTRIBUTING.md](CONTRIBUTING.md) · Roles and milestones: [docs/team.md](docs/team.md)
+How we work: [CONTRIBUTING.md](CONTRIBUTING.md)
 
 ## Repository
 
 ```
 data/raw/            the four hackathon datasets + world map shapes
+data/external/       UNESCO (UIS) figures for the Nigeria spotlight
 data/processed/      pipeline outputs: leak_index_countries.csv and the dashboard's JSON files
 scripts/build.py     the pipeline (every number in the dashboard comes from here)
 notebooks/           eduleaks.ipynb: rebuilds everything with charts (published as the report)
 dashboard/           source of the interactive dashboard
 tests/               pytest checks run on every pull request
-docs/                team plan, analysis, research, case studies, outreach, pitch
+docs/                analysis, research, case studies, brand, pitch deck and video
 ```
 
 ## Run it
