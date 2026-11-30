@@ -1,4 +1,4 @@
-"""Every figure the deck, pitch script, README and case studies quote, checked against data/processed (issue #12).
+"""Every figure the deck, README and case studies quote, checked against data/processed (issue #12).
 
 If the data or method changes, a failure here names the sentence that now needs updating.
 """
