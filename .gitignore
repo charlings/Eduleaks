@@ -12,11 +12,3 @@ site/
 # Local browser-test output
 .playwright-mcp/
 
-# Team-only files (kept in the private team repo)
-docs/team.md
-docs/submission.md
-docs/pitch/script.md
-docs/pitch/qa.md
-docs/outreach/
-.github/bootstrap/
-.github/workflows/bootstrap.yml
